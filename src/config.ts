@@ -290,6 +290,12 @@ export const navBarConfig: NavBarConfig = {
 					icon: "material-symbols:transform",
 				},
 				{
+					name: "PJSK 贴纸生成器",
+					url: "https://pjsk-sticker.arcwolf.top",
+					external: true,
+					icon: "material-symbols:sticker-rounded",
+				},
+				{
 					name: "考试看板",
 					url: "https://exam.arcwolf.top",
 					external: true,
