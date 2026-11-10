@@ -303,7 +303,7 @@ export const navBarConfig: NavBarConfig = {
 				},
 				{
 					name: "状态页面",
-					url: "https://status.arcwolf.top",
+					url: "https://uptime.719831.xyz",
 					external: true,
 					icon: "material-symbols:app-badging-outline",
 				},

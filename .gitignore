@@ -54,3 +54,5 @@ src/data/bilibili-data.json
 
 # Lighthouse CI
 .lighthouseci/
+
+.Trash-0/
