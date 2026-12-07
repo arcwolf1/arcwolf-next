@@ -43,7 +43,7 @@ export default defineConfig({
 
 	integrations: [
 		// public/ 下的独立静态站点（如 /cppsekai）需要目录索引支持
-		staticDirIndex({ dirs: ["cppsekai"] }),
+		staticDirIndex({ dirs: ["cppsekai", "mzk"] }),
 		oddmisc({
 			umami: {
 				shareUrl: "https://umami.arcwolf.top/share/6ZLUz3bUyr2crSYG",
@@ -70,8 +70,9 @@ export default defineConfig({
 			// 避免 swup 只替换 main 容器导致样式与脚本失效
 			ignoreVisit: (url) => {
 				try {
-					return new URL(url, siteConfig.siteURL).pathname.startsWith(
-						"/cppsekai",
+					const path = new URL(url, siteConfig.siteURL).pathname;
+					return (
+						path.startsWith("/cppsekai") || path.startsWith("/mzk")
 					);
 				} catch {
 					return false;
