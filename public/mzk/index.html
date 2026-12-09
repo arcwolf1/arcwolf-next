@@ -1287,49 +1287,50 @@ body::before{
 <section class="slide" id="slide-25" style="justify-content:space-between">
   <div class="hd" style="margin-bottom:.6vw">
     <div class="left">
-      <div class="kicker">24 / THE OS ITSELF</div>
-      <div class="h1">你把发行版的名字，改成了她的名字</div>
+      <div class="kicker">24 / THE FIRMWARE</div>
+      <div class="h1">你改动了固件里的一个字节</div>
     </div>
-    <div class="right">ARCWOLF LINUX WITH MZK<br>AKIYAMA MIZUKI LINUX<br>DEC 10, 01:07</div>
+    <div class="right">EFI VAR CNFG<br>13-BYTE SLOT<br>BIOS 03/28/2024</div>
   </div>
 
   <div class="two" style="gap:2.6vw;flex:none;margin-bottom:.4vw">
     <div>
-      <div class="kicker" style="color:var(--dim)">/etc/os-release 全文</div>
+      <div class="kicker" style="color:var(--dim)">原厂固件里的那一格</div>
       <div class="spec" style="margin-top:.7vw">
-        <div class="r"><span class="k">NAME</span><span class="v"><b style="color:var(--pink)">Arcwolf Linux With MZK</b></span></div>
-        <div class="r"><span class="k">PRETTY_NAME</span><span class="v"><b style="color:var(--pink)">Akiyama Mizuki Linux</b></span></div>
-        <div class="r"><span class="k">ID</span><span class="v">cachyos</span></div>
-        <div class="r"><span class="k">ID_LIKE</span><span class="v">arch</span></div>
-        <div class="r"><span class="k">BUILD_ID</span><span class="v">rolling</span></div>
-        <div class="r"><span class="k">HOME_URL</span><span class="v"><b>www.arcwolf.top</b> ← 指向自己的博客</span></div>
-        <div class="r"><span class="k">LOGO</span><span class="v"><b style="color:var(--pink)">icon_04_unit06_mizuki.png</b> · 400×400</span></div>
+        <div class="r"><span class="k">变量</span><span class="v">CNFG-91b89306-…e989b</span></div>
+        <div class="r"><span class="k">原值</span><span class="v"><b style="color:var(--amber)">Blue Archive</b> · 13B 定长槽</span></div>
+        <div class="r"><span class="k">签名</span><span class="v">57AB3791-5463-4265-B4B7-…</span></div>
+        <div class="r"><span class="k">时间戳</span><span class="v">2021-06-14 20:02:22</span></div>
+        <div class="r"><span class="k">语言</span><span class="v">zh-cn</span></div>
+        <div class="r"><span class="k">铁证</span><span class="v">原厂 <span style="font-family:var(--f-mono)">.rom</span> 偏移 6563021</span></div>
       </div>
     </div>
 
     <div>
-      <div class="kicker" style="color:var(--dim)">机器上的四层身份</div>
+      <div class="kicker" style="color:var(--dim)">改完之后</div>
       <div class="spec" style="margin-top:.7vw">
-        <div class="r"><span class="k">系统名</span><span class="v">Akiyama Mizuki Linux</span></div>
-        <div class="r"><span class="k">内核标题</span><span class="v">Arcwolf Linux With MZK</span></div>
-        <div class="r"><span class="k">机箱标签</span><span class="v">Blue Archive <span style="color:var(--dim)">← 固件内嵌，来源不明</span></span></div>
-        <div class="r"><span class="k">光标</span><span class="v">Akiyama Mizuki (24px)</span></div>
-        <div class="r"><span class="k">主机名</span><span class="v"><b>cachyos-x8664</b> ← 唯一没改的</span></div>
-        <div class="r"><span class="k">归属</span><span class="v"><b>不属于任何 pacman 包</b></span></div>
+        <div class="r"><span class="k">当前值</span><span class="v"><b style="color:var(--pink)">Mizuki</b> · 已写入 efivarfs</span></div>
+        <div class="r"><span class="k">原值备份</span><span class="v">cnfg.bak.20261210-012814.raw</span></div>
+        <div class="r"><span class="k">写入方式</span><span class="v">等长替换 · chattr -i → +i</span></div>
+        <div class="r"><span class="k">脚本</span><span class="v">set_asset_tag.py · AI 写</span></div>
+        <div class="r"><span class="k">其余字段</span><span class="v">时间戳 / 语言 / 校验全保留</span></div>
+        <div class="r"><span class="k">BIOS 镜像</span><span class="v">x513ea_stock.rom · <b>16 MB</b></span></div>
       </div>
     </div>
   </div>
 
   <div class="grid2x2">
-    <div class="pt"><span class="n">01</span><span class="x"><b>这是第七重，也是最深的一重。</b>壁纸、光标、卷标、硬盘图标、开机画面、仓库名——现在轮到<b style="color:var(--pink)">操作系统自报家门的地方</b>。任何一条 <span style="font-family:var(--f-mono)">fastfetch</span>、<span style="font-family:var(--f-mono)">neofetch</span>、<span style="font-family:var(--f-mono)">screenfetch</span>，都会打出「Akiyama Mizuki Linux」。</span></div>
-    <div class="pt"><span class="n">02</span><span class="x"><b>两个名字，两种读法。</b>NAME（<b>Arcwolf Linux With MZK</b>）是主名——<b>你的名字打头，她的缩写收尾</b>；PRETTY_NAME（<b>Akiyama Mizuki Linux</b>）是展示名。<b>一个是"这是谁的机器"，一个是"这台机器是谁的"。</b></span></div>
-    <div class="pt"><span class="n">03</span><span class="x"><b>它不会被更新覆盖。</b><span style="font-family:var(--f-mono)">pacman -Qo /etc/os-release</span> 返回"没有软件包拥有"——因为它<b>不属于任何包</b>。所以 <span style="font-family:var(--f-mono)">pacman -Syu</span> 不会把它改回去。<b>这是唯一一个能永久活下来的定制层。</b></span></div>
-    <div class="pt"><span class="n">04</span><span class="x"><b>你把 HOME_URL 也换成了自己的博客。</b>官方文档、bug 报告、支持社区<b>全部指向 CachyOS</b>——只有主页栏指向 <b style="color:var(--cyan)">www.arcwolf.top</b>。<b>对外的主页是自己家的，其余照旧。</b>而主机名 <span style="font-family:var(--f-mono)">cachyos-x8664</span> 仍没改：改它要重签证书、重配灯塔。<b>你改造到了"改不动"为止。</b></span></div>
+    <div class="pt"><span class="n">01</span><span class="x"><b>原厂固件里写死的就是 "Blue Archive"。</b>你 dump 的 16MB <span style="font-family:var(--f-mono)">x513ea_stock.rom</span> 里，这个字符串出现 <b>2 次</b>，位置紧邻 <span style="font-family:var(--f-mono)">CNFG</span> 变量头，签名、时间戳、<span style="font-family:var(--f-mono)">zh-cn</span> 与当前 efivarfs <b>逐字节一致</b>。<b>这不是二手流转，是出厂烧死的。</b></span></div>
+    <div class="pt"><span class="n">02</span><span class="x"><b>而时间戳是 2021-06-14。</b>《蔚蓝档案》2022 年 2 月才上线。<b style="color:var(--amber)">华硕的工程师在游戏发布前 8 个月，就把游戏名写进了这台机器的固件。</b>他写的时候那游戏还不存在。</span></div>
+    <div class="pt"><span class="n">03</span><span class="x"><b>然后你把它覆写了。</b>不刷 BIOS、不碰 SPI 镜像，只改 NVRAM 里一个 EFI 变量的 13 字节槽位——等长替换，所以校验、时间戳、语言字段全部原样保留，还先备份了原值。<b>你在固件这一层的手艺，和你改 <span style="font-family:var(--f-mono)">os-release</span> 是同一种。</b></span></div>
+    <div class="pt"><span class="n">04</span><span class="x"><b>开机动画也换了。</b>Plymouth 从 <span style="font-family:var(--f-mono)">cachyos-bootanimation</span> 换成 <span style="font-family:var(--f-mono)">mikuboot</span>——AUR 上的 <span style="font-family:var(--f-mono)">plymouth-theme-mikuboot-git</span>，30 帧 1920×1080 的<b style="color:var(--pink)">初音ミク</b>。<b>而 Limine 开机画面是東雲絵名，壁纸光标是暁山瑞希。</b></span></div>
   </div>
 
   <div class="note" style="margin-top:0">
-    <div class="k">THE SEVENTH LAYER</div>
-    <div class="t">前六重都在<b>系统之上</b>：壁纸、光标、卷标、图标、启动画面、仓库。第七重在<b>系统之内</b>——<b style="color:var(--pink)">操作系统对外声明自己是谁</b>。<br>而 NAME 与 PRETTY_NAME 的分裂说明了一切：<b>「Arcwolf Linux With MZK」是这台机器的抬头——你的名字在前，她的缩写在后；「Akiyama Mizuki Linux」是它的本名。</b>前者是关系，后者是归属。<br><b>而机箱里那句 "Blue Archive" 不是你写的</b>——它<b style="color:var(--amber)">写在固件的原始 DMI 表里</b>（偏移 398，紧跟 <span style="font-family:var(--f-mono)">NA\0</span> 长度标记）：同表里主板 Asset Tag 仍是占位串 <span style="font-family:var(--f-mono)">ATN12345678901234567</span>、Location 是 <span style="font-family:var(--f-mono)">MIDDLE</span>，唯独机箱这一格是游戏名。你没装任何改 DMI 的工具，BIOS 也没被刷过（2024-03-28）。<b>它是谁写进去的已经无从查证——可能是原厂彩蛋，可能是二手流转，可能是别人改 BIOS 留下的签名。但肯定不是你。</b><br>而 LOGO 那个字段才是你改的：<b style="color:var(--pink)">官方默认是 <span style="font-family:var(--f-mono)">cachyos</span>，你填了一个 400×400 的 PNG 绝对路径</b>——那是她的头像，躺在你家目录里。KDE 的「系统版本」对话框会直接把它当开机系统的头像显示出来，<b>而那本该是 CachyOS 蓝色方块的位置。</b><br><span style="color:var(--dim)">而这台机器现在的样子：KDE Plasma 6.8.4 · Wayland · 7.3.7-2-cachyos · LiquidGlass/WhiteSur · 2K 120Hz · 内存 23 GiB · swap 用的 zram/zstd。<span style="color:var(--amber)">你把它彻底重写成了 macOS 的样子，然后给内核换上了她的名字。</span></span></div>
+    <div class="k">THE SPLIT</div>
+    <div class="t">同一个 IP 世界观，被你拆开分别安置在系统的不同深度上：<b style="color:var(--pink)">Limine 开机画面是東雲絵名</b>、<b>Plymouth 内核动画是初音ミク</b>、<b style="color:var(--cyan)">壁纸光标是暁山瑞希</b>、<b>机箱 DMI 现在是 Mizuki</b>、<b>系统自报家门是 Arcwolf Linux With MZK</b>。<br>
+    而最狠的一层是：<b>华硕在 2021 年 6 月就替这台机器写好了 "Blue Archive"</b>，八个月后游戏才上线——<b>你只是把别人的伏笔，改成了自己的名字。</b><br>
+    <span style="color:var(--dim)">顺带一提：你的固件工作区里有 <span style="font-family:var(--f-mono)">UEFI-EC-分析报告.md</span>（22KB）、<span style="font-family:var(--f-mono)">uefi_map.json</span>（1.6MB 完整 UEFI 映射）、十几个 <span style="font-family:var(--f-mono)">.fv</span> 固件卷。你 dump 了整块 BIOS，让 AI 逆向出固件结构，然后精准地只改了一个 13 字节的槽位。</span></div>
   </div>
   <span class="slide-num">25 / 30</span>
 </section>
