@@ -1312,7 +1312,7 @@ body::before{
       <div class="spec" style="margin-top:.7vw">
         <div class="r"><span class="k">系统名</span><span class="v">Akiyama Mizuki Linux</span></div>
         <div class="r"><span class="k">内核标题</span><span class="v">Arcwolf Linux With MZK</span></div>
-        <div class="r"><span class="k">机箱标签</span><span class="v">Blue Archive <span style="color:var(--dim)">← 华硕固件原厂彩蛋</span></span></div>
+        <div class="r"><span class="k">机箱标签</span><span class="v">Blue Archive <span style="color:var(--dim)">← 固件内嵌，来源不明</span></span></div>
         <div class="r"><span class="k">光标</span><span class="v">Akiyama Mizuki (24px)</span></div>
         <div class="r"><span class="k">主机名</span><span class="v"><b>cachyos-x8664</b> ← 唯一没改的</span></div>
         <div class="r"><span class="k">归属</span><span class="v"><b>不属于任何 pacman 包</b></span></div>
@@ -1329,7 +1329,7 @@ body::before{
 
   <div class="note" style="margin-top:0">
     <div class="k">THE SEVENTH LAYER</div>
-    <div class="t">前六重都在<b>系统之上</b>：壁纸、光标、卷标、图标、启动画面、仓库。第七重在<b>系统之内</b>——<b style="color:var(--pink)">操作系统对外声明自己是谁</b>。<br>而 NAME 与 PRETTY_NAME 的分裂说明了一切：<b>「Arcwolf Linux With MZK」是这台机器的抬头——你的名字在前，她的缩写在后；「Akiyama Mizuki Linux」是它的本名。</b>前者是关系，后者是归属。<br><b>而机箱里那句 "Blue Archive" 不是你写的</b>——它是<b style="color:var(--amber)">华硕固件出厂就预置的彩蛋</b>：同机型的 <span style="font-family:var(--f-mono)">board_asset_tag</span> 还是占位串 <span style="font-family:var(--f-mono)">ATN12345678901234567</span>，你也没装任何改 DMI 的工具。<b>有些蓝色是厂商送的，不是你涂的。</b><br>而 LOGO 那个字段才是你改的：<b style="color:var(--pink)">官方默认是 <span style="font-family:var(--f-mono)">cachyos</span>，你填了一个 400×400 的 PNG 绝对路径</b>——那是她的头像，躺在你家目录里。KDE 的「系统版本」对话框会直接把它当开机系统的头像显示出来，<b>而那本该是 CachyOS 蓝色方块的位置。</b><br><span style="color:var(--dim)">而这台机器现在的样子：KDE Plasma 6.8.4 · Wayland · 7.3.7-2-cachyos · LiquidGlass/WhiteSur · 2K 120Hz · 内存 23 GiB · swap 用的 zram/zstd。<span style="color:var(--amber)">你把它彻底重写成了 macOS 的样子，然后给内核换上了她的名字。</span></span></div>
+    <div class="t">前六重都在<b>系统之上</b>：壁纸、光标、卷标、图标、启动画面、仓库。第七重在<b>系统之内</b>——<b style="color:var(--pink)">操作系统对外声明自己是谁</b>。<br>而 NAME 与 PRETTY_NAME 的分裂说明了一切：<b>「Arcwolf Linux With MZK」是这台机器的抬头——你的名字在前，她的缩写在后；「Akiyama Mizuki Linux」是它的本名。</b>前者是关系，后者是归属。<br><b>而机箱里那句 "Blue Archive" 不是你写的</b>——它<b style="color:var(--amber)">写在固件的原始 DMI 表里</b>（偏移 398，紧跟 <span style="font-family:var(--f-mono)">NA\0</span> 长度标记）：同表里主板 Asset Tag 仍是占位串 <span style="font-family:var(--f-mono)">ATN12345678901234567</span>、Location 是 <span style="font-family:var(--f-mono)">MIDDLE</span>，唯独机箱这一格是游戏名。你没装任何改 DMI 的工具，BIOS 也没被刷过（2024-03-28）。<b>它是谁写进去的已经无从查证——可能是原厂彩蛋，可能是二手流转，可能是别人改 BIOS 留下的签名。但肯定不是你。</b><br>而 LOGO 那个字段才是你改的：<b style="color:var(--pink)">官方默认是 <span style="font-family:var(--f-mono)">cachyos</span>，你填了一个 400×400 的 PNG 绝对路径</b>——那是她的头像，躺在你家目录里。KDE 的「系统版本」对话框会直接把它当开机系统的头像显示出来，<b>而那本该是 CachyOS 蓝色方块的位置。</b><br><span style="color:var(--dim)">而这台机器现在的样子：KDE Plasma 6.8.4 · Wayland · 7.3.7-2-cachyos · LiquidGlass/WhiteSur · 2K 120Hz · 内存 23 GiB · swap 用的 zram/zstd。<span style="color:var(--amber)">你把它彻底重写成了 macOS 的样子，然后给内核换上了她的名字。</span></span></div>
   </div>
   <span class="slide-num">25 / 30</span>
 </section>
