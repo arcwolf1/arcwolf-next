@@ -6,6 +6,7 @@ import { LinkPresets } from "../../../constants/link-presets"
 import { LinkPreset, type NavBarLink } from "../../../types/config"
 import { url } from "../../../utils/url-utils"
 import LayoutSwitch from "../../control/LayoutSwitch.svelte"
+import SkinSwitch from "../../control/SkinSwitch.svelte"
 import ThemeSwitch from "../../control/ThemeSwitch.svelte"
 import DisplaySettings from "../../features/settings/DisplaySettings.svelte"
 import WallpaperSwitch from "../../features/settings/WallpaperSwitch.svelte"
@@ -110,9 +111,12 @@ const iconWebpSrc = hasIconPngFallback ? iconSrc.replace(/\.png$/i, ".webp") : i
                 modeSwitchDisplay === "desktop" ? "hidden md:block" :
                 modeSwitchDisplay === "both" ? "block" : "hidden md:block"
             ]}>
-                <WallpaperSwitch client:only="svelte"></WallpaperSwitch>
+                <div id="wallpaper-switch-wrap">
+                    <WallpaperSwitch client:only="svelte"></WallpaperSwitch>
+                </div>
             </div>
             <ThemeSwitch client:only="svelte"></ThemeSwitch>
+            <SkinSwitch client:only="svelte"></SkinSwitch>
             {siteConfig.trainIcon?.enable && (
                 <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener noreferrer" aria-label="Train" class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90 inline-flex items-center justify-center">
                     <Icon name="material-symbols:train-outline" class="text-[1.25rem]"></Icon>

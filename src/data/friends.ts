@@ -124,6 +124,14 @@ export const friendsData: FriendItem[] = [
 		imgurl: "https://mingblog.site/icons/icon-512.png",
 		tags: ["blog"], // 博客头像
 	},
+	{
+	id: 23,
+	title: "xxtsoft", // 博客名称
+	siteurl: "https://xxtsoft.top", // 博客地址
+	desc: "由站长@xxt8582753亲手打造的web小窝", // 博客描述
+	imgurl: "https://mingblog.site/favicon.ico",
+	tags: ["blog"], // 博客头像
+	},
 ];
 
 // 获取所有友情链接数据

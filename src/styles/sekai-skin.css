@@ -1,0 +1,1523 @@
+/* ==========================================================================
+   sekai-skin.css
+   --------------------------------------------------------------------------
+   「SEKAI」皮肤层，只在 <html data-skin="sekai"> 时生效。
+
+   取自游戏本体里能拿到的东西：应用图标的天空蓝到蓝紫渐变、白底、圆角界面。
+   强调色（#4EA8E7 / #5072C1）直接来自 res/mipmap-xxhdpi/app_icon.png 的采样；
+   五个单元色是游戏里固定的阵营色，用来做页首色带和标签。
+
+   与「终末地风格」相反的取向：圆角、柔光、彩色；不切角、不用细线硬分割。
+   ========================================================================== */
+
+/* ---------- 1. 变量：浅色 ---------- */
+
+html[data-skin="sekai"] {
+	/* 皮肤自己的 token */
+	--sk-paper: #f5f9fd;
+	--sk-panel: #ffffff;
+	--sk-ink: #1b2430;
+	--sk-ink-2: #5e7186;
+	--sk-line: #e2ebf4;
+	--sk-chip: #edf4fb;
+	--sk-accent: #4ea8e7; /* 图标天空蓝 */
+	--sk-accent-2: #5072c1; /* 图标蓝紫 */
+	--sk-glow: rgba(78, 168, 231, 0.28);
+
+	/* 五个单元色（游戏内固定） */
+	--sk-u1: #4455dd; /* Leo/need */
+	--sk-u2: #1dd1a1; /* MORE MORE JUMP! */
+	--sk-u3: #ee1166; /* Vivid BAD SQUAD */
+	--sk-u4: #ff9900; /* Wonderlands×Showtime */
+	--sk-u5: #884499; /* 25 时，Nightcord de. */
+
+	--sk-radius: 16px;
+	--sk-radius-sm: 10px;
+	--sk-font-ui: "ZenMaruGothic-Medium", "Harmony OS Sans SC", "Noto Sans SC",
+		"PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+	/* 站点变量：换掉整站底色 */
+	--radius-large: 16px;
+	--page-bg: #f5f9fd;
+	--card-bg: #ffffff;
+	--card-bg-transparent: rgba(255, 255, 255, 0.88);
+	--primary: #5072c1;
+	--deep-text: #1b2430;
+	--title-active: #3a6fc4;
+	--text-color: #1b2430;
+
+	--btn-content: #2c4a6e;
+	--btn-regular-bg: #edf4fb;
+	--btn-regular-bg-hover: #dcebfa;
+	--btn-regular-bg-active: #cbe0f6;
+	--btn-plain-bg-hover: #edf4fb;
+	--btn-plain-bg-active: #dcebfa;
+	--btn-card-bg-hover: #f4f9fe;
+	--btn-card-bg-active: #e7f1fb;
+	--enter-btn-bg: #edf4fb;
+	--enter-btn-bg-hover: #dcebfa;
+	--enter-btn-bg-active: #cbe0f6;
+
+	--line-divider: #e2ebf4;
+	--line-color: #e2ebf4;
+	--meta-divider: #cbd9e6;
+	--content-meta: #5e7186;
+
+	--inline-code-bg: #edf4fb;
+	--inline-code-color: #2c4a6e;
+	--selection-bg: #cfe7fa;
+	--codeblock-selection: #cfe7fa;
+	--codeblock-bg: #ffffff;
+	--codeblock-topbar-bg: #edf4fb;
+	--license-block-bg: #f5f9fd;
+
+	--link-underline: #bbd6ee;
+	--link-hover: #3a6fc4;
+	--link-active: #2c4a6e;
+
+	--float-panel-bg: #ffffff;
+	--toc-badge-bg: #edf4fb;
+}
+
+/* ---------- 2. 变量：深色 ---------- */
+
+html.dark[data-skin="sekai"] {
+	--sk-paper: #0f1720;
+	--sk-panel: #18222d;
+	--sk-ink: #eaf2fa;
+	--sk-ink-2: #9db1c4;
+	--sk-line: #26323e;
+	--sk-chip: #1f2b37;
+	--sk-accent: #6cc0f0;
+	--sk-accent-2: #8aa8e8;
+	--sk-glow: rgba(108, 192, 240, 0.22);
+
+	--page-bg: #0f1720;
+	--card-bg: #18222d;
+	--card-bg-transparent: rgba(24, 34, 45, 0.9);
+	--primary: #6cc0f0;
+	--deep-text: #eaf2fa;
+	--title-active: #8aa8e8;
+	--text-color: #eaf2fa;
+
+	--btn-content: #cfe6f8;
+	--btn-regular-bg: #1f2b37;
+	--btn-regular-bg-hover: #283645;
+	--btn-regular-bg-active: #32414f;
+	--btn-plain-bg-hover: #1f2b37;
+	--btn-plain-bg-active: #283645;
+	--btn-card-bg-hover: #1e2a36;
+	--btn-card-bg-active: #26333f;
+	--enter-btn-bg: #1f2b37;
+	--enter-btn-bg-hover: #283645;
+	--enter-btn-bg-active: #32414f;
+
+	--line-divider: #26323e;
+	--line-color: #26323e;
+	--meta-divider: #3a4a58;
+	--content-meta: #9db1c4;
+
+	--inline-code-bg: #1f2b37;
+	--inline-code-color: #cfe6f8;
+	--selection-bg: #2b4a63;
+	--codeblock-bg: #131c25;
+	--codeblock-topbar-bg: #0f1720;
+	--license-block-bg: #131c25;
+
+	--link-underline: #35506a;
+	--link-hover: #8aa8e8;
+	--link-active: #6cc0f0;
+
+	--float-panel-bg: #18222d;
+	--toc-badge-bg: #1f2b37;
+}
+
+/* ---------- 3. 舞台：白底 + 天光 ---------- */
+
+html[data-skin="sekai"] body {
+	background:
+		radial-gradient(
+			1100px 520px at 50% -12%,
+			#e3f3ff 0%,
+			rgba(227, 243, 255, 0) 62%
+		),
+		var(--sk-paper) !important;
+	color: var(--sk-ink);
+	font-family: var(--sk-font-ui);
+	-webkit-font-smoothing: antialiased;
+}
+
+html.dark[data-skin="sekai"] body {
+	background:
+		radial-gradient(
+			1100px 520px at 50% -12%,
+			#16324a 0%,
+			rgba(22, 50, 74, 0) 62%
+		),
+		var(--sk-paper) !important;
+}
+
+/* 全屏壁纸让位给舞台 */
+html[data-skin="sekai"] [data-fullscreen-wallpaper] {
+	display: none !important;
+}
+
+/* 页首色带：五个单元色，游戏里到处都是这条 */
+html[data-skin="sekai"] body::before {
+	content: "";
+	position: fixed;
+	inset: 0 0 auto 0;
+	height: 4px;
+	z-index: 9999;
+	pointer-events: none;
+	background: linear-gradient(
+		90deg,
+		var(--sk-u1) 0 20%,
+		var(--sk-u2) 20% 40%,
+		var(--sk-u3) 40% 60%,
+		var(--sk-u4) 60% 80%,
+		var(--sk-u5) 80% 100%
+	);
+}
+
+/* 柔和的一束舞台光，落在首屏上方 */
+html[data-skin="sekai"] body::after {
+	content: "";
+	position: fixed;
+	left: 50%;
+	top: -18vh;
+	width: min(1200px, 120vw);
+	height: 60vh;
+	transform: translateX(-50%);
+	z-index: 0;
+	pointer-events: none;
+	background: radial-gradient(
+		50% 50% at 50% 50%,
+		rgba(78, 168, 231, 0.16) 0%,
+		rgba(78, 168, 231, 0) 70%
+	);
+}
+
+html.dark[data-skin="sekai"] body::after {
+	background: radial-gradient(
+		50% 50% at 50% 50%,
+		rgba(108, 192, 240, 0.14) 0%,
+		rgba(108, 192, 240, 0) 70%
+	);
+}
+
+html[data-skin="sekai"] ::selection {
+	background: #cfe7fa;
+	color: #14324a;
+}
+
+html[data-skin="sekai"] :focus-visible {
+	outline: 2px solid var(--sk-accent);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+/* ---------- 4. 顶栏：白色浮条 ---------- */
+
+html[data-skin="sekai"] #navbar > div:nth-child(2) {
+	background: rgba(255, 255, 255, 0.9) !important;
+	backdrop-filter: blur(16px) saturate(1.4) !important;
+	-webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
+	border: 1px solid rgba(226, 235, 244, 0.9);
+	border-top: 0;
+	box-shadow: 0 10px 30px -18px rgba(27, 36, 48, 0.35);
+}
+
+html.dark[data-skin="sekai"] #navbar > div:nth-child(2) {
+	background: rgba(24, 34, 45, 0.9) !important;
+	border-color: rgba(38, 50, 62, 0.9);
+}
+
+html[data-skin="sekai"] #navbar > div:first-child {
+	background: transparent !important;
+}
+
+/* 悬停：淡蓝药丸，不是方块 */
+html[data-skin="sekai"] #navbar .btn-plain::before {
+	border-radius: 999px !important;
+}
+
+html[data-skin="sekai"] #navbar .btn-plain:hover {
+	color: var(--sk-accent-2) !important;
+}
+
+html[data-skin="sekai"] #navbar-links-container a {
+	font-family: var(--sk-font-ui);
+	font-weight: 700;
+	letter-spacing: 0.01em;
+}
+
+/* 顶栏里的弹出面板：白底圆角 + 柔光 */
+html[data-skin="sekai"]
+	#navbar
+	:is(
+		.dropdown-content,
+		.float-panel,
+		#nav-menu-panel,
+		#display-setting,
+		#search-panel,
+		#translate-panel,
+		#mobile-toc-panel
+	) {
+	background: var(--sk-panel) !important;
+	border: 1px solid var(--sk-line) !important;
+	border-radius: 18px !important;
+	box-shadow: 0 24px 60px -28px rgba(27, 36, 48, 0.45) !important;
+	overflow: hidden;
+}
+
+html[data-skin="sekai"] #navbar .dropdown-item {
+	border-radius: 12px !important;
+	color: var(--sk-ink) !important;
+	font-family: var(--sk-font-ui);
+}
+
+html[data-skin="sekai"] #navbar .dropdown-item:hover {
+	background: var(--sk-chip) !important;
+	color: var(--sk-accent-2) !important;
+}
+
+html[data-skin="sekai"] #navbar input {
+	background: var(--sk-chip) !important;
+	color: var(--sk-ink) !important;
+	border: 1px solid var(--sk-line) !important;
+	border-radius: 999px !important;
+}
+
+/* ---------- 5. 首屏：游戏主界面 ---------- */
+
+.skin-masthead {
+	display: none;
+}
+
+/* 整块就是一台"屏幕"：场景铺满，HUD 浮在上面 */
+html[data-skin="sekai"] .skin-masthead {
+	display: block;
+	position: relative;
+	margin: 0 0 1rem;
+	height: clamp(26rem, 62vh, 34rem);
+	border-radius: 26px;
+	overflow: hidden;
+	isolation: isolate;
+	/* 图片没加载出来时，底下这层渐变 + 斜纹顶住，不至于空一片 */
+	background:
+		repeating-linear-gradient(
+			-24deg,
+			rgba(255, 255, 255, 0.12) 0 2px,
+			transparent 2px 22px
+		),
+		radial-gradient(
+			90% 80% at 12% 0%,
+			rgba(255, 255, 255, 0.45) 0%,
+			rgba(255, 255, 255, 0) 55%
+		),
+		linear-gradient(132deg, #4ea8e7 0%, #5f7fe0 40%, #a06ad8 74%, #e06ab0 100%);
+	box-shadow: 0 34px 70px -40px rgba(78, 120, 231, 0.9);
+}
+
+html.dark[data-skin="sekai"] .skin-masthead {
+	background: linear-gradient(
+		132deg,
+		#1d5f92 0%,
+		#35407e 42%,
+		#5b3579 76%,
+		#7a2f5c 100%
+	);
+}
+
+/* 场景图 + 上下压暗，保证白字读得出来 */
+html[data-skin="sekai"] .skin-masthead-scene {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+}
+
+html[data-skin="sekai"] .skin-masthead-scene-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: 50% 45%;
+}
+
+html[data-skin="sekai"] .skin-masthead-scrim {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		180deg,
+		rgba(8, 12, 32, 0.55) 0%,
+		rgba(8, 12, 32, 0) 26%,
+		rgba(8, 12, 32, 0) 52%,
+		rgba(8, 12, 32, 0.66) 100%
+	);
+}
+
+/* 顶部：左边站点标识，右边 HUD */
+html[data-skin="sekai"] .skin-masthead-top {
+	position: absolute;
+	inset: 1rem 1rem auto 1rem;
+	z-index: 3;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+html[data-skin="sekai"] .skin-masthead-brand {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1rem;
+	color: #fff;
+	text-decoration: none;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+html[data-skin="sekai"] .skin-masthead-brand-name {
+	font-family: var(--sk-font-ui);
+	font-size: 1.05rem;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+}
+
+html[data-skin="sekai"] .skin-masthead-brand-sub {
+	font-family: var(--sk-font-ui);
+	font-size: 0.75rem;
+	opacity: 0.85;
+}
+
+html[data-skin="sekai"] .skin-masthead-hud {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+html[data-skin="sekai"] .skin-masthead-hud > li {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.32rem 0.75rem;
+	border-radius: 999px;
+	background: rgba(14, 18, 40, 0.45);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	backdrop-filter: blur(10px);
+	color: #fff;
+	font-family: var(--sk-font-ui);
+	font-size: 0.82rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+html[data-skin="sekai"] .skin-masthead-hud svg {
+	width: 1rem;
+	height: 1rem;
+	opacity: 0.92;
+}
+
+/* TAP! 气泡：最新一篇 */
+html[data-skin="sekai"] .skin-masthead-quest {
+	position: absolute;
+	left: 1rem;
+	top: 4.4rem;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	max-width: min(26rem, 72%);
+	padding: 0.55rem 1rem 0.55rem 0.6rem;
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.95);
+	box-shadow: 0 16px 34px -20px rgba(8, 16, 48, 0.9);
+	text-decoration: none;
+	transition:
+		transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 180ms ease;
+}
+
+html[data-skin="sekai"] .skin-masthead-quest:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 22px 40px -22px rgba(8, 16, 48, 0.95);
+}
+
+html[data-skin="sekai"] .skin-masthead-quest-tap {
+	position: absolute;
+	top: -0.55rem;
+	left: 0.6rem;
+	padding: 0.06rem 0.45rem;
+	border-radius: 999px;
+	background: #37c07a;
+	color: #fff;
+	font-family: var(--sk-font-ui);
+	font-size: 0.6rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+}
+
+html[data-skin="sekai"] .skin-masthead-quest-icon {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 2.1rem;
+	height: 2.1rem;
+	border-radius: 11px;
+	background: linear-gradient(135deg, #5fd0a0 0%, #37c07a 100%);
+	color: #fff;
+}
+
+html[data-skin="sekai"] .skin-masthead-quest-icon svg {
+	width: 1.15rem;
+	height: 1.15rem;
+}
+
+html[data-skin="sekai"] .skin-masthead-quest-body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.05rem;
+	min-width: 0;
+}
+
+html[data-skin="sekai"] .skin-masthead-quest-label {
+	font-family: var(--sk-font-ui);
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: #3f8fd0;
+}
+
+html[data-skin="sekai"] .skin-masthead-quest-body b {
+	overflow: hidden;
+	font-family: var(--sk-font-ui);
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: #1b2430;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* 活动卡：上一篇 */
+html[data-skin="sekai"] .skin-masthead-event {
+	position: absolute;
+	left: 1rem;
+	bottom: 5.4rem;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	gap: 0.18rem;
+	width: min(21rem, 62%);
+	padding: 0.75rem 1rem 0.8rem;
+	border-radius: 16px;
+	background: linear-gradient(
+		160deg,
+		rgba(255, 255, 255, 0.97) 0%,
+		rgba(236, 245, 255, 0.94) 100%
+	);
+	text-decoration: none;
+	box-shadow: 0 20px 44px -26px rgba(8, 16, 48, 0.9);
+	transition:
+		transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 180ms ease;
+}
+
+/* 渐变描边，像游戏里的活动横幅 */
+html[data-skin="sekai"] .skin-masthead-event::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	padding: 2px;
+	border-radius: 16px;
+	background: linear-gradient(
+		135deg,
+		var(--sk-u1) 0%,
+		var(--sk-u3) 52%,
+		var(--sk-u4) 100%
+	);
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	mask-composite: exclude;
+	pointer-events: none;
+}
+
+html[data-skin="sekai"] .skin-masthead-event:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 26px 50px -28px rgba(8, 16, 48, 0.95);
+}
+
+html[data-skin="sekai"] .skin-masthead-event-tag {
+	font-family: var(--sk-font-ui);
+	font-size: 0.65rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	color: var(--sk-u3);
+}
+
+html[data-skin="sekai"] .skin-masthead-event-title {
+	font-family: var(--sk-font-ui);
+	font-size: 0.92rem;
+	font-weight: 700;
+	line-height: 1.45;
+	color: #1b2430;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+html[data-skin="sekai"] .skin-masthead-event-meta {
+	font-family: var(--sk-font-ui);
+	font-size: 0.72rem;
+	color: #6b7f93;
+	font-variant-numeric: tabular-nums;
+}
+
+/* 底部标签栏：五格，当前项压亮 */
+html[data-skin="sekai"] .skin-masthead-tabs {
+	position: absolute;
+	left: 50%;
+	bottom: 1rem;
+	z-index: 4;
+	display: flex;
+	align-items: stretch;
+	gap: 0.15rem;
+	padding: 0.35rem;
+	border-radius: 999px;
+	background: rgba(12, 16, 32, 0.55);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	backdrop-filter: blur(14px);
+	transform: translateX(-50%);
+	box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.95);
+}
+
+html[data-skin="sekai"] .skin-masthead-tab {
+	display: grid;
+	grid-template-columns: auto auto;
+	grid-template-areas:
+		"i l"
+		"i e";
+	align-items: center;
+	column-gap: 0.4rem;
+	min-width: 5.4rem;
+	padding: 0.35rem 0.85rem;
+	border-radius: 999px;
+	color: rgba(255, 255, 255, 0.82);
+	text-decoration: none;
+	transition:
+		background-color 160ms ease,
+		color 160ms ease;
+}
+
+html[data-skin="sekai"] .skin-masthead-tab svg {
+	grid-area: i;
+	width: 1.35rem;
+	height: 1.35rem;
+}
+
+html[data-skin="sekai"] .skin-masthead-tab-label {
+	grid-area: l;
+	font-family: var(--sk-font-ui);
+	font-size: 0.82rem;
+	font-weight: 700;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+html[data-skin="sekai"] .skin-masthead-tab-en {
+	grid-area: e;
+	font-family: var(--sk-font-ui);
+	font-size: 0.55rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	line-height: 1;
+	opacity: 0.65;
+}
+
+html[data-skin="sekai"] .skin-masthead-tab:hover {
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+}
+
+html[data-skin="sekai"] .skin-masthead-tab.is-current {
+	background: rgba(255, 255, 255, 0.2);
+	color: #fff;
+}
+
+html[data-skin="sekai"] .skin-masthead-tab.is-current .skin-masthead-tab-en {
+	opacity: 1;
+}
+
+/* 这套主界面不用终末地那块字标排版 */
+html[data-skin="sekai"] .skin-masthead-copy,
+html[data-skin="sekai"] .skin-masthead-hatch,
+html[data-skin="sekai"] .skin-masthead-portrait {
+	display: none;
+}
+
+/* 首页不要顶栏：导航和开关全部并进这块卡片 */
+html[data-skin="sekai"] body:has(.skin-masthead) #top-row {
+	display: none;
+}
+
+/* 顶栏没了，把卡片往上顶到页面最上沿 */
+html[data-skin="sekai"] body:has(.skin-masthead) .skin-masthead {
+	margin-top: calc(-1 * var(--panel-top, 5.5rem));
+}
+
+/* 右侧竖排按钮 */
+html[data-skin="sekai"] .skin-rail {
+	position: absolute;
+	right: 1rem;
+	top: 50%;
+	z-index: 4;
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+	transform: translateY(-50%);
+}
+
+html[data-skin="sekai"] .skin-rail-btn {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.9);
+	color: #3f63b8;
+	cursor: pointer;
+	backdrop-filter: blur(8px);
+	box-shadow: 0 12px 26px -14px rgba(8, 16, 48, 0.8);
+	transition:
+		transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+		background-color 160ms ease;
+}
+
+html[data-skin="sekai"] .skin-rail-btn:hover {
+	transform: translateY(-2px);
+	background: #fff;
+}
+
+html[data-skin="sekai"] .skin-rail-btn svg {
+	width: 1.2rem;
+	height: 1.2rem;
+}
+
+html[data-skin="sekai"] .skin-rail-label {
+	font-family: var(--sk-font-ui);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+/* 标签栏里带子菜单的那一格 */
+html[data-skin="sekai"] .skin-masthead-tab-menu {
+	position: relative;
+}
+
+html[data-skin="sekai"] .skin-masthead-tab-menu > summary {
+	list-style: none;
+	cursor: pointer;
+}
+
+html[data-skin="sekai"] .skin-masthead-tab-menu > summary::-webkit-details-marker {
+	display: none;
+}
+
+html[data-skin="sekai"] .skin-masthead-tab-menu[open] > summary {
+	background: rgba(255, 255, 255, 0.2);
+	color: #fff;
+}
+
+html[data-skin="sekai"] .skin-masthead-sheet {
+	position: absolute;
+	right: 0;
+	bottom: calc(100% + 0.6rem);
+	display: flex;
+	flex-direction: column;
+	gap: 0.1rem;
+	min-width: 12rem;
+	padding: 0.35rem;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 14px;
+	background: rgba(12, 16, 32, 0.92);
+	backdrop-filter: blur(14px);
+	box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+}
+
+html[data-skin="sekai"] .skin-masthead-sheet-item {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.45rem 0.7rem;
+	border-radius: 10px;
+	color: #fff;
+	font-family: var(--sk-font-ui);
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+html[data-skin="sekai"] .skin-masthead-sheet-item:hover {
+	background: rgba(255, 255, 255, 0.14);
+}
+
+html[data-skin="sekai"] .skin-masthead-sheet-item svg {
+	width: 1rem;
+	height: 1rem;
+	opacity: 0.9;
+}
+
+/* ---------- 6. 列表：一张张浮起来的卡 ---------- */
+
+html[data-skin="sekai"] .card-base {
+	background: var(--sk-panel) !important;
+	border: 1px solid var(--sk-line);
+	border-radius: var(--sk-radius);
+	box-shadow: 0 10px 30px -24px rgba(27, 36, 48, 0.45);
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+	transition:
+		transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 200ms ease,
+		border-color 200ms ease;
+}
+
+/* 列表模式：卡片之间留缝，不拼成台账 */
+html[data-skin="sekai"] #post-list-container.list-mode {
+	gap: 0.75rem !important;
+	background: transparent;
+	border: 0;
+}
+
+html[data-skin="sekai"] #post-list-container.list-mode > .card-base {
+	position: relative;
+	border: 1px solid var(--sk-line);
+	overflow: hidden;
+}
+
+html[data-skin="sekai"] #post-list-container.list-mode > .card-base::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 14px;
+	bottom: 14px;
+	width: 4px;
+	border-radius: 0 999px 999px 0;
+	background: linear-gradient(
+		180deg,
+		var(--sk-accent) 0%,
+		var(--sk-accent-2) 100%
+	);
+	opacity: 0;
+	transition: opacity 200ms ease;
+	pointer-events: none;
+	z-index: 2;
+}
+
+html[data-skin="sekai"] #post-list-container.list-mode > .card-base:hover {
+	transform: translateY(-2px);
+	border-color: #cfe4f7;
+	box-shadow: 0 20px 44px -26px var(--sk-glow);
+}
+
+html[data-skin="sekai"]
+	#post-list-container.list-mode
+	> .card-base:hover::before {
+	opacity: 1;
+}
+
+html[data-skin="sekai"] #post-list-container.grid-mode {
+	gap: 0.75rem !important;
+	background: transparent;
+	border: 0;
+}
+
+/* 标题：圆体加粗，前面那条竖线换成渐变短条 */
+html[data-skin="sekai"] .card-base a.font-bold {
+	font-family: var(--sk-font-ui);
+	font-weight: 700 !important;
+	letter-spacing: 0.01em;
+	color: var(--sk-ink) !important;
+}
+
+html[data-skin="sekai"] .card-base a.font-bold::before {
+	width: 4px !important;
+	height: 1.1em !important;
+	border-radius: 999px !important;
+	background: linear-gradient(
+		180deg,
+		var(--sk-accent) 0%,
+		var(--sk-accent-2) 100%
+	) !important;
+}
+
+html[data-skin="sekai"] .card-base a.font-bold:hover {
+	color: var(--sk-accent-2) !important;
+}
+
+/* 标签：药丸 */
+html[data-skin="sekai"] .btn-regular {
+	background: var(--sk-chip) !important;
+	color: #2c4a6e !important;
+	border-radius: 999px !important;
+	font-family: var(--sk-font-ui);
+	font-size: 0.75rem;
+	font-weight: 700;
+	padding-left: 0.7rem;
+	padding-right: 0.7rem;
+	transition:
+		background-color 160ms ease,
+		color 160ms ease;
+}
+
+html.dark[data-skin="sekai"] .btn-regular {
+	color: #cfe6f8 !important;
+}
+
+html[data-skin="sekai"] .btn-regular:hover {
+	background: var(--sk-accent) !important;
+	color: #ffffff !important;
+}
+
+/* 元数据小图标：淡蓝圆角方块 */
+html[data-skin="sekai"] .meta-icon {
+	background: var(--sk-chip) !important;
+	color: var(--sk-accent-2) !important;
+	border-radius: 8px !important;
+}
+
+/* 行尾进入块：圆形箭头 */
+html[data-skin="sekai"] #post-list-container .btn-regular.absolute {
+	background: var(--sk-chip) !important;
+	border: 0 !important;
+	border-radius: 14px !important;
+	color: var(--sk-accent-2) !important;
+}
+
+html[data-skin="sekai"]
+	#post-list-container
+	.card-base:hover
+	.btn-regular.absolute {
+	background: linear-gradient(
+		180deg,
+		var(--sk-accent) 0%,
+		var(--sk-accent-2) 100%
+	) !important;
+	color: #ffffff !important;
+}
+
+/* ---------- 7. 侧栏部件 ---------- */
+
+html[data-skin="sekai"] widget-layout {
+	border-radius: var(--sk-radius) !important;
+}
+
+html[data-skin="sekai"] widget-layout > div.font-bold {
+	margin: 1.15rem 1.1rem 0.85rem !important;
+	padding: 0 0 0.55rem !important;
+	border-bottom: 1px dashed var(--sk-line);
+	font-family: var(--sk-font-ui);
+	font-size: 1rem !important;
+	font-weight: 700;
+	color: var(--sk-ink) !important;
+}
+
+/* 标题前的短竖条换成一颗渐变圆点 */
+html[data-skin="sekai"] widget-layout > div.font-bold::before {
+	content: "" !important;
+	position: static !important;
+	width: 8px !important;
+	height: 8px !important;
+	margin-right: 0.5rem;
+	border-radius: 50% !important;
+	background: linear-gradient(
+		135deg,
+		var(--sk-accent) 0%,
+		var(--sk-accent-2) 100%
+	) !important;
+	box-shadow: 0 0 0 3px rgba(78, 168, 231, 0.16);
+}
+
+html[data-skin="sekai"] .widget-header {
+	margin: 1.15rem 1.1rem 0.85rem !important;
+	padding: 0 0 0.55rem;
+	border-bottom: 1px dashed var(--sk-line);
+	font-family: var(--sk-font-ui);
+	font-size: 1rem !important;
+	color: var(--sk-ink) !important;
+}
+
+html[data-skin="sekai"] .widget-header::before {
+	content: "" !important;
+	position: static !important;
+	width: 8px !important;
+	height: 8px !important;
+	margin-right: 0.5rem;
+	border-radius: 50% !important;
+	background: linear-gradient(
+		135deg,
+		var(--sk-accent) 0%,
+		var(--sk-accent-2) 100%
+	) !important;
+}
+
+html[data-skin="sekai"] .widget-header-icon {
+	color: var(--sk-accent-2) !important;
+}
+
+html[data-skin="sekai"]
+	.card-base
+	:is(
+		.text-neutral-900,
+		.text-neutral-800,
+		.text-neutral-700,
+		.text-neutral-100,
+		.text-neutral-50
+	) {
+	color: var(--sk-ink) !important;
+}
+
+html[data-skin="sekai"]
+	.card-base
+	:is(.text-neutral-600, .text-neutral-500, .text-neutral-400) {
+	color: var(--sk-ink-2) !important;
+}
+
+/* 站点写死的浅色调收成淡蓝 */
+html[data-skin="sekai"] [class*="oklch(0.95_0.025"],
+html[data-skin="sekai"] [class*="oklch(92%_0.01"] {
+	background: var(--sk-chip) !important;
+	color: var(--sk-accent-2) !important;
+}
+
+/* 日历里今天：单元色圆点 */
+html[data-skin="sekai"] [class*="bg-[var(--primary)]/10"] {
+	background: var(--sk-chip) !important;
+	color: var(--sk-accent-2) !important;
+	border: 1px solid var(--sk-accent) !important;
+	border-radius: 999px !important;
+}
+
+/* 告警不用红：淡蓝底 + 蓝字 */
+html[data-skin="sekai"] .card-base [class*="text-red"]:not(button),
+html[data-skin="sekai"] .card-base [class*="text-rose"]:not(button) {
+	color: var(--sk-accent-2) !important;
+	background: var(--sk-chip) !important;
+	border-radius: 999px;
+	padding: 0 0.4em;
+}
+
+/* ---------- 8. 正文 ---------- */
+
+html[data-skin="sekai"] .prose {
+	font-family: var(--sk-font-ui);
+	font-size: 1.0625rem;
+	line-height: 1.9;
+	color: var(--sk-ink);
+}
+
+html[data-skin="sekai"] .prose :is(h1, h2, h3, h4, h5, h6) {
+	font-family: var(--sk-font-ui);
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	color: var(--sk-ink);
+}
+
+html[data-skin="sekai"] .prose h2 {
+	position: relative;
+	padding-bottom: 0.5rem;
+	border-bottom: 0;
+}
+
+html[data-skin="sekai"] .prose h2::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 3.5rem;
+	height: 4px;
+	border-radius: 999px;
+	background: linear-gradient(
+		90deg,
+		var(--sk-accent) 0%,
+		var(--sk-accent-2) 100%
+	);
+}
+
+html[data-skin="sekai"] .prose a {
+	color: var(--sk-accent-2);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+	text-decoration-color: var(--link-underline);
+}
+
+html[data-skin="sekai"] .prose a:hover {
+	color: var(--sk-accent);
+}
+
+html[data-skin="sekai"] .prose blockquote {
+	border-left: 4px solid var(--sk-accent);
+	background: var(--sk-chip);
+	border-radius: 0 12px 12px 0;
+	padding: 0.9rem 1.1rem;
+	font-style: normal;
+	color: var(--sk-ink-2);
+}
+
+html[data-skin="sekai"] blockquote.admonition {
+	border-left: 4px solid var(--sk-accent) !important;
+	background: var(--sk-chip) !important;
+	border-radius: 0 12px 12px 0;
+	padding: 0.9rem 1.1rem;
+	/* 原样式在左边用 inset 阴影又画了一条警示色，去掉 */
+	box-shadow: none !important;
+}
+
+html[data-skin="sekai"] blockquote.admonition .bdm-title {
+	color: var(--sk-accent-2) !important;
+}
+
+html[data-skin="sekai"] blockquote.admonition .bdm-title::before {
+	background: var(--sk-accent-2) !important;
+}
+
+html[data-skin="sekai"] .prose :not(pre) > code {
+	background: var(--sk-chip);
+	color: #2c4a6e;
+	border-radius: 6px;
+	padding: 0.12em 0.4em;
+}
+
+html.dark[data-skin="sekai"] .prose :not(pre) > code {
+	color: #cfe6f8;
+}
+
+html[data-skin="sekai"] .prose pre {
+	border: 1px solid var(--sk-line);
+	border-radius: 14px;
+	overflow: hidden;
+}
+
+html[data-skin="sekai"] .prose img {
+	border-radius: 14px;
+	border: 1px solid var(--sk-line);
+}
+
+html[data-skin="sekai"] .prose table {
+	border-collapse: separate;
+	border-spacing: 0;
+	border-radius: 12px;
+	overflow: hidden;
+	font-variant-numeric: tabular-nums;
+}
+
+html[data-skin="sekai"] .prose :is(th, td) {
+	border: 0;
+	border-bottom: 1px solid var(--sk-line);
+}
+
+html[data-skin="sekai"] .prose th {
+	background: var(--sk-chip);
+	font-weight: 700;
+	color: var(--sk-ink);
+}
+
+/* ---------- 9. 按钮与浮层 ---------- */
+
+html[data-skin="sekai"] .float-panel {
+	background: var(--sk-panel) !important;
+	border: 1px solid var(--sk-line) !important;
+	border-radius: 18px !important;
+	box-shadow: 0 24px 60px -30px rgba(27, 36, 48, 0.45) !important;
+}
+
+html[data-skin="sekai"] .link-underline {
+	text-decoration-style: solid;
+	text-decoration-thickness: 1px;
+	text-decoration-color: var(--link-underline);
+}
+
+html[data-skin="sekai"] footer {
+	border-top: 1px dashed var(--sk-line);
+	font-family: var(--sk-font-ui);
+	font-size: 0.8125rem;
+	color: var(--sk-ink-2);
+}
+
+html[data-skin="sekai"] #pagination a,
+html[data-skin="sekai"] #pagination span {
+	border-radius: 999px !important;
+	font-variant-numeric: tabular-nums;
+}
+
+html[data-skin="sekai"] #pagination .btn-regular {
+	background: var(--sk-chip) !important;
+	border-radius: 999px !important;
+}
+
+html[data-skin="sekai"] .floating-toc-item {
+	border-radius: 10px !important;
+}
+
+html[data-skin="sekai"] .toc-item.active,
+html[data-skin="sekai"] .floating-toc-item.active {
+	background: var(--sk-chip) !important;
+	color: var(--sk-accent-2) !important;
+	border-left: 0 !important;
+	border-radius: 10px !important;
+}
+
+/* ---------- 10. 切换按钮：圆形彩珠 ---------- */
+
+html[data-skin="sekai"] .skin-toggle {
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 999px;
+	background: linear-gradient(
+		140deg,
+		var(--sk-accent) 0%,
+		var(--sk-accent-2) 100%
+	);
+	color: #ffffff;
+	font-family: var(--sk-font-ui);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0;
+	clip-path: none;
+	box-shadow:
+		0 8px 20px -10px var(--sk-glow),
+		inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+html[data-skin="sekai"] .skin-toggle:hover {
+	filter: brightness(1.06);
+}
+
+html[data-skin="sekai"] .skin-toggle .skin-toggle-dot {
+	display: none;
+}
+
+/* 在白色顶栏上，未选中其它样式时也要看得见 */
+html[data-skin="sekai"] #navbar .skin-toggle,
+html[data-skin="sekai"] #navbar .skin-toggle span {
+	color: #ffffff !important;
+}
+
+/* ---------- 11. 首次选择框：圆角卡片 ---------- */
+
+html[data-skin="sekai"] .skin-welcome-card,
+html[data-skin="sekai"] .skin-welcome {
+	--ef-panel: var(--sk-panel);
+	--ef-ink: var(--sk-ink);
+	--ef-ink-2: var(--sk-ink-2);
+	--ef-rule: var(--sk-line);
+	--ef-chip: var(--sk-chip);
+	--ef-signal: var(--sk-accent);
+	--ef-on-signal: #ffffff;
+	--ef-trace: var(--sk-accent);
+}
+
+/* ---------- 12. 手机 ---------- */
+
+@media (max-width: 768px) {
+	html[data-skin="sekai"] .skin-masthead {
+		height: 60vh;
+		min-height: 22rem;
+		border-radius: 20px;
+	}
+
+	html[data-skin="sekai"] .skin-masthead-top {
+		inset: 0.75rem 0.75rem auto 0.75rem;
+	}
+
+	html[data-skin="sekai"] .skin-masthead-brand-name {
+		font-size: 0.95rem;
+	}
+
+	html[data-skin="sekai"] .skin-masthead-hud > li {
+		padding: 0.25rem 0.55rem;
+		font-size: 0.72rem;
+	}
+
+	html[data-skin="sekai"] .skin-masthead-quest {
+		top: 3.5rem;
+		left: 0.75rem;
+		right: auto;
+		max-width: calc(100% - 1.5rem);
+	}
+
+	html[data-skin="sekai"] .skin-masthead-event {
+		left: 0.75rem;
+		right: 0.75rem;
+		bottom: 4.9rem;
+		width: auto;
+	}
+
+	html[data-skin="sekai"] .skin-masthead-tabs {
+		left: 0.5rem;
+		right: 0.5rem;
+		bottom: 0.55rem;
+		justify-content: space-between;
+		transform: none;
+	}
+
+	html[data-skin="sekai"] .skin-masthead-tab {
+		grid-template-columns: auto;
+		grid-template-areas:
+			"i"
+			"l";
+		justify-items: center;
+		row-gap: 0.1rem;
+		min-width: 0;
+		padding: 0.3rem 0.35rem;
+	}
+
+	html[data-skin="sekai"] .skin-rail {
+		right: 0.55rem;
+		gap: 0.4rem;
+	}
+
+	html[data-skin="sekai"] .skin-rail-btn {
+		width: 2.3rem;
+		height: 2.3rem;
+	}
+
+	html[data-skin="sekai"] .skin-rail-btn svg {
+		width: 1.05rem;
+		height: 1.05rem;
+	}
+
+	html[data-skin="sekai"] .skin-masthead-tab-en {
+		display: none;
+	}
+
+	html[data-skin="sekai"] .skin-masthead-tab svg {
+		width: 1.15rem;
+		height: 1.15rem;
+	}
+
+	html[data-skin="sekai"] .skin-masthead-tab-label {
+		font-size: 0.72rem;
+	}
+
+	html[data-skin="sekai"] #post-list-container.list-mode {
+		gap: 0.6rem !important;
+	}
+}
+
+/* ---------- 13. 减少动态效果 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	html[data-skin="sekai"] *,
+	html[data-skin="sekai"] *::before,
+	html[data-skin="sekai"] *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	html[data-skin="sekai"] #post-list-container.list-mode > .card-base:hover {
+		transform: none;
+	}
+}
+
+/* ---------- 14. 零散补丁 ---------- */
+
+/* 线路状态的延迟数字是 JS 写死的内联色，压回次级墨：绿红都不在这套配色里 */
+html[data-skin="sekai"] #delay-domestic,
+html[data-skin="sekai"] #delay-international,
+html[data-skin="sekai"] #delay-local {
+	color: var(--sk-ink-2) !important;
+}
+
+/* 播放器：白底圆角，别在白色舞台上留一块黑 */
+html[data-skin="sekai"] .music-player .mini-player,
+html[data-skin="sekai"] .music-player .orb-player-container,
+html[data-skin="sekai"] .music-player-fab-shell {
+	filter: none;
+}
+
+html[data-skin="sekai"] .music-player {
+	--music-bg: var(--sk-panel);
+}
+
+/* 出错提示条不用红：墨蓝底白字，圆角 */
+html[data-skin="sekai"] [class*="bg-red-500"] {
+	background: var(--sk-ink) !important;
+	color: #ffffff !important;
+	border-radius: 14px !important;
+	box-shadow: 0 18px 40px -20px rgba(27, 36, 48, 0.6);
+}
+
+/* 皮肤模式下壁纸是强制隐藏的，这个切换钮留着没用 */
+html[data-skin="sekai"] #wallpaper-switch-wrap {
+	display: none !important;
+}
+
+/* ---------- 15. 看板娘 ---------- */
+
+html:not([data-skin="sekai"]) .skin-mizuki {
+	display: none !important;
+}
+
+/* 固定在视口一角，跟着每一页走 */
+html[data-skin="sekai"] .skin-mizuki {
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	z-index: 40;
+	width: var(--mizuki-w, 200px);
+	height: var(--mizuki-h, 430px);
+	pointer-events: none;
+	user-select: none;
+	touch-action: none;
+}
+
+html[data-skin="sekai"] .skin-mizuki.pos-right {
+	left: auto;
+	right: 0;
+}
+
+html[data-skin="sekai"] .skin-mizuki.is-dragging {
+	cursor: grabbing;
+}
+
+/* 画布。引擎给舞台写了个 z-index: 9997，得把它关在这一层里，
+   否则按钮全被画布盖住，点不到。 */
+html[data-skin="sekai"] .mizuki-stage {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: auto;
+}
+
+/* 引擎默认把舞台 fixed 到视口，按回容器里 */
+html[data-skin="sekai"] .mizuki-stage > div {
+	position: absolute !important;
+	inset: 0 !important;
+	width: 100% !important;
+	height: 100% !important;
+}
+
+html[data-skin="sekai"] .mizuki-stage canvas {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+}
+
+/* 说话气泡 */
+html[data-skin="sekai"] .mizuki-dialog {
+	position: absolute;
+	z-index: 4;
+	left: 0.4rem;
+	bottom: calc(100% + 0.4rem);
+	max-width: 15rem;
+	padding: 0.55rem 0.85rem;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.97);
+	color: #1b2430;
+	font-family: var(--sk-font-ui);
+	font-size: 0.8rem;
+	font-weight: 600;
+	line-height: 1.55;
+	white-space: pre-wrap;
+	box-shadow: 0 18px 38px -22px rgba(8, 16, 48, 0.9);
+	opacity: 0;
+	transform: translateY(6px);
+	transition:
+		opacity 180ms ease,
+		transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+	pointer-events: none;
+}
+
+html[data-skin="sekai"] .mizuki-dialog.is-active {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* 右侧竖排按钮 */
+html[data-skin="sekai"] .mizuki-actions {
+	position: absolute;
+	z-index: 3;
+	right: -0.2rem;
+	top: 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	pointer-events: auto;
+}
+
+html[data-skin="sekai"] .mizuki-action {
+	display: grid;
+	place-items: center;
+	width: 2.1rem;
+	height: 2.1rem;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.65);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.92);
+	color: #3f63b8;
+	font-family: var(--sk-font-ui);
+	font-size: 0.62rem;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+	backdrop-filter: blur(6px);
+	box-shadow: 0 10px 22px -12px rgba(8, 16, 48, 0.8);
+	transition:
+		transform 140ms ease,
+		background-color 140ms ease;
+}
+
+html[data-skin="sekai"] .mizuki-action:hover {
+	transform: translateY(-2px);
+	background: #fff;
+}
+
+/* 收起之后留一个恢复入口 */
+html[data-skin="sekai"] .mizuki-restore {
+	position: fixed;
+	left: 0.75rem;
+	bottom: 0.75rem;
+	z-index: 41;
+	padding: 0.3rem 0.75rem;
+	border: 1px solid var(--sk-line);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.96);
+	color: #3f63b8;
+	font-family: var(--sk-font-ui);
+	font-size: 0.7rem;
+	font-weight: 700;
+	cursor: pointer;
+	pointer-events: auto;
+	box-shadow: 0 12px 26px -16px rgba(8, 16, 48, 0.8);
+}
+
+/* 收起时只隐藏不塌陷：把容器尺寸压成 0 的话，渲染器会跟着缩成 0，
+   再展开就是一片空白 */
+html[data-skin="sekai"] .skin-mizuki.is-hidden .mizuki-stage,
+html[data-skin="sekai"] .skin-mizuki.is-hidden .mizuki-dialog,
+html[data-skin="sekai"] .skin-mizuki.is-hidden .mizuki-actions {
+	visibility: hidden;
+	opacity: 0;
+	pointer-events: none;
+}
+
+@media (max-width: 768px) {
+	html[data-skin="sekai"] .skin-mizuki.hidden-mobile {
+		display: none;
+	}
+}

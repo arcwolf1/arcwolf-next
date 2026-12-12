@@ -1,0 +1,1337 @@
+/* ==========================================================================
+   endfield-skin.css
+   --------------------------------------------------------------------------
+   「终末地风格」皮肤层。只在 <html data-skin="endfield"> 时生效，
+   原样式完全不受影响；关掉属性即回到原样。
+
+   做法：先改写站点已有的 CSS 变量（颜色 / 线 / 圆角），
+   再按部件补形状（切角、细线、编号）。不重写组件，只覆盖外观。
+
+   规则：单一强调色 #FFFA00 只做填充（当前 / 可点 / 提示）；
+   浅色主题里黄色不做线和字；红色只给删除；圆角一律 0；不用投影。
+   ========================================================================== */
+
+/* ---------- 0. 字体 ---------- */
+
+@font-face {
+	font-family: "Saira";
+	src: url("/assets/font/Saira.ttf") format("truetype-variations");
+	font-weight: 100 900;
+	font-stretch: 50% 125%;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* 基础 token：首次进入的选择框在原样式下也要能看，所以不挂在皮肤属性上 */
+:root {
+	--ef-paper: #f4f4f2;
+	--ef-panel: #ffffff;
+	--ef-ink: #161616;
+	--ef-ink-2: #5c5c5c;
+	--ef-rule: #d9d9d6;
+	--ef-chip: #e4e4e0;
+	--ef-signal: #fffa00;
+	--ef-on-signal: #161616;
+	--ef-danger: #b3261e;
+}
+
+html.dark {
+	--ef-paper: #191919;
+	--ef-panel: #222222;
+	--ef-ink: #ededed;
+	--ef-ink-2: #a3a3a3;
+	--ef-rule: #353535;
+	--ef-chip: #2e2e2e;
+	--ef-trace: var(--ef-signal);
+	--ef-tag-bg: #3a3a3a;
+	--ef-tag-fg: var(--ef-ink);
+	--ef-danger: #ff8a7a;
+	--ef-mark: color-mix(in srgb, var(--ef-signal) 22%, transparent);
+}
+
+/* ---------- 1. 变量：浅色 ---------- */
+
+html[data-skin="endfield"] {
+	--ef-font-ui: "Saira", "Harmony OS Sans SC", "Noto Sans SC",
+		"Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui,
+		sans-serif;
+	--ef-font-text: "Harmony OS Sans SC", "Noto Sans SC", "Source Han Sans SC",
+		"PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+	/* 站点自己的变量：改这里等于换掉整站底色 */
+	--radius-large: 0;
+	--page-bg: #f4f4f2;
+	--card-bg: #ffffff;
+	--card-bg-transparent: rgba(255, 255, 255, 0.94);
+	--primary: #161616;
+	--deep-text: #161616;
+	--title-active: #5c5c5c;
+	--text-color: #161616;
+
+	--btn-content: #161616;
+	--btn-regular-bg: #e4e4e0;
+	--btn-regular-bg-hover: #fffa00;
+	--btn-regular-bg-active: #e8e300;
+	--btn-plain-bg-hover: #e4e4e0;
+	--btn-plain-bg-active: #d9d9d6;
+	--btn-card-bg-hover: #f0f0ee;
+	--btn-card-bg-active: #e4e4e0;
+	--enter-btn-bg: #e4e4e0;
+	--enter-btn-bg-hover: #fffa00;
+	--enter-btn-bg-active: #e8e300;
+
+	--line-divider: #d9d9d6;
+	--line-color: #d9d9d6;
+	--meta-divider: #c9c9c6;
+	--content-meta: #5c5c5c;
+
+	--inline-code-bg: #e4e4e0;
+	--inline-code-color: #161616;
+	--selection-bg: #fffa00;
+	--codeblock-selection: #fffa00;
+	--codeblock-bg: #ffffff;
+	--codeblock-topbar-bg: #e4e4e0;
+	--license-block-bg: #f4f4f2;
+
+	--link-underline: #c9c9c6;
+	--link-hover: #161616;
+	--link-active: #5c5c5c;
+
+	--float-panel-bg: #ffffff;
+	--toc-badge-bg: #e4e4e0;
+
+	--scrollbar-bg-light: rgba(22, 22, 22, 0.35);
+	--scrollbar-bg-hover-light: rgba(22, 22, 22, 0.5);
+	--scrollbar-bg-active-light: rgba(22, 22, 22, 0.65);
+}
+
+/* ---------- 2. 变量：深色 ---------- */
+
+html.dark[data-skin="endfield"] {
+	--page-bg: #191919;
+	--card-bg: #222222;
+	--card-bg-transparent: rgba(34, 34, 34, 0.94);
+	--primary: #fffa00;
+	--deep-text: #ededed;
+	--title-active: #a3a3a3;
+	--text-color: #ededed;
+
+	--btn-content: #ededed;
+	--btn-regular-bg: #2e2e2e;
+	--btn-regular-bg-hover: #3a3a3a;
+	--btn-regular-bg-active: #454545;
+	--btn-plain-bg-hover: #2e2e2e;
+	--btn-plain-bg-active: #3a3a3a;
+	--btn-card-bg-hover: #2a2a2a;
+	--btn-card-bg-active: #333333;
+	--enter-btn-bg: #2e2e2e;
+	--enter-btn-bg-hover: #3a3a3a;
+	--enter-btn-bg-active: #454545;
+
+	--line-divider: #353535;
+	--line-color: #353535;
+	--meta-divider: #454545;
+	--content-meta: #a3a3a3;
+
+	--inline-code-bg: #2e2e2e;
+	--inline-code-color: #ededed;
+	--selection-bg: #fffa00;
+	--codeblock-bg: #1c1c1c;
+	--codeblock-topbar-bg: #161616;
+	--license-block-bg: #1c1c1c;
+
+	--link-underline: #454545;
+	--link-hover: #fffa00;
+	--link-active: #fffa00;
+
+	--float-panel-bg: #222222;
+	--toc-badge-bg: #2e2e2e;
+}
+
+/* ---------- 3. 地面 ---------- */
+
+html[data-skin="endfield"] body {
+	background: var(--ef-paper) !important;
+	color: var(--ef-ink);
+	font-family: var(--ef-font-ui) !important;
+	font-variant-numeric: tabular-nums;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* 全屏壁纸在这套样式里让位给纸面：纸和墨是底，不是照片 */
+html[data-skin="endfield"] [data-fullscreen-wallpaper] {
+	display: none !important;
+}
+
+/* 页面最上沿的三色条：一套界面从这里开始 */
+html[data-skin="endfield"] body::before {
+	content: "";
+	position: fixed;
+	inset: 0 0 auto 0;
+	height: 3px;
+	z-index: 9999;
+	pointer-events: none;
+	background: linear-gradient(
+		90deg,
+		#ff00f0 0 33.33%,
+		#fffa00 33.33% 66.66%,
+		#00ffa2 66.66% 100%
+	);
+}
+
+/* 两小片等高线：右上、左下，不闭合，只当纸面的纹理 */
+html[data-skin="endfield"] body::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-image: url("/ef/contour-a.svg"), url("/ef/contour-b.svg");
+	background-repeat: no-repeat, no-repeat;
+	background-position:
+		right -6vw top -4vh,
+		left -10vw bottom -8vh;
+	background-size:
+		58vw auto,
+		52vw auto;
+	opacity: 0.09;
+}
+
+html.dark[data-skin="endfield"] body::after {
+	opacity: 0.16;
+}
+
+/* 圆角一律 0；投影一律去掉（允许硬边的斜线纹，不允许软阴影） */
+html[data-skin="endfield"] :where(*, *::before, *::after) {
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+html[data-skin="endfield"] ::selection {
+	background: var(--ef-signal);
+	color: var(--ef-on-signal);
+}
+
+html[data-skin="endfield"] :focus-visible {
+	outline: 2px solid var(--ef-ink);
+	outline-offset: 2px;
+}
+
+/* 滚动条：一根墨条 */
+html[data-skin="endfield"] ::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+html[data-skin="endfield"] ::-webkit-scrollbar-track {
+	background: transparent;
+}
+html[data-skin="endfield"] ::-webkit-scrollbar-thumb {
+	background: var(--ef-ink);
+}
+
+/* ---------- 4. 顶栏：一条深色命令栏 ---------- */
+
+html[data-skin="endfield"] #navbar > div:nth-child(2) {
+	background: #161616 !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+	border-bottom: 1px solid #2c2c2c;
+}
+
+html[data-skin="endfield"] #navbar > div:first-child {
+	background: #161616 !important;
+}
+
+html[data-skin="endfield"] #navbar {
+	/* 深色命令栏里的悬停块 */
+	--btn-plain-bg-hover: #2c2c2c;
+	--btn-plain-bg-active: #3a3a3a;
+
+	/* 命令栏上的字是纸色；弹出的面板会把这个变量改回墨色 */
+	--ef-nav-fg: #ededed;
+	--ef-nav-hover: #fffa00;
+}
+
+html[data-skin="endfield"] #navbar :is(a, span, .btn-plain, .btn-card) {
+	color: var(--ef-nav-fg) !important;
+}
+
+html[data-skin="endfield"] #navbar :is(a, .btn-plain):hover {
+	color: var(--ef-nav-hover) !important;
+}
+
+/* 下拉菜单、移动端菜单、设置/搜索面板：这些是纸面板，字必须回到墨色 */
+html[data-skin="endfield"]
+	#navbar
+	:is(
+		.dropdown-content,
+		.float-panel,
+		#nav-menu-panel,
+		#display-setting,
+		#search-panel,
+		#translate-panel,
+		#mobile-toc-panel
+	) {
+	--ef-nav-fg: var(--ef-ink);
+	--ef-nav-hover: var(--ef-ink);
+	--btn-plain-bg-hover: var(--ef-chip);
+	--btn-plain-bg-active: var(--ef-chip);
+	background: var(--ef-panel) !important;
+	border-color: var(--ef-rule) !important;
+	color: var(--ef-ink) !important;
+}
+
+/* 面板里的每一项：墨字，悬停垫浅灰 */
+html[data-skin="endfield"] #navbar .dropdown-item {
+	color: var(--ef-ink) !important;
+}
+
+html[data-skin="endfield"] #navbar .dropdown-item:hover {
+	background: var(--ef-chip) !important;
+	color: var(--ef-ink) !important;
+}
+
+/* 面板里的分隔线、图标跟着走 */
+html[data-skin="endfield"] #navbar .dropdown-item svg,
+html[data-skin="endfield"] #navbar .dropdown-item .text-30,
+html[data-skin="endfield"] #navbar .dropdown-item [class*="text-black/"],
+html[data-skin="endfield"] #navbar .dropdown-item [class*="text-white/"] {
+	color: var(--ef-ink-2) !important;
+}
+
+/* 切换按钮的黄底黑字，别被导航栏的白字规则盖掉 */
+html[data-skin="endfield"] #navbar .skin-toggle,
+html[data-skin="endfield"] #navbar .skin-toggle span {
+	color: #ededed !important;
+}
+
+html[data-skin="endfield"] #navbar .skin-toggle[data-skin-current="endfield"],
+html[data-skin="endfield"]
+	#navbar
+	.skin-toggle[data-skin-current="endfield"]
+	span {
+	color: #161616 !important;
+}
+
+/* 导航项：宽体大写英文 + 中文，当前项下面一条黄线 */
+html[data-skin="endfield"] #navbar-links-container a {
+	font-family: var(--ef-font-ui);
+	font-stretch: 112%;
+	letter-spacing: 0.04em;
+}
+
+/* 搜索框在深色命令栏里 */
+html[data-skin="endfield"] #navbar input {
+	background: #222 !important;
+	color: #ededed !important;
+	border: 1px solid #3a3a3a !important;
+}
+
+/* ---------- 5. 首屏：字标 + 字段 ---------- */
+
+/* 首屏字标只在终末地风格里出现 */
+.skin-masthead {
+	display: none;
+}
+
+html[data-skin="endfield"] .skin-masthead {
+	display: block;
+	position: relative;
+	margin: 0 0 1rem;
+	padding: 1.9rem 1.5rem 1.4rem;
+	background: var(--ef-panel);
+	border: 1px solid var(--ef-rule);
+	overflow: hidden;
+}
+
+/* 右下角一小片斜线纹，当作标题后面的带子 */
+html[data-skin="endfield"] .skin-masthead::after {
+	content: "";
+	position: absolute;
+	right: -1.5rem;
+	top: -1.5rem;
+	width: 7rem;
+	height: 7rem;
+	background: repeating-linear-gradient(
+		-45deg,
+		transparent 0 5px,
+		color-mix(in srgb, var(--ef-ink) 13%, transparent) 5px 6.5px
+	);
+	pointer-events: none;
+}
+
+/* 首屏现在是整页宽，正文块收一下，别让字标孤零零躺在一千四百像素里 */
+html[data-skin="endfield"] .skin-masthead-copy {
+	max-width: 52rem;
+}
+
+html[data-skin="endfield"] .skin-masthead-eyebrow {
+	display: block;
+	margin-bottom: 0.85rem;
+	font-family: var(--ef-font-ui);
+	font-size: 0.7rem;
+	font-stretch: 125%;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	color: var(--ef-ink-2);
+}
+
+html[data-skin="endfield"] .skin-masthead-title {
+	margin: 0;
+	font-family: var(--ef-font-ui);
+	font-stretch: 125%;
+	font-weight: 800;
+	font-size: clamp(2.5rem, 7.5vw, 4.25rem);
+	line-height: 0.84;
+	letter-spacing: -0.02em;
+	text-transform: uppercase;
+	color: var(--ef-ink);
+}
+
+html[data-skin="endfield"] .skin-masthead-title .solid {
+	display: block;
+}
+
+html[data-skin="endfield"] .skin-masthead-title .hollow {
+	display: block;
+	margin-top: 0.1em;
+	font-size: 0.46em;
+	line-height: 1;
+	color: transparent;
+	-webkit-text-stroke: 2px var(--ef-ink);
+}
+
+html[data-skin="endfield"] .skin-masthead-sub {
+	margin: 0.9rem 0 0;
+	font-family: var(--ef-font-text);
+	font-size: 1rem;
+	line-height: 1.6;
+	color: var(--ef-ink-2);
+}
+
+html[data-skin="endfield"] .skin-masthead-fields {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem 0;
+	margin: 1.1rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-family: var(--ef-font-ui);
+	font-size: 0.8125rem;
+	font-stretch: 112%;
+	letter-spacing: 0.02em;
+	color: var(--ef-ink-2);
+	font-variant-numeric: tabular-nums;
+}
+
+html[data-skin="endfield"] .skin-masthead-fields > li {
+	padding: 0 0.8rem;
+	border-left: 1px solid var(--ef-rule);
+}
+html[data-skin="endfield"] .skin-masthead-fields > li:first-child {
+	padding-left: 0;
+	border-left: 0;
+}
+html[data-skin="endfield"] .skin-masthead-fields b {
+	font-weight: 700;
+	color: var(--ef-ink);
+}
+
+/* 首屏的两个动作：墨块主按钮 + 描边次按钮（切角） */
+html[data-skin="endfield"] .skin-masthead-portrait {
+	display: none;
+}
+
+html[data-skin="endfield"] .skin-masthead-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1.3rem;
+}
+
+html[data-skin="endfield"] .skin-masthead-primary {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.55rem 1.35rem;
+	background: var(--ef-ink);
+	color: var(--ef-panel);
+	font-family: var(--ef-font-ui);
+	font-size: 0.9rem;
+	font-weight: 700;
+	text-decoration: none;
+	clip-path: polygon(
+		0 0,
+		100% 0,
+		100% calc(100% - 8px),
+		calc(100% - 8px) 100%,
+		0 100%
+	);
+	transition:
+		background-color 120ms linear,
+		color 120ms linear;
+}
+
+html[data-skin="endfield"] .skin-masthead-primary:hover {
+	background: var(--ef-signal);
+	color: var(--ef-on-signal);
+}
+
+html[data-skin="endfield"] .skin-masthead-ghost {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.55rem 1.1rem;
+	border: 1px solid var(--ef-rule);
+	color: var(--ef-ink);
+	font-family: var(--ef-font-ui);
+	font-size: 0.9rem;
+	text-decoration: none;
+	transition: border-color 120ms linear;
+}
+
+html[data-skin="endfield"] .skin-masthead-ghost:hover {
+	border-color: var(--ef-ink);
+}
+
+html[data-skin="endfield"] .skin-masthead-hatch {
+	display: block;
+	width: min(24rem, 62%);
+	height: 6px;
+	margin-top: 1.15rem;
+	background: repeating-linear-gradient(
+		-45deg,
+		transparent 0 5px,
+		color-mix(in srgb, var(--ef-ink) 22%, transparent) 5px 6.5px
+	);
+}
+
+html[data-skin="endfield"] #banner-wrapper::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 15;
+	pointer-events: none;
+	background: linear-gradient(
+		180deg,
+		rgba(16, 16, 16, 0.72) 0%,
+		rgba(16, 16, 16, 0.28) 45%,
+		rgba(16, 16, 16, 0.78) 100%
+	);
+}
+
+html[data-skin="endfield"] .banner-text-overlay {
+	z-index: 25 !important;
+	align-items: flex-end !important;
+	justify-content: flex-start !important;
+	padding: 0 4vw 6vh !important;
+}
+
+html[data-skin="endfield"] .banner-text-overlay > div {
+	width: 100% !important;
+	max-width: var(--page-width);
+	text-align: left !important;
+	margin: 0 auto;
+}
+
+html[data-skin="endfield"] .banner-title {
+	font-family: var(--ef-font-ui) !important;
+	font-stretch: 125%;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: -0.01em;
+	line-height: 0.86;
+	color: #f4f4f2 !important;
+	text-shadow: none !important;
+	filter: none !important;
+}
+
+html[data-skin="endfield"] .banner-subtitle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1.1rem;
+	padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+	background: #fffa00;
+	color: #161616 !important;
+	font-family: var(--ef-font-text) !important;
+	font-size: 0.95rem !important;
+	font-weight: 600;
+	text-shadow: none !important;
+	filter: none !important;
+	clip-path: polygon(
+		0 0,
+		100% 0,
+		100% calc(100% - 7px),
+		calc(100% - 7px) 100%,
+		0 100%
+	);
+}
+
+html[data-skin="endfield"] .banner-subtitle::before {
+	content: "//";
+	font-family: var(--ef-font-ui);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	opacity: 0.75;
+}
+
+/* ---------- 6. 列表：记录行 ---------- */
+
+html[data-skin="endfield"] .card-base {
+	background: var(--ef-panel) !important;
+	border: 1px solid var(--ef-rule);
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+}
+
+/* 列表模式：整块一张板，行与行之间只用细线，像一份台账 */
+html[data-skin="endfield"] #post-list-container.list-mode {
+	gap: 0 !important;
+	border: 1px solid var(--ef-rule);
+	background: var(--ef-panel);
+}
+
+html[data-skin="endfield"]
+	#post-list-container.list-mode
+	> .card-base {
+	border: 0;
+	border-bottom: 1px solid var(--ef-rule);
+	position: relative;
+	transition: background-color 120ms linear;
+}
+
+html[data-skin="endfield"]
+	#post-list-container.list-mode
+	> .card-base:last-child {
+	border-bottom: 0;
+}
+
+html[data-skin="endfield"]
+	#post-list-container.list-mode
+	> .card-base:hover {
+	background: color-mix(in srgb, var(--ef-signal) 10%, var(--ef-panel)) !important;
+}
+
+/* 悬停时左边落下一条当前位置色（黄），整行右移 */
+html[data-skin="endfield"]
+	#post-list-container.list-mode
+	> .card-base::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 0;
+	background: var(--ef-signal);
+	transition: width 280ms cubic-bezier(0.7, 0, 0.2, 1);
+	pointer-events: none;
+	z-index: 2;
+}
+
+html[data-skin="endfield"]
+	#post-list-container.list-mode
+	> .card-base:hover::before {
+	width: 4px;
+}
+
+html[data-skin="endfield"] #post-list-container.grid-mode {
+	gap: 1px !important;
+	background: var(--ef-rule);
+	border: 1px solid var(--ef-rule);
+}
+
+html[data-skin="endfield"] #post-list-container.grid-mode > .card-base {
+	border: 0;
+}
+
+/* 文章标题：粗体汉字，前面的竖条换成墨色细条 */
+html[data-skin="endfield"] .card-base a.font-bold {
+	font-family: var(--ef-font-text);
+	font-weight: 700 !important;
+	letter-spacing: 0.01em;
+	color: var(--ef-ink) !important;
+}
+
+html[data-skin="endfield"] .card-base a.font-bold::before {
+	background: var(--ef-ink) !important;
+	width: 3px !important;
+	height: 1.15em !important;
+}
+
+html[data-skin="endfield"] .card-base a.font-bold:hover {
+	color: var(--ef-ink) !important;
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 6px;
+}
+
+/* 元数据：日期 / 字数 用宽体等宽数字，竖线分隔 */
+html[data-skin="endfield"] .card-base .text-sm,
+html[data-skin="endfield"] .card-base .text-xs {
+	font-variant-numeric: tabular-nums;
+}
+
+/* 元数据的小图标不加底色，只留墨色笔画 */
+html[data-skin="endfield"] .meta-icon {
+	background: transparent !important;
+	color: var(--ef-ink-2) !important;
+	width: 1.15rem !important;
+	height: 1.15rem !important;
+	margin-right: 0.4rem !important;
+}
+
+/* 行尾的进入块：一条细线隔开，悬停变黄 */
+html[data-skin="endfield"] #post-list-container .btn-regular.absolute {
+	background: transparent !important;
+	border-left: 1px solid var(--ef-rule);
+	clip-path: none !important;
+	color: var(--ef-ink-2) !important;
+}
+
+html[data-skin="endfield"]
+	#post-list-container
+	.card-base:hover
+	.btn-regular.absolute {
+	background: var(--ef-signal) !important;
+	border-left-color: var(--ef-signal);
+	color: var(--ef-on-signal) !important;
+}
+
+/* 标签：浅灰切角小块，悬停变黄 */
+html[data-skin="endfield"] .card-base .btn-regular,
+html[data-skin="endfield"] .btn-regular {
+	background: var(--ef-chip) !important;
+	color: var(--ef-ink) !important;
+	font-family: var(--ef-font-ui);
+	font-stretch: 108%;
+	font-size: 0.75rem;
+	letter-spacing: 0.02em;
+	clip-path: polygon(
+		0 0,
+		100% 0,
+		100% calc(100% - 7px),
+		calc(100% - 7px) 100%,
+		0 100%
+	);
+}
+
+html[data-skin="endfield"] .btn-regular:hover {
+	background: var(--ef-signal) !important;
+	color: var(--ef-on-signal) !important;
+}
+
+/* ---------- 7. 侧栏部件 ---------- */
+
+html[data-skin="endfield"] widget-layout {
+	border: 1px solid var(--ef-rule);
+}
+
+html[data-skin="endfield"] widget-layout > div.font-bold {
+	margin: 1rem 1rem 0.75rem !important;
+	padding: 0 0 0.6rem !important;
+	border-bottom: 1px solid var(--ef-rule);
+	font-size: 0.95rem !important;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	color: var(--ef-ink) !important;
+}
+
+html[data-skin="endfield"] widget-layout > div.font-bold::before {
+	content: "//";
+	position: static !important;
+	width: auto !important;
+	height: auto !important;
+	background: none !important;
+	margin-right: 0.4rem;
+	color: var(--ef-ink-2);
+	font-family: var(--ef-font-ui);
+	font-weight: 600;
+	font-size: 0.8rem;
+	letter-spacing: 0.08em;
+}
+
+html[data-skin="endfield"] .widget-header {
+	margin: 1rem 1rem 0.75rem !important;
+	padding: 0 0 0.6rem;
+	border-bottom: 1px solid var(--ef-rule);
+	font-size: 0.95rem !important;
+	color: var(--ef-ink) !important;
+}
+
+html[data-skin="endfield"] .widget-header::before {
+	content: "//" !important;
+	position: static !important;
+	width: auto !important;
+	height: auto !important;
+	background: none !important;
+	margin-right: 0.4rem;
+	color: var(--ef-ink-2);
+	font-family: var(--ef-font-ui);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+}
+
+html[data-skin="endfield"] .widget-header-icon {
+	font-size: 1rem !important;
+	color: var(--ef-ink-2) !important;
+}
+
+/* 部件里的图标是装饰，不是"可点"，深色下别整片变黄 */
+html[data-skin="endfield"] widget-layout [class*="text-[var(--primary)]"] {
+	color: var(--ef-ink-2) !important;
+}
+
+/* 部件里成片的中性灰文字，收成墨和次级墨 */
+html[data-skin="endfield"]
+	.card-base
+	:is(
+		.text-neutral-900,
+		.text-neutral-800,
+		.text-neutral-700,
+		.text-neutral-100,
+		.text-neutral-50
+	) {
+	color: var(--ef-ink) !important;
+}
+
+html[data-skin="endfield"]
+	.card-base
+	:is(.text-neutral-600, .text-neutral-500, .text-neutral-400) {
+	color: var(--ef-ink-2) !important;
+}
+
+/* 数字看板：宽体粗数字 */
+html[data-skin="endfield"] .card-base .font-bold {
+	font-variant-numeric: tabular-nums;
+}
+
+/* 站点自己写死的浅色调（分类计数、页脚底）收成中性块 */
+html[data-skin="endfield"] [class*="oklch(0.95_0.025"],
+html[data-skin="endfield"] [class*="oklch(92%_0.01"] {
+	background: var(--ef-chip) !important;
+	color: var(--ef-ink) !important;
+}
+
+/* 日历里的今天：黄块 */
+html[data-skin="endfield"] [class*="bg-[var(--primary)]/10"] {
+	background: var(--ef-signal) !important;
+	color: var(--ef-on-signal) !important;
+	border-color: transparent !important;
+}
+
+/* 告警不用红：文字压成墨，底下垫一块黄 */
+html[data-skin="endfield"] .card-base [class*="text-red"]:not(button),
+html[data-skin="endfield"] .card-base [class*="text-rose"]:not(button) {
+	background: var(--ef-signal) !important;
+	color: var(--ef-on-signal) !important;
+	padding: 0 0.2em;
+}
+
+/* ---------- 8. 正文页 ---------- */
+
+html[data-skin="endfield"] .prose {
+	font-family: var(--ef-font-text);
+	font-size: 1.0625rem;
+	line-height: 1.85;
+	color: var(--ef-ink);
+}
+
+html[data-skin="endfield"] .prose :is(h1, h2, h3, h4, h5, h6) {
+	font-family: var(--ef-font-text);
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	color: var(--ef-ink);
+}
+
+html[data-skin="endfield"] .prose h2 {
+	border-bottom: 1px solid var(--ef-rule);
+	padding-bottom: 0.4rem;
+}
+
+html[data-skin="endfield"] .prose a {
+	color: var(--ef-ink);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+	text-decoration-color: color-mix(in srgb, var(--ef-ink) 45%, transparent);
+}
+
+html[data-skin="endfield"] .prose a:hover {
+	background: var(--ef-signal);
+	color: var(--ef-on-signal);
+	text-decoration-color: transparent;
+}
+
+html[data-skin="endfield"] .prose blockquote {
+	border-left: 3px solid var(--ef-ink);
+	background: transparent;
+	padding-left: 1.1rem;
+	font-style: normal;
+	color: var(--ef-ink-2);
+}
+
+/* 提示块：不用橙红，改成墨线 + 一块黄 */
+html[data-skin="endfield"] blockquote.admonition {
+	border-left: 3px solid var(--ef-signal) !important;
+	background: transparent !important;
+	padding-left: 1rem;
+}
+
+html[data-skin="endfield"] blockquote.admonition .bdm-title {
+	color: var(--ef-ink) !important;
+}
+
+html[data-skin="endfield"] blockquote.admonition .bdm-title::before {
+	background: var(--ef-ink) !important;
+}
+
+/* 目录里的当前项：只留一条墨线 */
+html[data-skin="endfield"] .toc-item.active,
+html[data-skin="endfield"] .floating-toc-item.active {
+	background: transparent !important;
+	border-left: 3px solid var(--ef-trace) !important;
+}
+
+html[data-skin="endfield"] .prose :not(pre) > code {
+	background: var(--ef-chip);
+	color: var(--ef-ink);
+	font-family: var(--ef-font-mono, ui-monospace, monospace);
+	font-size: 0.9em;
+	padding: 0.1em 0.35em;
+	border: 0;
+}
+
+html[data-skin="endfield"] .prose pre {
+	border: 1px solid var(--ef-rule);
+}
+
+html[data-skin="endfield"] .prose img {
+	border: 1px solid var(--ef-rule);
+}
+
+html[data-skin="endfield"] .prose hr {
+	border-color: var(--ef-rule);
+}
+
+html[data-skin="endfield"] .prose table {
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+html[data-skin="endfield"] .prose :is(th, td) {
+	border: 1px solid var(--ef-rule);
+}
+
+html[data-skin="endfield"] .prose th {
+	background: var(--ef-chip);
+	font-weight: 700;
+}
+
+/* ---------- 9. 按钮与链接 ---------- */
+
+html[data-skin="endfield"] .btn-plain {
+	color: var(--ef-ink) !important;
+}
+
+html[data-skin="endfield"] .btn-plain:hover {
+	background: var(--ef-chip) !important;
+	color: var(--ef-ink) !important;
+}
+
+html[data-skin="endfield"] .link-underline {
+	text-decoration-style: solid;
+	text-decoration-thickness: 1px;
+	text-decoration-color: color-mix(in srgb, var(--ef-ink) 40%, transparent);
+}
+
+html[data-skin="endfield"] .float-panel {
+	background: var(--ef-panel) !important;
+	border: 1px solid var(--ef-rule);
+	box-shadow: none !important;
+}
+
+/* 分页：编号块 */
+html[data-skin="endfield"] #pagination a,
+html[data-skin="endfield"] #pagination span {
+	font-family: var(--ef-font-ui);
+	font-variant-numeric: tabular-nums;
+	font-stretch: 112%;
+}
+
+html[data-skin="endfield"] #pagination .btn-regular {
+	background: var(--ef-chip) !important;
+}
+
+/* 页脚 */
+html[data-skin="endfield"] footer {
+	border-top: 1px solid var(--ef-rule);
+	font-family: var(--ef-font-ui);
+	font-size: 0.8125rem;
+	color: var(--ef-ink-2);
+}
+
+/* ---------- 10. 悬浮控件：方角 + 细线 ---------- */
+
+html[data-skin="endfield"] #back-to-top,
+html[data-skin="endfield"] .floating-controls button,
+html[data-skin="endfield"] .fixed.bottom-4 button {
+	border: 1px solid var(--ef-rule);
+	background: var(--ef-panel) !important;
+	color: var(--ef-ink) !important;
+}
+
+/* ---------- 11. 切换按钮 ---------- */
+
+.skin-toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid currentColor;
+	border-color: color-mix(in srgb, currentColor 32%, transparent);
+	background: transparent;
+	color: inherit;
+	font-family: "Saira", system-ui, sans-serif;
+	font-size: 11px;
+	font-stretch: 125%;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	line-height: 1;
+	cursor: pointer;
+	clip-path: polygon(
+		0 0,
+		100% 0,
+		100% calc(100% - 8px),
+		calc(100% - 8px) 100%,
+		0 100%
+	);
+	transition:
+		background-color 120ms linear,
+		color 120ms linear,
+		border-color 120ms linear;
+}
+
+.skin-toggle:hover {
+	border-color: currentColor;
+}
+
+.skin-toggle[data-skin-current="endfield"] {
+	background: #fffa00;
+	border-color: #fffa00;
+	color: #161616;
+}
+
+.skin-toggle .skin-toggle-dot {
+	position: absolute;
+	right: 4px;
+	bottom: 4px;
+	width: 4px;
+	height: 4px;
+	background: currentColor;
+	opacity: 0.55;
+}
+
+.skin-toggle[data-skin-current="endfield"] .skin-toggle-dot {
+	opacity: 1;
+}
+
+/* ---------- 12. 首次进入的选择框 ---------- */
+
+.skin-welcome {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 1.25rem;
+	border: 0;
+	background: transparent;
+	overflow: auto;
+	place-items: center;
+	animation: skin-welcome-in 200ms linear both;
+}
+
+.skin-welcome[open] {
+	display: grid;
+}
+
+.skin-welcome::backdrop {
+	background: rgba(22, 22, 22, 0.55);
+}
+
+.skin-welcome[hidden] {
+	display: none !important;
+}
+
+.skin-welcome-card {
+	width: min(38rem, 100%);
+	background: var(--ef-panel);
+	border: 1px solid var(--ef-ink);
+	color: var(--ef-ink);
+	font-family: var(--ef-font-ui);
+	animation: skin-welcome-power 280ms cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+.skin-welcome-head {
+	display: flex;
+	align-items: baseline;
+	gap: 0.6rem;
+	padding: 1.1rem 1.25rem 0.75rem;
+}
+
+.skin-welcome-eyebrow {
+	font-size: 0.7rem;
+	font-stretch: 125%;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--ef-ink-2);
+}
+
+.skin-welcome-title {
+	margin: 0;
+	font-family: var(--ef-font-text);
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.skin-welcome-desc {
+	margin: 0;
+	padding: 0 1.25rem 1rem;
+	font-family: var(--ef-font-text);
+	font-size: 0.875rem;
+	line-height: 1.7;
+	color: var(--ef-ink-2);
+}
+
+.skin-welcome-options {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+	gap: 1px;
+	background: var(--ef-rule);
+	border-top: 1px solid var(--ef-rule);
+}
+
+.skin-welcome-option {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+	padding: 1rem 1.1rem 1.15rem;
+	border: 0;
+	background: var(--ef-panel);
+	color: var(--ef-ink);
+	text-align: left;
+	cursor: pointer;
+	font-family: var(--ef-font-ui);
+	transition: background-color 120ms linear;
+}
+
+.skin-welcome-option:hover,
+.skin-welcome-option:focus-visible {
+	background: color-mix(in srgb, var(--ef-signal) 14%, var(--ef-panel));
+	outline: none;
+}
+
+.skin-welcome-option[aria-pressed="true"] {
+	background: color-mix(in srgb, var(--ef-signal) 22%, var(--ef-panel));
+}
+
+.skin-welcome-option[aria-pressed="true"]::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	background: var(--ef-signal);
+}
+
+.skin-welcome-swatch {
+	height: 3.25rem;
+	border: 1px solid var(--ef-rule);
+	overflow: hidden;
+}
+
+.skin-welcome-swatch--classic {
+	background: linear-gradient(135deg, #e8f0ff 0%, #f7f7fa 55%, #ffffff 100%);
+}
+
+.skin-welcome-swatch--sekai {
+	background:
+		linear-gradient(180deg, #ffffff 0 62%, transparent 62% 100%),
+		linear-gradient(
+			90deg,
+			#4455dd 0 20%,
+			#1dd1a1 20% 40%,
+			#ee1166 40% 60%,
+			#ff9900 60% 80%,
+			#884499 80% 100%
+		);
+}
+
+.skin-welcome-swatch--endfield {
+	background:
+		repeating-linear-gradient(
+			-45deg,
+			transparent 0 5px,
+			rgba(22, 22, 22, 0.16) 5px 6.5px
+		),
+		#f4f4f2;
+}
+
+.skin-welcome-name {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.15rem;
+	font-family: var(--ef-font-text);
+	font-size: 0.95rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.skin-welcome-tag {
+	order: -1;
+	font-family: var(--ef-font-ui);
+	font-size: 0.65rem;
+	font-stretch: 125%;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ef-ink-2);
+}
+
+.skin-welcome-note {
+	font-family: var(--ef-font-text);
+	font-size: 0.75rem;
+	line-height: 1.6;
+	color: var(--ef-ink-2);
+}
+
+.skin-welcome-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.7rem 1.25rem;
+	border-top: 1px solid var(--ef-rule);
+	font-family: var(--ef-font-text);
+	font-size: 0.75rem;
+	color: var(--ef-ink-2);
+}
+
+.skin-welcome-skip {
+	border: 0;
+	background: none;
+	padding: 0.35rem 0.2rem;
+	color: var(--ef-ink);
+	font-family: var(--ef-font-text);
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+@keyframes skin-welcome-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes skin-welcome-power {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* ---------- 13. 手机 ---------- */
+
+@media (max-width: 768px) {
+	html[data-skin="endfield"] .banner-text-overlay {
+		padding: 0 1rem 2.5rem !important;
+	}
+
+	html[data-skin="endfield"] .banner-title {
+		font-size: clamp(2.25rem, 11vw, 3.5rem) !important;
+	}
+
+	html[data-skin="endfield"] #post-list-container.list-mode {
+		border-left: 0;
+		border-right: 0;
+	}
+
+	.skin-welcome-options {
+		grid-template-columns: 1fr;
+	}
+
+	.skin-welcome-card {
+		width: 100%;
+	}
+}
+
+/* ---------- 14. 减少动态效果 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	html[data-skin="endfield"] *,
+	html[data-skin="endfield"] *::before,
+	html[data-skin="endfield"] *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+/* 线路状态的延迟数字是内联色，压回次级墨（红色只给删除） */
+html[data-skin="endfield"] #delay-domestic,
+html[data-skin="endfield"] #delay-international,
+html[data-skin="endfield"] #delay-local {
+	color: var(--ef-ink-2) !important;
+}
+
+/* 出错提示条不用红：黄底墨字（红色只给删除） */
+html[data-skin="endfield"] [class*="bg-red-500"] {
+	background: var(--ef-signal) !important;
+	color: var(--ef-on-signal) !important;
+	border-radius: 0 !important;
+}
+
+/* 首屏：终末地风格只保留字标那套，主界面的场景 / HUD / 标签栏收起来 */
+html[data-skin="endfield"] :is(
+		.skin-masthead-scene,
+		.skin-masthead-top,
+		.skin-masthead-quest,
+		.skin-masthead-event,
+		.skin-masthead-tabs
+	) {
+	display: none;
+}
+
+/* 右侧竖排按钮只在 SEKAI 里用 */
+html[data-skin="endfield"] .skin-rail {
+	display: none;
+}
+
+/* 皮肤模式下壁纸是强制隐藏的，这个切换钮留着没用 */
+html[data-skin="endfield"] #wallpaper-switch-wrap {
+	display: none !important;
+}

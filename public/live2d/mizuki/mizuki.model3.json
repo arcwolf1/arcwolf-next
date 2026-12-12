@@ -1,0 +1,28 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "20mizuki_normal_3.0_t04.moc3",
+		"Textures": ["20mizuki_normal_3.0_t04.2048/texture_00.png"],
+		"Physics": "20mizuki_normal_3.0_t04.physics3.json",
+		"Motions": {
+			"Idle": [
+				{ "File": "motions/face_breath_01.motion3.json", "FadeInTime": 0.8, "FadeOutTime": 0.8 },
+				{ "File": "motions/face_normal_01.motion3.json", "FadeInTime": 0.8, "FadeOutTime": 0.8 }
+			],
+			"TapBody": [
+				{ "File": "motions/face_smile_01.motion3.json", "FadeInTime": 0.6, "FadeOutTime": 0.6 },
+				{ "File": "motions/face_smile_02.motion3.json", "FadeInTime": 0.6, "FadeOutTime": 0.6 },
+				{ "File": "motions/face_angry_01.motion3.json", "FadeInTime": 0.6, "FadeOutTime": 0.6 }
+			]
+		}
+	},
+	"Groups": [
+		{ "Target": "Parameter", "Name": "LipSync", "Ids": [] },
+		{ "Target": "Parameter", "Name": "EyeBlink", "Ids": [] }
+	],
+	"Layout": {
+		"CenterX": 0,
+		"CenterY": 0,
+		"Width": 2
+	}
+}

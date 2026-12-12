@@ -1,0 +1,241 @@
+---
+/**
+ * 首页首屏（只在皮肤模式下显示）。
+ *
+ * 照《世界计划》主界面来排：一块场景铺满，所有功能都浮在这块卡片里。
+ *   - 左上：站点标识
+ *   - 右上：三颗 HUD 胶囊（真实统计）
+ *   - 左上第二行：TAP! 气泡，指向置顶文章
+ *   - 左下：活动卡，指向下一篇
+ *   - 右侧：竖排圆形按钮（主题 / 样式 / 回到顶部）
+ *   - 底部：标签栏，条目直接来自 navBarConfig，带子菜单的用 <details> 展开
+ *
+ * 首页在 SEKAI 下会藏掉全局顶栏，导航与开关全部由这块卡片承担。
+ */
+import { Icon } from "astro-icon/components";
+
+import HeroRail from "@components/control/HeroRail.svelte";
+import { navBarConfig, siteConfig } from "@/config";
+import { LinkPresets } from "@/constants/link-presets";
+import type { NavBarLink } from "@/types/config";
+import { url } from "@/utils/url-utils";
+
+interface HeroPost {
+	title: string;
+	url: string;
+	date: string;
+	tags: string[];
+}
+
+interface Props {
+	postCount: number;
+	tagCount: number;
+	days: number;
+	posts: HeroPost[];
+	/** 第一张卡是不是真的置顶文章；不是就写"最新记录" */
+	questPinned: boolean;
+}
+
+const { postCount, tagCount, days, posts, questPinned } = Astro.props;
+
+// 站名拆成两行：第一行主标，第二行副标
+const words = siteConfig.title.trim().split(/\s+/);
+const solidWord = (words[0] || siteConfig.title).toUpperCase();
+const hollowWord = words.slice(1).join(" ").toUpperCase();
+
+// 标签栏直接用站点自己的导航配置，改 config 这里就跟着变
+const EN_LABEL: Record<string, string> = {
+	"/": "HOME",
+	"/archive/": "ARCHIVE",
+	"/cppsekai/": "SEKAI",
+	"/friends/": "LINKS",
+	"/timeline/": "TIMELINE",
+	"/about/": "ABOUT",
+	"/tools/": "TOOLS",
+};
+
+const links: NavBarLink[] = navBarConfig.links.map(
+	(item: NavBarLink | LinkPreset) =>
+		typeof item === "number" ? LinkPresets[item] : item,
+);
+
+const tabs = links.map((link) => ({
+	name: link.name,
+	url: link.url,
+	icon: link.icon ?? "material-symbols:circle",
+	external: !!link.external,
+	en:
+		EN_LABEL[link.url ?? ""] ??
+		(/^[\x20-\x7e]+$/.test(link.name) ? link.name.toUpperCase() : ""),
+	children: (link.children ?? []).map((child: NavBarLink | LinkPreset) =>
+		typeof child === "number" ? LinkPresets[child] : child,
+	),
+}));
+
+const quest = posts[0];
+const event = posts[1];
+
+// 场景图沿用站点自己的随机图接口，拿不到就用渐变兜底
+const SCENE_FALLBACK = "https://random.arcwolf.top/ri/h/1.webp";
+---
+
+<section class="skin-masthead">
+	<div class="skin-masthead-scene" aria-hidden="true">
+		<img
+			class="skin-masthead-scene-img"
+			src={SCENE_FALLBACK}
+			alt=""
+			loading="eager"
+			decoding="async"
+			data-skin-scene
+		/>
+		<span class="skin-masthead-scrim"></span>
+	</div>
+
+	<div class="skin-masthead-top">
+		<a class="skin-masthead-brand" href={url("/")}>
+			<span class="skin-masthead-brand-name">{siteConfig.title}</span>
+			{siteConfig.subtitle && (
+				<span class="skin-masthead-brand-sub">{siteConfig.subtitle}</span>
+			)}
+		</a>
+
+		<ul class="skin-masthead-hud">
+			<li title={`${postCount} 篇记录`}>
+				<Icon name="material-symbols:article-outline-rounded" />
+				<b>{postCount}</b>
+			</li>
+			<li title={`${tagCount} 个标签`}>
+				<Icon name="material-symbols:tag-rounded" />
+				<b>{tagCount}</b>
+			</li>
+			<li title={`已运行 ${days} 天`}>
+				<Icon name="material-symbols:schedule-rounded" />
+				<b>{days}</b>
+			</li>
+		</ul>
+	</div>
+
+	{
+		quest && (
+			<a class="skin-masthead-quest" href={quest.url}>
+				<span class="skin-masthead-quest-tap">TAP!</span>
+				<span class="skin-masthead-quest-icon" aria-hidden="true">
+					<Icon name="material-symbols:menu-book-rounded" />
+				</span>
+				<span class="skin-masthead-quest-body">
+					<span class="skin-masthead-quest-label">
+						{questPinned ? "置顶文章" : "最新记录"}
+					</span>
+					<b>{quest.title}</b>
+				</span>
+			</a>
+		)
+	}
+
+	{
+		event && (
+			<a class="skin-masthead-event" href={event.url}>
+				<span class="skin-masthead-event-tag">继续阅读</span>
+				<span class="skin-masthead-event-title">{event.title}</span>
+				<span class="skin-masthead-event-meta">
+					{event.date}
+					{event.tags.length > 0 && ` · ${event.tags.slice(0, 2).join(" / ")}`}
+				</span>
+			</a>
+		)
+	}
+
+	<HeroRail client:only="svelte" />
+
+
+	<nav class="skin-masthead-tabs" aria-label="导航">
+		{
+			tabs.map((tab) =>
+				tab.children.length > 0 ? (
+					<details class="skin-masthead-tab-menu">
+						<summary class="skin-masthead-tab">
+							<Icon name={tab.icon} />
+							<span class="skin-masthead-tab-label">{tab.name}</span>
+							<span class="skin-masthead-tab-en">{tab.en}</span>
+						</summary>
+						<div class="skin-masthead-sheet">
+							{tab.children.map((child) => (
+								<a
+									class="skin-masthead-sheet-item"
+									href={
+										child.external
+											? child.url
+											: url(child.url ?? "/")
+									}
+									target={child.external ? "_blank" : undefined}
+									rel={child.external ? "noopener noreferrer" : undefined}
+								>
+									{child.icon && <Icon name={child.icon} />}
+									<span>{child.name}</span>
+								</a>
+							))}
+						</div>
+					</details>
+				) : (
+					<a
+						href={tab.external ? tab.url : url(tab.url ?? "/")}
+						class:list={["skin-masthead-tab", { "is-current": tab.url === "/" }]}
+						aria-current={tab.url === "/" ? "page" : undefined}
+						target={tab.external ? "_blank" : undefined}
+						rel={tab.external ? "noopener noreferrer" : undefined}
+					>
+						<Icon name={tab.icon} />
+						<span class="skin-masthead-tab-label">{tab.name}</span>
+						<span class="skin-masthead-tab-en">{tab.en}</span>
+					</a>
+				),
+			)
+		}
+	</nav>
+
+	<!-- 终末地风格用的那套排版 -->
+	<div class="skin-masthead-copy">
+		<span class="skin-masthead-eyebrow">// 记录</span>
+
+		<h1 class="skin-masthead-title">
+			<span class="solid">{solidWord}</span>
+			{hollowWord && <span class="hollow">{hollowWord}</span>}
+		</h1>
+
+		{siteConfig.subtitle && <p class="skin-masthead-sub">{siteConfig.subtitle}</p>}
+
+		<ul class="skin-masthead-fields">
+			<li><b>{postCount}</b> 篇记录</li>
+			<li><b>{tagCount}</b> 个标签</li>
+			<li>运行 <b>{days}</b> 天</li>
+		</ul>
+
+		<div class="skin-masthead-actions">
+			<a class="skin-masthead-primary" href="#post-list-container">开始阅读</a>
+			<a class="skin-masthead-ghost" href={url("/archive/")}>归档</a>
+			<a class="skin-masthead-ghost" href={url("/about/")}>关于</a>
+		</div>
+	</div>
+
+	<span class="skin-masthead-hatch" aria-hidden="true"></span>
+</section>
+
+<script is:inline>
+	// 场景图：把 random 占位符换成真实随机图（和 Banner 用的是同一个接口）
+	(function () {
+		var img = document.querySelector("[data-skin-scene]");
+		if (!img) return;
+		var apply = function () {
+			try {
+				var fn = window.getRandomPicH;
+				if (typeof fn === "function") {
+					var url = fn();
+					if (url) img.src = url;
+				}
+			} catch (e) {}
+		};
+		apply();
+		window.addEventListener("load", apply, { once: true });
+	})();
+</script>

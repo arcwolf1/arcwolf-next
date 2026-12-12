@@ -460,6 +460,30 @@ export interface FullscreenWallpaperConfig {
 /**
  * Pio 看板娘配置
  */
+/**
+ * Live2D 看板娘（Cubism 3/4，moc3）。
+ * 站点原有的 Pio 用的是 Cubism 2 运行时，只能吃 model.json + .moc，
+ * 加载不了 moc3，所以这一套单独配置、单独挂载。
+ */
+export interface Live2DConfig {
+	enable: boolean; // 是否启用
+	model: string | string[]; // model3.json 路径，多个表示可换装
+	scale?: number; // 模型缩放
+	width?: number; // 舞台宽度 px
+	height?: number; // 舞台高度 px
+	position?: "left" | "right"; // 停在哪一侧
+	mode?: "static" | "fixed" | "draggable"; // 展现模式，draggable 可拖动
+	hiddenOnMobile?: boolean; // 移动端隐藏
+	dialog?: {
+		welcome?: string | string[]; // 欢迎词，不填按时段问候
+		touch?: string | string[]; // 点击提示
+		home?: string; // 鼠标移到"回首页"
+		skin?: [string, string]; // 换装提示 [切换前, 切换后]
+		close?: string; // 关闭提示
+		link?: string; // "关于"跳转
+	};
+}
+
 export interface PioConfig {
 	enable: boolean; // 是否启用看板娘
 	models?: string[]; // 模型文件路径数组

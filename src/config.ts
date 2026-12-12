@@ -660,6 +660,32 @@ export const pioConfig: import("./types/config").PioConfig = {
 		link: "https://github.com/LyraVoid/Mizuki", // 关于链接
 	},
 };
+// Live2D 看板娘（Cubism 3/4，moc3）
+// 注意：上面那套 Pio 是 Cubism 2 的运行时，加载不了 .moc3，所以模型配在这里
+export const live2dConfig: import("./types/config").Live2DConfig = {
+	enable: true, // 启用看板娘
+	model: ["/live2d/mizuki/mizuki.model3.json"], // 晓山瑞希 常服；放多个就多套衣服
+	scale: 0.12, // 模型缩放
+	width: 200, // 舞台宽度
+	height: 430, // 舞台高度
+	position: "left", // 停在左下角
+	mode: "draggable", // 可拖动
+	hiddenOnMobile: true, // 手机上隐藏
+	dialog: {
+		// welcome 不填就按时段自动问候（和 Pio 一样）
+		touch: [
+			"别戳了啦。",
+			"……你想干嘛？",
+			"这里是瑞希。",
+			"再戳我就把歌单关了。",
+		],
+		home: "回首页看看？",
+		skin: ["想看看另一套？", "这套也不错吧。"],
+		close: "那我先撤了。",
+		link: "https://github.com/arcwolf1/arcwolf-next",
+	},
+};
+
 // 线路检测配置
 export const lineDetectorConfig: LineDetectorConfig = {
 	enable: true, // 启用线路检测
@@ -676,6 +702,7 @@ export const widgetConfigs = {
 	sakura: sakuraConfig,
 	fullscreenWallpaper: fullscreenWallpaperConfig,
 	pio: pioConfig, // 添加 pio 配置
+	live2d: live2dConfig, // moc3 看板娘
 	share: shareConfig, // 添加分享配置
 	lineDetector: lineDetectorConfig, // 添加线路检测配置
 } as const;

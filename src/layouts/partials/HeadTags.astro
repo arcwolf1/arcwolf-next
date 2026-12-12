@@ -110,6 +110,29 @@ const favicons: Favicon[] =
 		pageScaling: siteConfig.pageScaling,
 	}}
 >
+	// 界面样式（皮肤）也要在首帧之前定好，否则会闪一下原样式
+	(function () {
+		try {
+			var known = { classic: 1, endfield: 1, sekai: 1 };
+			var skin = new URLSearchParams(location.search).get("skin");
+			if (!known[skin]) {
+				skin = localStorage.getItem("skin");
+			}
+			// 兼容早期只存过 efSkin 的浏览器
+			if (!known[skin]) {
+				skin = localStorage.getItem("efSkin");
+			}
+			if (skin === "endfield" || skin === "sekai") {
+				document.documentElement.setAttribute("data-skin", skin);
+			}
+			if (known[skin]) {
+				document.documentElement.setAttribute("data-skin-choice", skin);
+			}
+		} catch (e) {
+			// localStorage 不可用时按未选择处理
+		}
+	})();
+
 	// Load the theme from local storage
 	const theme = localStorage.getItem("theme") || DEFAULT_THEME;
 	let isDark = false;

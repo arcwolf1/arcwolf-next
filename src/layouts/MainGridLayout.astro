@@ -3,6 +3,7 @@ import FloatingControls from "@components/control/FloatingControls.astro";
 import { SidebarTOC } from "@components/features/toc";
 import Banner from "@components/layout/Banner.astro";
 import RightSideBar from "@components/layout/RightSideBar.astro";
+import SkinMasthead from "@components/features/skin/SkinMasthead.astro";
 import FullscreenWallpaper from "@components/misc/FullscreenWallpaper.astro";
 import IconifyLoader from "@components/misc/IconifyLoader.astro";
 import Footer from "@components/organisms/footer/Footer.astro";
@@ -86,6 +87,47 @@ const transparentClass = getTransparencyClass(shouldEnable);
 
 // 布局模式
 const defaultPostListLayout = siteConfig.postListLayout?.defaultMode || "list";
+
+// 首页首屏（皮肤模式）：真实统计 + 最新两篇，用来铺游戏主界面那块
+let homeHero:
+	| {
+			postCount: number;
+			tagCount: number;
+			days: number;
+			posts: { title: string; url: string; date: string; tags: string[] }[];
+	  }
+	| undefined;
+
+if (isHomePage) {
+	const { getSortedPosts, getTagList } = await import("../utils/content-utils");
+	const { getPostUrl } = await import("../utils/url-utils");
+	const { formatDateToYYYYMMDD } = await import("../utils/date-utils");
+
+	const [posts, tags] = await Promise.all([getSortedPosts(), getTagList()]);
+	const startedAt = new Date(siteConfig.siteStartDate).getTime();
+	const days = Number.isFinite(startedAt)
+		? Math.max(1, Math.floor((Date.now() - startedAt) / 86400000))
+		: 1;
+
+	// 置顶的放第一张卡，没有置顶就退回最新一篇
+	const pinned = posts.find((post) => post.data.pinned);
+	const quest = pinned ?? posts[0];
+	const next = posts.find((post) => post.id !== quest?.id);
+	const pick = (post: (typeof posts)[number]) => ({
+		title: post.data.title,
+		url: getPostUrl(post),
+		date: formatDateToYYYYMMDD(post.data.published),
+		tags: post.data.tags ?? [],
+	});
+
+	homeHero = {
+		postCount: posts.length,
+		tagCount: tags.length,
+		days,
+		questPinned: !!pinned,
+		posts: [quest, next].filter(Boolean).map(pick),
+	};
+}
 ---
 
 <Layout
@@ -137,10 +179,11 @@ const defaultPostListLayout = siteConfig.postListLayout?.defaultMode || "list";
 	<!-- Main content -->
 	<div
 		class={`absolute w-full z-30 pointer-events-none ${mobileNonHomeBannerClass ? "mobile-main-no-banner" : ""} ${siteConfig.wallpaperMode.defaultMode === "none" ? "no-banner-layout" : ""} ${transparentClass}`}
-		style={`top: ${finalMainPanelTop}`}
+		style={`top: ${finalMainPanelTop}; --panel-top: ${finalMainPanelTop}`}
 	>
 		<!-- The pointer-events-none here prevent blocking the click event of the TOC -->
 		<div class="relative max-w-(--page-width) mx-auto pointer-events-auto">
+			{homeHero && <SkinMasthead {...homeHero} />}
 			<div
 				id="main-grid"
 				class={`transition duration-700 w-full left-0 right-0 grid ${gridCols} grid-rows-none md:grid-rows-[auto] mx-auto gap-4 px-2 md:px-4 ${!mobileShowSidebar || !hasMobileDrawerComponents ? "mobile-no-sidebar" : ""} ${hasRightSidebarComponents ? "mobile-both-sidebar" : ""}`}

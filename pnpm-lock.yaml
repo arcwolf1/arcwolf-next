@@ -92,6 +92,9 @@ importers:
       oddmisc:
         specifier: ^1.1.6
         version: 1.1.6
+      oh-my-live2d:
+        specifier: ^0.19.3
+        version: 0.19.3
       overlayscrollbars:
         specifier: ^2.15.1
         version: 2.15.1
@@ -4999,6 +5002,9 @@ packages:
 
   ofetch@1.5.1:
     resolution: {integrity: sha512-2W4oUZlVaqAPAil6FUg/difl6YhqhUR7x2eZY4bQCko22UXg3hptq9KLQdqFClV+Wu85UX7hNtdGTngi/1BxcA==}
+
+  oh-my-live2d@0.19.3:
+    resolution: {integrity: sha512-EWva8OUmcExIFIhqGkeiVPQt44RvYYFg+nmpkrZgQVQ+xofVFq4SDYAg5NcdK40HxyV4vORBJEg4OHIHP96MrA==}
 
   ohash@2.0.11:
     resolution: {integrity: sha512-RdR9FQrFwNBNXAr4GixM8YaRZRJ5PUWbKYbE5eOsrwAjJW0q2REGcf79oYPsLyskQCZG1PLN+S/K1V00joZAoQ==}
@@ -12581,6 +12587,8 @@ snapshots:
       destr: 2.0.5
       node-fetch-native: 1.6.7
       ufo: 1.6.3
+
+  oh-my-live2d@0.19.3: {}
 
   ohash@2.0.11: {}
 

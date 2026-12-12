@@ -1,5 +1,7 @@
 ---
 import ConfigCarrier from "@components/misc/ConfigCarrier.astro";
+import SkinWelcome from "@components/control/SkinWelcome.svelte";
+import MizukiMascot from "@components/features/skin/MizukiMascot.svelte";
 import MusicPlayer from "@components/widgets/music-player/MusicPlayer.svelte";
 import Pio from "@components/features/pio/Pio.svelte"; // 使用 Svelte 版本的 Pio 组件
 import { PageProgressBar } from "@components/control/PageProgressBar";
@@ -17,6 +19,9 @@ import "../styles/wallpaper-navbar-transparent.css";
 import "../styles/fancybox-custom.css";
 import "../styles/expressive-code.css";
 import "../styles/panel-animations.css";
+// 皮肤层：终末地风格 / SEKAI 风格，只在 <html data-skin="..."> 时生效
+import "../styles/endfield-skin.css";
+import "../styles/sekai-skin.css";
 
 // 导入新提取的 Head 组件
 import AnalyticsScripts from "./partials/AnalyticsScripts.astro";
@@ -239,6 +244,12 @@ if (siteConfig.font) {
 		<!-- Music Player - 核心始终加载（当enable=true），UI通过showFloatingPlayer控制 -->
 		<MusicPlayer client:idle />
 
+		<!-- 首次进入的界面样式选择框：选过之后不再出现 -->
+		<SkinWelcome client:idle />
+
+		<!-- 看板娘（SEKAI 样式下显示，位置/尺寸见 config.ts 的 live2dConfig） -->
+		<MizukiMascot client:idle />
+
 		<!-- Pio 看板娘组件 - 仅在进入视口时加载 -->
 		{pioConfig.enable && <Pio client:visible />}
 
@@ -325,6 +336,13 @@ if (siteConfig.font) {
 
 	// 初始化 Swup 管理器
 	initSwupManager();
+</script>
+
+<!-- 界面样式（皮肤）初始化：恢复已保存的选择、支持 ?skin= 预览、swup 换页后同步 -->
+<script>
+	import { initSkin } from "../utils/skin";
+
+	initSkin();
 </script>
 
 <!-- 代码块折叠功能 -->
