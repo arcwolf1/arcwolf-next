@@ -757,6 +757,44 @@ html[data-skin="sekai"] .skin-masthead-tab.is-current .skin-masthead-tab-en {
 	opacity: 1;
 }
 
+/* 深色下 Dock 换成一块抬起来的深蓝玻璃：底色比页面亮一档，
+   文字提到接近纯白，滑块染一点天空蓝，一眼能看出在哪一格 */
+html.dark[data-skin="sekai"] .skin-masthead-tabs {
+	background: rgba(30, 39, 58, 0.86);
+	border-color: rgba(255, 255, 255, 0.2);
+	box-shadow:
+		0 24px 48px -24px rgba(0, 0, 0, 1),
+		inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html.dark[data-skin="sekai"] .skin-masthead-tab {
+	color: rgba(233, 241, 250, 0.74);
+}
+
+html.dark[data-skin="sekai"] .skin-masthead-tab-en {
+	opacity: 0.62;
+}
+
+html.dark[data-skin="sekai"] .skin-masthead-tab:hover {
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+}
+
+html.dark[data-skin="sekai"] .skin-masthead-tab.is-current {
+	color: #fff;
+}
+
+html.dark[data-skin="sekai"] .skin-masthead-tab.is-current .skin-masthead-tab-en {
+	opacity: 0.9;
+}
+
+html.dark[data-skin="sekai"] .skin-masthead-tab-glider {
+	background: rgba(124, 192, 240, 0.32);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.34),
+		0 0 0 1px rgba(124, 192, 240, 0.4);
+}
+
 /* 这套主界面不用终末地那块字标排版 */
 html[data-skin="sekai"] .skin-masthead-copy,
 html[data-skin="sekai"] .skin-masthead-hatch,
