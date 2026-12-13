@@ -103,7 +103,12 @@ const isStandalone = (target?: string) => {
 const SCENE_FALLBACK = "https://random.arcwolf.top/ri/h/1.webp";
 ---
 
-<section class="skin-masthead">
+<!--
+  内联 display:none 是保命用的：万一样式表还没到、缓存过期或 404，
+  这块也不能把没排版的裸列表漏到页面上。
+  皮肤开启时由 html[data-skin="..."] .skin-masthead { display:block !important } 压回来。
+-->
+<section class="skin-masthead" style="display: none">
 	<div class="skin-masthead-scene" aria-hidden="true">
 		<img
 			class="skin-masthead-scene-img"

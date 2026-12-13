@@ -362,7 +362,7 @@ html[data-skin="sekai"] #navbar input {
 
 /* 整块就是一台"屏幕"：场景铺满，HUD 浮在上面 */
 html[data-skin="sekai"] .skin-masthead {
-	display: block;
+	display: block !important;
 	position: relative;
 	margin: 0 0 1rem;
 	height: clamp(26rem, 62vh, 34rem);
