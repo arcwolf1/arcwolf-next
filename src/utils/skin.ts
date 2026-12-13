@@ -156,7 +156,8 @@ export function initSkin(): void {
 	}
 
 	// swup 换页后导航栏是新的 DOM，重新同步一次按钮状态
+	// 这个站用的是 swup 3，事件名是 contentReplaced；4 的 page:view 一并听着
 	const resync = () => syncToggles(getSkin() ?? "classic");
-	document.addEventListener("swup:content:replace", resync);
+	document.addEventListener("swup:contentReplaced", resync);
 	document.addEventListener("swup:page:view", resync);
 }

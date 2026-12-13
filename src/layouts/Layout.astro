@@ -1,11 +1,10 @@
 ---
 import ConfigCarrier from "@components/misc/ConfigCarrier.astro";
 import SkinWelcome from "@components/control/SkinWelcome.svelte";
-import MizukiMascot from "@components/features/skin/MizukiMascot.svelte";
 import MusicPlayer from "@components/widgets/music-player/MusicPlayer.svelte";
 import Pio from "@components/features/pio/Pio.svelte"; // 使用 Svelte 版本的 Pio 组件
 import { PageProgressBar } from "@components/control/PageProgressBar";
-import { pioConfig, profileConfig, siteConfig } from "@/config";
+import { live2dConfig, pioConfig, profileConfig, siteConfig } from "@/config";
 
 const BANNER_HEIGHT = 35;
 const BANNER_HEIGHT_EXTEND = 30;
@@ -248,7 +247,16 @@ if (siteConfig.font) {
 		<SkinWelcome client:idle />
 
 		<!-- 看板娘（SEKAI 样式下显示，位置/尺寸见 config.ts 的 live2dConfig） -->
-		<MizukiMascot client:idle />
+		<!-- 用普通节点 + 自举脚本，不用岛：swup 换页后岛屿不会重新水合 -->
+		<div
+			id="mizuki-root"
+			class:list={[
+				"skin-mizuki",
+				{ "pos-right": live2dConfig.position === "right" },
+				{ "hidden-mobile": live2dConfig.hiddenOnMobile },
+			]}
+			style={`--mizuki-w:${live2dConfig.width ?? 200}px;--mizuki-h:${live2dConfig.height ?? 430}px;`}
+			aria-hidden="true"></div>
 
 		<!-- Pio 看板娘组件 - 仅在进入视口时加载 -->
 		{pioConfig.enable && <Pio client:visible />}
@@ -341,8 +349,10 @@ if (siteConfig.font) {
 <!-- 界面样式（皮肤）初始化：恢复已保存的选择、支持 ?skin= 预览、swup 换页后同步 -->
 <script>
 	import { initSkin } from "../utils/skin";
+	import { startMizuki } from "../scripts/mizuki-boot";
 
 	initSkin();
+	startMizuki();
 </script>
 
 <!-- 代码块折叠功能 -->
