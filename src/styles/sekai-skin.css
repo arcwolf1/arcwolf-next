@@ -135,26 +135,91 @@ html.dark[data-skin="sekai"] {
 /* ---------- 3. 舞台：白底 + 天光 ---------- */
 
 html[data-skin="sekai"] body {
-	background:
-		radial-gradient(
-			1100px 520px at 50% -12%,
-			#e3f3ff 0%,
-			rgba(227, 243, 255, 0) 62%
-		),
-		var(--sk-paper) !important;
+	/* 色场不放在 body 的 background 上：本站 html / body 都锁了 100% 高，
+	   body 的盒子只有一屏高，背景即使 fixed 也会被裁进这个盒子里，
+	   往下滚一屏就只剩 html 的纸色了（表现为「渐变滚动消失」）。
+	   改由下面的 html::before 固定层承担，body 只留透明。 */
+	background: transparent !important;
 	color: var(--sk-ink);
 	font-family: var(--sk-font-ui);
 	-webkit-font-smoothing: antialiased;
 }
 
-html.dark[data-skin="sekai"] body {
+html[data-skin="sekai"]::before {
+	/* 前五层是单元色色场：玻璃卡片要有东西可折，纯色底上做玻璃等于没做。
+	   固定层跟视口同尺寸，滚动时卡片一直在同一片色彩上滑过，观感才连贯。 */
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
 	background:
+		radial-gradient(
+			40rem 34rem at 13vw 30vh,
+			rgba(68, 85, 221, 0.5),
+			transparent 68%
+		),
+		radial-gradient(
+			40rem 34rem at 86vw 74vh,
+			rgba(78, 168, 231, 0.5),
+			transparent 70%
+		),
+		radial-gradient(
+			40rem 34rem at 85vw 26vh,
+			rgba(136, 68, 153, 0.44),
+			transparent 70%
+		),
+		radial-gradient(
+			40rem 34rem at 15vw 80vh,
+			rgba(29, 209, 161, 0.42),
+			transparent 72%
+		),
+		radial-gradient(
+			44rem 36rem at 50vw 50vh,
+			rgba(238, 17, 102, 0.16),
+			transparent 74%
+		),
+		radial-gradient(
+			1100px 520px at 50% -12%,
+			#e3f3ff 0%,
+			rgba(227, 243, 255, 0) 62%
+		),
+		var(--sk-paper);
+}
+
+html.dark[data-skin="sekai"]::before {
+	background:
+		radial-gradient(
+			40rem 34rem at 13vw 30vh,
+			rgba(68, 85, 221, 0.5),
+			transparent 68%
+		),
+		radial-gradient(
+			40rem 34rem at 86vw 74vh,
+			rgba(78, 168, 231, 0.28),
+			transparent 70%
+		),
+		radial-gradient(
+			40rem 34rem at 85vw 26vh,
+			rgba(136, 68, 153, 0.44),
+			transparent 70%
+		),
+		radial-gradient(
+			40rem 34rem at 15vw 80vh,
+			rgba(29, 209, 161, 0.2),
+			transparent 72%
+		),
+		radial-gradient(
+			44rem 36rem at 50vw 50vh,
+			rgba(238, 17, 102, 0.16),
+			transparent 74%
+		),
 		radial-gradient(
 			1100px 520px at 50% -12%,
 			#16324a 0%,
 			rgba(22, 50, 74, 0) 62%
 		),
-		var(--sk-paper) !important;
+		var(--sk-paper);
 }
 
 /* 全屏壁纸让位给舞台 */
@@ -581,12 +646,12 @@ html[data-skin="sekai"] .skin-masthead-event-meta {
 	font-variant-numeric: tabular-nums;
 }
 
-/* 底部标签栏：五格，当前项压亮 */
+/* 底部 Dock：从卡片里搬出来，钉在视口下沿。 */
 html[data-skin="sekai"] .skin-masthead-tabs {
-	position: absolute;
+	position: fixed;
 	left: 50%;
-	bottom: 1rem;
-	z-index: 4;
+	bottom: 1.35rem;
+	z-index: 70;
 	display: flex;
 	align-items: stretch;
 	gap: 0.15rem;
@@ -597,9 +662,44 @@ html[data-skin="sekai"] .skin-masthead-tabs {
 	backdrop-filter: blur(14px);
 	transform: translateX(-50%);
 	box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.95);
+	isolation: isolate;
+}
+
+/* 玻璃滑块：一块实心的玻璃，在格子之间非线性滑动，而不是每格自己淡入 */
+html[data-skin="sekai"] .skin-masthead-tab-glider {
+	position: absolute;
+	top: 0.35rem;
+	bottom: 0.35rem;
+	left: 0;
+	width: 0;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.26);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+	pointer-events: none;
+	/* 略带回弹的非线性缓动：起手快、落位慢，收尾有一点过冲感 */
+	transition:
+		transform 560ms cubic-bezier(0.22, 1.35, 0.32, 1),
+		width 560ms cubic-bezier(0.22, 1.35, 0.32, 1),
+		opacity 180ms ease;
+	will-change: transform, width;
+}
+
+/* 「工具」那一格是 <details>，得让它和别的 tab 一起均分宽度 */
+html[data-skin="sekai"] .skin-masthead-tab-menu {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+/* 当前页不属于任何一格（文章详情、404 等）时把滑块收起来 */
+html[data-skin="sekai"] .skin-masthead-tab-glider.is-hidden {
+	opacity: 0;
 }
 
 html[data-skin="sekai"] .skin-masthead-tab {
+	position: relative;
+	z-index: 1;
 	display: grid;
 	grid-template-columns: auto auto;
 	grid-template-areas:
@@ -647,8 +747,9 @@ html[data-skin="sekai"] .skin-masthead-tab:hover {
 	color: #fff;
 }
 
+/* 高亮交给滑块，格子本身只改文字色 */
 html[data-skin="sekai"] .skin-masthead-tab.is-current {
-	background: rgba(255, 255, 255, 0.2);
+	background: transparent;
 	color: #fff;
 }
 
@@ -1270,20 +1371,32 @@ html[data-skin="sekai"] .skin-welcome {
 	html[data-skin="sekai"] .skin-masthead-tabs {
 		left: 0.5rem;
 		right: 0.5rem;
-		bottom: 0.55rem;
+		bottom: 0.6rem;
 		justify-content: space-between;
 		transform: none;
 	}
 
+	/* 七格挤在一条上，宽度均分，字号缩一档，别把文字顶出圆角外 */
 	html[data-skin="sekai"] .skin-masthead-tab {
 		grid-template-columns: auto;
 		grid-template-areas:
 			"i"
 			"l";
 		justify-items: center;
-		row-gap: 0.1rem;
+		flex: 1 1 0;
+		row-gap: 0.12rem;
 		min-width: 0;
-		padding: 0.3rem 0.35rem;
+		padding: 0.28rem 0.12rem;
+	}
+
+	html[data-skin="sekai"] .skin-masthead-tab svg {
+		width: 1.15rem;
+		height: 1.15rem;
+	}
+
+	html[data-skin="sekai"] .skin-masthead-tab-label {
+		font-size: 0.64rem;
+		letter-spacing: 0;
 	}
 
 	html[data-skin="sekai"] .skin-rail {
@@ -1520,4 +1633,425 @@ html[data-skin="sekai"] .skin-mizuki.is-hidden .mizuki-actions {
 	html[data-skin="sekai"] .skin-mizuki.hidden-mobile {
 		display: none;
 	}
+}
+
+/* ==========================================================================
+   16. Liquid Glass
+   --------------------------------------------------------------------------
+   依据 Apple HIG 的两层模型（references/hig/liquid-glass.md）：
+   · 功能层（导航、工具条、浮层、弹层、悬浮控件）用玻璃 —— 16.2–16.5。
+   · 内容层：按需求全部玻璃（16.7）——侧栏部件、页面区块、音乐播放器一律玻璃；
+     文章卡与正文也是玻璃，但填充更实、模糊更轻（16.8），把对比度让给长文阅读。
+   · 变体：regular 用于文字多、背景杂的面板；clear 只用于压在实景图上的小控件。
+   · 颜色预算：玻璃本身无色，取背景色；强调色只留给主操作。
+   · 无障碍：降低透明度→回到不透明；增强对比→加实填充与描边；减少动态→已在第 13 节处理。
+   ========================================================================== */
+
+/* ---------- 16.1 token ---------- */
+
+html[data-skin="sekai"] {
+	--sk-glass-blur: 24px;
+	--sk-glass-blur-clear: 16px;
+	--sk-glass-sat: 1.6;
+
+	/* regular：压在内容之上、需要读字的面（导航、浮层、弹层） */
+	--sk-glass-regular-fill: rgba(255, 255, 255, 0.55);
+	--sk-glass-regular-fill-strong: rgba(255, 255, 255, 0.72);
+
+	/* clear：压在实景图上的控件，暗化层约 35% */
+	--sk-glass-clear-fill: rgba(10, 16, 34, 0.4);
+	--sk-glass-clear-fill-hover: rgba(10, 16, 34, 0.54);
+
+	/* card：内容卡片的玻璃。填充很薄，靠 sheen（顶部高光→底部回光）
+	   撑出厚度；文字面靠 blur + saturate 保住对比度。 */
+	--sk-glass-card-fill: rgba(255, 255, 255, 0.22);
+	--sk-glass-card-fill-hover: rgba(255, 255, 255, 0.32);
+	--sk-glass-card-sheen: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.3) 0%,
+		rgba(255, 255, 255, 0.06) 48%,
+		rgba(255, 255, 255, 0.18) 100%
+	);
+	--sk-glass-card-blur: 24px;
+
+	/* article：文章阅读面。同样透明，只是比普通卡片实一点（0.5 对 0.22），
+	   让长文在花底上还读得下去 */
+	--sk-glass-article-fill: rgba(255, 255, 255, 0.5);
+	--sk-glass-article-fill-hover: rgba(255, 255, 255, 0.58);
+	--sk-glass-article-sheen: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.34) 0%,
+		rgba(255, 255, 255, 0.1) 46%,
+		rgba(255, 255, 255, 0.2) 100%
+	);
+	--sk-glass-article-blur: 18px;
+
+	/* 结构与光学：外缘高光、发丝描边、柔和落影 */
+	--sk-glass-edge: rgba(255, 255, 255, 0.62);
+	--sk-glass-hairline: rgba(226, 235, 244, 0.88);
+	--sk-glass-shadow: 0 22px 50px -28px rgba(27, 36, 48, 0.55);
+	--sk-glass-inset:
+		inset 0 1px 0 rgba(255, 255, 255, 0.6),
+		inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+}
+
+html.dark[data-skin="sekai"] {
+	--sk-glass-regular-fill: rgba(24, 34, 45, 0.52);
+	--sk-glass-regular-fill-strong: rgba(24, 34, 45, 0.7);
+	--sk-glass-clear-fill: rgba(4, 8, 20, 0.48);
+	--sk-glass-clear-fill-hover: rgba(4, 8, 20, 0.62);
+	--sk-glass-card-fill: rgba(16, 24, 34, 0.26);
+	--sk-glass-card-fill-hover: rgba(16, 24, 34, 0.38);
+	--sk-glass-article-fill: rgba(16, 24, 34, 0.5);
+	--sk-glass-article-fill-hover: rgba(16, 24, 34, 0.58);
+	--sk-glass-article-sheen: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.1) 0%,
+		rgba(255, 255, 255, 0.02) 46%,
+		rgba(255, 255, 255, 0.06) 100%
+	);
+	--sk-glass-card-sheen: linear-gradient(
+		180deg,
+		rgba(255, 255, 255, 0.12) 0%,
+		rgba(255, 255, 255, 0.02) 48%,
+		rgba(255, 255, 255, 0.07) 100%
+	);
+	--sk-glass-edge: rgba(255, 255, 255, 0.18);
+	--sk-glass-hairline: rgba(38, 50, 62, 0.92);
+	--sk-glass-shadow: 0 22px 50px -28px rgba(0, 0, 0, 0.75);
+	--sk-glass-inset:
+		inset 0 1px 0 rgba(255, 255, 255, 0.14),
+		inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* 浏览器不支持 backdrop-filter 时，玻璃退化为不透明，保证可读 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	html[data-skin="sekai"] {
+		--sk-glass-regular-fill: var(--sk-panel);
+		--sk-glass-regular-fill-strong: var(--sk-panel);
+		--sk-glass-clear-fill: rgba(10, 16, 34, 0.86);
+		--sk-glass-clear-fill-hover: rgba(10, 16, 34, 0.92);
+		--sk-glass-card-fill: var(--sk-panel);
+		--sk-glass-card-fill-hover: var(--sk-panel);
+		--sk-glass-card-sheen: none;
+		--sk-glass-article-fill: var(--sk-panel);
+		--sk-glass-article-sheen: none;
+	}
+
+	/* 深色 token 的选择器权重更高，得单独再压一次 */
+	html.dark[data-skin="sekai"] {
+		--sk-glass-regular-fill: var(--sk-panel);
+		--sk-glass-regular-fill-strong: var(--sk-panel);
+		--sk-glass-card-fill: var(--sk-panel);
+		--sk-glass-card-fill-hover: var(--sk-panel);
+		--sk-glass-card-sheen: none;
+		--sk-glass-article-fill: var(--sk-panel);
+		--sk-glass-article-sheen: none;
+	}
+}
+
+/* ---------- 16.2 顶栏：regular 玻璃 ---------- */
+
+html[data-skin="sekai"] #navbar > div:nth-child(2) {
+	background: var(--sk-glass-regular-fill) !important;
+	backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat)) !important;
+	-webkit-backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat)) !important;
+	border: 1px solid var(--sk-glass-hairline);
+	border-top: 0;
+	/* 落影 + 上下缘高光，模拟玻璃的厚边 */
+	box-shadow: var(--sk-glass-shadow), var(--sk-glass-inset) !important;
+}
+
+html.dark[data-skin="sekai"] #navbar > div:nth-child(2) {
+	border-color: var(--sk-glass-hairline);
+}
+
+/* 滚动边缘：内容滚到栏下时，在栏底压一层渐隐，避免文字与栏沿相撞 */
+html[data-skin="sekai"] #navbar > div:nth-child(2)::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -14px;
+	height: 14px;
+	pointer-events: none;
+	background: linear-gradient(
+		180deg,
+		rgba(245, 249, 253, 0.5) 0%,
+		rgba(245, 249, 253, 0) 100%
+	);
+}
+
+html.dark[data-skin="sekai"] #navbar > div:nth-child(2)::after {
+	background: linear-gradient(
+		180deg,
+		rgba(15, 23, 32, 0.5) 0%,
+		rgba(15, 23, 32, 0) 100%
+	);
+}
+
+/* ---------- 16.3 浮层与弹层：regular 玻璃（偏实，保文字可读） ---------- */
+
+html[data-skin="sekai"] .float-panel,
+html[data-skin="sekai"]
+	#navbar
+	:is(
+		.dropdown-content,
+		.float-panel,
+		#nav-menu-panel,
+		#display-setting,
+		#search-panel,
+		#translate-panel,
+		#mobile-toc-panel
+	) {
+	background: var(--sk-glass-regular-fill-strong) !important;
+	backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat)) !important;
+	-webkit-backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat)) !important;
+	border: 1px solid var(--sk-glass-hairline) !important;
+	box-shadow: var(--sk-glass-shadow), var(--sk-glass-inset) !important;
+}
+
+/* ---------- 16.4 首屏 HUD：clear 玻璃，压在实景图上 ---------- */
+
+html[data-skin="sekai"] .skin-masthead-hud > li {
+	background: var(--sk-glass-clear-fill);
+	backdrop-filter: blur(var(--sk-glass-blur-clear)) saturate(var(--sk-glass-sat));
+	-webkit-backdrop-filter: blur(var(--sk-glass-blur-clear)) saturate(var(--sk-glass-sat));
+	border: 1px solid var(--sk-glass-edge);
+	box-shadow: var(--sk-glass-inset);
+}
+
+/* 底部 Dock：浮在页面内容之上，用略实的深色玻璃，白字才站得住 */
+html[data-skin="sekai"] .skin-masthead-tabs {
+	background: var(--sk-glass-clear-fill-hover);
+	backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat));
+	-webkit-backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat));
+	border: 1px solid var(--sk-glass-edge);
+	box-shadow:
+		var(--sk-glass-shadow),
+		var(--sk-glass-inset);
+}
+
+/* Dock 是 fixed 的，不占文档流——给主内容留出它那块高度，别把页脚压在下面 */
+html[data-skin="sekai"] main {
+	padding-bottom: 5.5rem;
+}
+
+/* 展开态才需要给 summary 自己一块玻璃；当前页的高亮由滑块负责 */
+html[data-skin="sekai"] .skin-masthead-tab-menu[open] > summary {
+	background: rgba(255, 255, 255, 0.26);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* 右侧竖排圆钮：压在图上，用浅色玻璃 */
+html[data-skin="sekai"] .skin-rail-btn {
+	background: var(--sk-glass-regular-fill);
+	backdrop-filter: blur(var(--sk-glass-blur-clear)) saturate(var(--sk-glass-sat));
+	-webkit-backdrop-filter: blur(var(--sk-glass-blur-clear)) saturate(var(--sk-glass-sat));
+	border: 1px solid var(--sk-glass-edge);
+	box-shadow:
+		var(--sk-glass-shadow),
+		var(--sk-glass-inset);
+}
+
+html[data-skin="sekai"] .skin-rail-btn:hover {
+	background: var(--sk-glass-regular-fill-strong);
+}
+
+/* 标签栏弹出的子菜单 */
+html[data-skin="sekai"] .skin-masthead-sheet {
+	background: var(--sk-glass-clear-fill-hover);
+	backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat));
+	-webkit-backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat));
+	border: 1px solid var(--sk-glass-edge);
+	box-shadow:
+		var(--sk-glass-shadow),
+		var(--sk-glass-inset);
+}
+
+/* ---------- 16.5 其它功能层 ---------- */
+
+/* 看板娘的操作圆钮 */
+html[data-skin="sekai"] .mizuki-action {
+	background: var(--sk-glass-regular-fill);
+	backdrop-filter: blur(var(--sk-glass-blur-clear)) saturate(var(--sk-glass-sat));
+	-webkit-backdrop-filter: blur(var(--sk-glass-blur-clear)) saturate(var(--sk-glass-sat));
+	border: 1px solid var(--sk-glass-edge);
+	box-shadow:
+		var(--sk-glass-shadow),
+		var(--sk-glass-inset);
+}
+
+html[data-skin="sekai"] .mizuki-action:hover {
+	background: var(--sk-glass-regular-fill-strong);
+}
+
+/* 出错提示条：浮在内容之上，属于功能层 */
+html[data-skin="sekai"] [class*="bg-red-500"] {
+	background: var(--sk-glass-regular-fill-strong) !important;
+	backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat)) !important;
+	-webkit-backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat)) !important;
+	color: var(--sk-ink) !important;
+	border: 1px solid var(--sk-glass-hairline);
+	border-radius: 14px !important;
+	box-shadow: var(--sk-glass-shadow), var(--sk-glass-inset) !important;
+}
+
+/* 首次选择框是弹出的模态，属于功能层 */
+html[data-skin="sekai"] .skin-welcome-card,
+html[data-skin="sekai"] .skin-welcome {
+	backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat));
+	-webkit-backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat));
+	box-shadow: var(--sk-glass-shadow), var(--sk-glass-inset);
+}
+
+/* ---------- 16.6 无障碍：降低透明度 / 增强对比 ---------- */
+
+@media (prefers-reduced-transparency: reduce) {
+	html[data-skin="sekai"] {
+		--sk-glass-regular-fill: var(--sk-panel);
+		--sk-glass-regular-fill-strong: var(--sk-panel);
+		/* 卡片也退回实心：这一档用户要的是看得清，不是看得美 */
+		--sk-glass-card-fill: var(--sk-panel);
+		--sk-glass-card-fill-hover: var(--sk-panel);
+		--sk-glass-card-sheen: none;
+		--sk-glass-article-fill: var(--sk-panel);
+		--sk-glass-article-sheen: none;
+	}
+
+	html[data-skin="sekai"] #navbar > div:nth-child(2),
+	html[data-skin="sekai"] .float-panel,
+	html[data-skin="sekai"] .skin-masthead-tabs,
+	html[data-skin="sekai"] .skin-masthead-sheet,
+	html[data-skin="sekai"] .skin-rail-btn,
+	html[data-skin="sekai"] .mizuki-action,
+	html[data-skin="sekai"] .card-base,
+	html[data-skin="sekai"] .card-base-transparent,
+	html[data-skin="sekai"] .fab-music-panel,
+	html[data-skin="sekai"] .mini-player,
+	html[data-skin="sekai"] .expanded-player,
+	html[data-skin="sekai"] .playlist-panel {
+		backdrop-filter: none !important;
+		-webkit-backdrop-filter: none !important;
+	}
+
+	/* clear 玻璃在实景图上也退到足够暗，保证白字可读 */
+	html[data-skin="sekai"] .skin-masthead-hud > li,
+	html[data-skin="sekai"] .skin-masthead-tabs,
+	html[data-skin="sekai"] .skin-masthead-sheet {
+		background: rgba(8, 12, 24, 0.9);
+	}
+}
+
+@media (prefers-contrast: more) {
+	html[data-skin="sekai"] {
+		--sk-glass-regular-fill-strong: var(--sk-panel);
+		--sk-glass-hairline: var(--sk-ink-2);
+		--sk-glass-edge: rgba(255, 255, 255, 0.85);
+		/* 高对比档：卡片回到实底，只留描边 */
+		--sk-glass-card-fill: var(--sk-panel);
+		--sk-glass-card-fill-hover: var(--sk-panel);
+		--sk-glass-card-sheen: none;
+	}
+
+	html.dark[data-skin="sekai"] {
+		--sk-glass-card-fill: var(--sk-panel);
+		--sk-glass-card-fill-hover: var(--sk-panel);
+		--sk-glass-card-sheen: none;
+		--sk-glass-article-fill: var(--sk-panel);
+		--sk-glass-article-sheen: none;
+	}
+
+	html[data-skin="sekai"] #navbar > div:nth-child(2),
+	html[data-skin="sekai"] .skin-masthead-tabs,
+	html[data-skin="sekai"] .skin-masthead-hud > li,
+	html[data-skin="sekai"] .card-base {
+		border-width: 2px;
+	}
+}
+
+/* ---------- 16.7 内容卡片：玻璃 ---------- */
+/* 色场已经在第 3 节的 body 背景里铺好了（单元色、固定附着视口），
+   这里只负责让卡片真正「透」起来。 */
+
+/* 卡片本体：覆盖第 6 节的不透明底，浮动弹层（.float-panel）除外，
+   它们在 16.3 已经有更实的 regular 玻璃。
+   background-color 是薄填充，background-image 是那层高光——两者叠加才是玻璃，
+   单给颜色只会得到一个半透明的白块。 */
+html[data-skin="sekai"] .card-base:not(.float-panel),
+html[data-skin="sekai"] .card-base-transparent {
+	background-color: var(--sk-glass-card-fill) !important;
+	background-image: var(--sk-glass-card-sheen) !important;
+	background-repeat: no-repeat !important;
+	background-attachment: scroll !important;
+	backdrop-filter: blur(var(--sk-glass-card-blur)) saturate(var(--sk-glass-sat)) !important;
+	-webkit-backdrop-filter: blur(var(--sk-glass-card-blur))
+		saturate(var(--sk-glass-sat)) !important;
+	border: 1px solid var(--sk-glass-hairline);
+	box-shadow:
+		var(--sk-glass-shadow),
+		var(--sk-glass-inset);
+}
+
+/* 悬停：玻璃稍微变实，等于把 "焦点" 从背景收到卡面上 */
+html[data-skin="sekai"] .card-base:not(.float-panel):hover {
+	--sk-glass-card-fill: var(--sk-glass-card-fill-hover);
+}
+
+/* 音乐播放器：浮在内容之上的常驻面板，用 regular 玻璃（偏实，压字也必须读得清） */
+html[data-skin="sekai"] .fab-music-panel,
+html[data-skin="sekai"] .mini-player,
+html[data-skin="sekai"] .expanded-player,
+html[data-skin="sekai"] .playlist-panel {
+	background: var(--sk-glass-regular-fill) !important;
+	backdrop-filter: blur(var(--sk-glass-blur)) saturate(var(--sk-glass-sat)) !important;
+	-webkit-backdrop-filter: blur(var(--sk-glass-blur))
+		saturate(var(--sk-glass-sat)) !important;
+	border: 1px solid var(--sk-glass-hairline) !important;
+	box-shadow:
+		0 26px 60px -30px rgba(8, 16, 48, 0.6),
+		var(--sk-glass-inset) !important;
+}
+
+/* 播放器内部的次级面（列表行、进度槽）不加玻璃：同一层里叠两层模糊会发灰 */
+html[data-skin="sekai"] .playlist-panel .playlist-item:hover {
+	background: var(--sk-glass-card-fill-hover) !important;
+}
+
+/* ---------- 16.8 文章相关：也是玻璃，但更实 ---------- */
+/* 文章卡与正文同样用玻璃，只是填充比普通卡片实得多（0.84 对 0.3）：
+   长文读的是字，不是背景，透明度必须让位给对比度。blur 也降一档，
+   滚动时不会糊成一团。 */
+
+html[data-skin="sekai"] #post-list-container > .card-base,
+html[data-skin="sekai"] #post-list-container .card-base,
+html[data-skin="sekai"] #post-container,
+html[data-skin="sekai"] .card-base:has(#last-modified) {
+	background-color: var(--sk-glass-article-fill) !important;
+	background-image: var(--sk-glass-article-sheen) !important;
+	background-repeat: no-repeat !important;
+	background-attachment: scroll !important;
+	backdrop-filter: blur(var(--sk-glass-article-blur)) saturate(var(--sk-glass-sat)) !important;
+	-webkit-backdrop-filter: blur(var(--sk-glass-article-blur))
+		saturate(var(--sk-glass-sat)) !important;
+	border: 1px solid var(--sk-glass-hairline);
+	box-shadow:
+		var(--sk-glass-shadow),
+		var(--sk-glass-inset);
+}
+
+/* 正文内部再嵌一层的卡面子块：保持实底。同一层叠两层 backdrop-filter
+   只会发灰，把好不容易挣来的对比度又还回去。 */
+html[data-skin="sekai"] #post-container .card-base {
+	background: var(--sk-panel) !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+	border-color: var(--sk-line);
+	box-shadow: 0 10px 30px -24px rgba(27, 36, 48, 0.45);
+}
+
+html.dark[data-skin="sekai"] #post-container .card-base {
+	box-shadow: 0 10px 30px -24px rgba(0, 0, 0, 0.55);
 }

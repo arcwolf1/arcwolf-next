@@ -8,6 +8,7 @@
 		"predev": "node scripts/sync-content.js || true",
 		"prebuild": "node scripts/sync-content.js || true",
 		"dev": "astro dev",
+		"dev:ipv6": "astro dev --host :: --port 4321",
 		"start": "astro dev",
 		"check": "astro check",
 		"update-anime": "node scripts/update-anime.mjs",

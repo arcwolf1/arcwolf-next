@@ -98,7 +98,10 @@ let homeHero:
 	  }
 	| undefined;
 
-if (isHomePage) {
+// 这块卡片全站都渲染：它承载导航，而导航高亮必须在每个页面都成立。
+// 只给首页的话，SPA 切页后面板会残留首页那份（Swup 只替换 main），
+// 直达内页又会整块消失，两种状态互相打架。
+{
 	const { getSortedPosts, getTagList } = await import("../utils/content-utils");
 	const { getPostUrl } = await import("../utils/url-utils");
 	const { formatDateToYYYYMMDD } = await import("../utils/date-utils");

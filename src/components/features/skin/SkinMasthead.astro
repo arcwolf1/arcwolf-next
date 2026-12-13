@@ -75,6 +75,30 @@ const tabs = links.map((link) => ({
 const quest = posts[0];
 const event = posts[1];
 
+// 标签栏高亮：按当前页的 pathname 判断，而不是写死首页。
+// 先剥掉 base 前缀与尾斜杠，再做「相等或以它开头」的匹配，
+// 这样 /tools/xxx/ 这种子页面也能点亮「工具」，文章页则没有对应项（合理地不亮）。
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, "");
+const normalizePath = (raw?: string) => {
+	let p = raw || "/";
+	if (BASE_PATH && p.startsWith(BASE_PATH)) p = p.slice(BASE_PATH.length) || "/";
+	if (p.length > 1) p = p.replace(/\/+$/, "");
+	return p || "/";
+};
+const herePath = normalizePath(Astro.url.pathname);
+const isTabCurrent = (target?: string) => {
+	const t = normalizePath(target);
+	if (t === "/") return herePath === "/";
+	return herePath === t || herePath.startsWith(`${t}/`);
+};
+
+// public/ 下的独立静态站（/cppsekai、/mzk）是整份 HTML，
+// 必须让浏览器整页跳转；swup 只换 main 的话会卡在博客外壳里。
+const isStandalone = (target?: string) => {
+	const t = normalizePath(target);
+	return t.startsWith("/cppsekai") || t.startsWith("/mzk");
+};
+
 // 场景图沿用站点自己的随机图接口，拿不到就用渐变兜底
 const SCENE_FALLBACK = "https://random.arcwolf.top/ri/h/1.webp";
 ---
@@ -148,52 +172,6 @@ const SCENE_FALLBACK = "https://random.arcwolf.top/ri/h/1.webp";
 
 	<HeroRail client:only="svelte" />
 
-
-	<nav class="skin-masthead-tabs" aria-label="导航">
-		{
-			tabs.map((tab) =>
-				tab.children.length > 0 ? (
-					<details class="skin-masthead-tab-menu">
-						<summary class="skin-masthead-tab">
-							<Icon name={tab.icon} />
-							<span class="skin-masthead-tab-label">{tab.name}</span>
-							<span class="skin-masthead-tab-en">{tab.en}</span>
-						</summary>
-						<div class="skin-masthead-sheet">
-							{tab.children.map((child) => (
-								<a
-									class="skin-masthead-sheet-item"
-									href={
-										child.external
-											? child.url
-											: url(child.url ?? "/")
-									}
-									target={child.external ? "_blank" : undefined}
-									rel={child.external ? "noopener noreferrer" : undefined}
-								>
-									{child.icon && <Icon name={child.icon} />}
-									<span>{child.name}</span>
-								</a>
-							))}
-						</div>
-					</details>
-				) : (
-					<a
-						href={tab.external ? tab.url : url(tab.url ?? "/")}
-						class:list={["skin-masthead-tab", { "is-current": tab.url === "/" }]}
-						aria-current={tab.url === "/" ? "page" : undefined}
-						target={tab.external ? "_blank" : undefined}
-						rel={tab.external ? "noopener noreferrer" : undefined}
-					>
-						<Icon name={tab.icon} />
-						<span class="skin-masthead-tab-label">{tab.name}</span>
-						<span class="skin-masthead-tab-en">{tab.en}</span>
-					</a>
-				),
-			)
-		}
-	</nav>
-
 	<!-- 终末地风格用的那套排版 -->
 	<div class="skin-masthead-copy">
 		<span class="skin-masthead-eyebrow">// 记录</span>
@@ -220,6 +198,168 @@ const SCENE_FALLBACK = "https://random.arcwolf.top/ri/h/1.webp";
 
 	<span class="skin-masthead-hatch" aria-hidden="true"></span>
 </section>
+
+	<nav class="skin-masthead-tabs" aria-label="导航" data-base={import.meta.env.BASE_URL}>
+		<span class="skin-masthead-tab-glider" aria-hidden="true"></span>
+		{
+			tabs.map((tab) =>
+				tab.children.length > 0 ? (
+					<details class="skin-masthead-tab-menu">
+						<summary
+							class:list={[
+								"skin-masthead-tab",
+								{ "is-current": isTabCurrent(tab.url) },
+							]}
+							data-path={tab.url ?? "/"}
+							aria-current={isTabCurrent(tab.url) ? "page" : undefined}
+						>
+							<Icon name={tab.icon} />
+							<span class="skin-masthead-tab-label">{tab.name}</span>
+							<span class="skin-masthead-tab-en">{tab.en}</span>
+						</summary>
+						<div class="skin-masthead-sheet">
+							{tab.children.map((child) => (
+								<a
+									class="skin-masthead-sheet-item"
+									href={
+										child.external
+											? child.url
+											: url(child.url ?? "/")
+									}
+									target={child.external ? "_blank" : undefined}
+									rel={child.external ? "noopener noreferrer" : undefined}
+									data-no-swup={
+										child.external || isStandalone(child.url)
+											? ""
+											: undefined
+									}
+								>
+									{child.icon && <Icon name={child.icon} />}
+									<span>{child.name}</span>
+								</a>
+							))}
+						</div>
+					</details>
+				) : (
+					<a
+						href={tab.external ? tab.url : url(tab.url ?? "/")}
+						class:list={[
+							"skin-masthead-tab",
+							{ "is-current": isTabCurrent(tab.url) },
+						]}
+						data-path={tab.url ?? "/"}
+						aria-current={isTabCurrent(tab.url) ? "page" : undefined}
+						target={tab.external ? "_blank" : undefined}
+						rel={tab.external ? "noopener noreferrer" : undefined}
+						data-no-swup={
+							tab.external || isStandalone(tab.url) ? "" : undefined
+						}
+					>
+						<Icon name={tab.icon} />
+						<span class="skin-masthead-tab-label">{tab.name}</span>
+						<span class="skin-masthead-tab-en">{tab.en}</span>
+					</a>
+				),
+			)
+		}
+	</nav>
+
+<script is:inline>
+	// Dock 的玻璃滑块要跟着当前页走，而且要走非线性动画。
+	// masthead 在 <main> 之外，Swup 只替换 main，所以这块 DOM 切页后不会重新
+	// 渲染——只能在这里按 location.pathname 自己改高亮，再把滑块挪过去。
+	(function () {
+		var nav = document.querySelector(".skin-masthead-tabs");
+		if (!nav) return;
+		var glider = nav.querySelector(".skin-masthead-tab-glider");
+		if (!glider) return;
+
+		var base = (nav.getAttribute("data-base") || "/").replace(/\/+$/, "");
+
+		function normalize(raw) {
+			var p = raw || "/";
+			if (base && p.indexOf(base) === 0) p = p.slice(base.length) || "/";
+			if (p.length > 1) p = p.replace(/\/+$/, "");
+			return p || "/";
+		}
+
+		// 点亮当前项，返回被点亮的那个节点
+		function mark() {
+			var here = normalize(location.pathname);
+			var items = nav.querySelectorAll("[data-path]");
+			var picked = null;
+			for (var i = 0; i < items.length; i++) {
+				var t = normalize(items[i].getAttribute("data-path"));
+				var on =
+					t === "/" ? here === "/" : here === t || here.indexOf(t + "/") === 0;
+				items[i].classList.toggle("is-current", on);
+				if (on) {
+					items[i].setAttribute("aria-current", "page");
+					picked = items[i];
+				} else {
+					items[i].removeAttribute("aria-current");
+				}
+			}
+			return picked;
+		}
+
+		// 把滑块摆到目标项上。animate=false 用于首次定位（别从 0 宽度飞过来）。
+		// 没有对应项（比如文章详情页）就把滑块收起来，别停在上一页的位置上误导人。
+		function place(el, animate) {
+			if (!el) {
+				glider.classList.add("is-hidden");
+				return;
+			}
+			glider.classList.remove("is-hidden");
+			var nr = nav.getBoundingClientRect();
+			var er = el.getBoundingClientRect();
+			if (!er.width) return;
+			if (!animate) glider.style.transition = "none";
+			glider.style.width = er.width + "px";
+			glider.style.transform = "translate3d(" + (er.left - nr.left) + "px, 0, 0)";
+			if (!animate) {
+				void glider.offsetWidth; // 先落位，再放开过渡，否则会看到它滑进来
+				glider.style.transition = "";
+			}
+		}
+
+		var first = true;
+		function sync(animate) {
+			place(mark(), animate && !first);
+			first = false;
+		}
+
+		sync(false);
+
+		// 字体落定、窗口变化都会改变 tab 宽度，滑块得跟着重排（这次不要动画）
+		if (document.fonts && document.fonts.ready) {
+			document.fonts.ready.then(function () {
+				sync(false);
+			});
+		}
+		window.addEventListener("resize", function () {
+			sync(false);
+		});
+
+		// Swup 切页：事件 + pathname 变化双保险，谁是先到的都行
+		var lastPath = location.pathname;
+		function afterNav() {
+			if (location.pathname === lastPath) return;
+			lastPath = location.pathname;
+			sync(true);
+			window.scrollTo({ top: 0, behavior: "auto" });
+		}
+		document.addEventListener("swup:page:view", afterNav);
+		document.addEventListener("swup:visit:end", afterNav);
+		document.addEventListener("swup:content:replace", afterNav);
+		window.addEventListener("popstate", afterNav);
+
+		new MutationObserver(afterNav).observe(document.body, {
+			childList: true,
+			subtree: true,
+		});
+	})();
+</script>
 
 <script is:inline>
 	// 场景图：把 random 占位符换成真实随机图（和 Banner 用的是同一个接口）

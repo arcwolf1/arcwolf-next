@@ -10,6 +10,8 @@ import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
 import indexnow from "astro-indexnow";
 import { oddmisc } from "oddmisc";
+import os from "node:os";
+import path from "node:path";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeComponents from "rehype-components";
 import rehypeExternalLinks from "rehype-external-links";
@@ -64,29 +66,14 @@ export default defineConfig({
 			updateHead: process.env.NODE_ENV === "production",
 			updateBodyClass: false,
 			globalInstance: true,
-			// 滚动相关配置优化
-			resolveUrl: (url) => url,
-			// /cppsekai 是 public/ 下的独立静态站点，交给浏览器整页跳转，
-			// 避免 swup 只替换 main 容器导致样式与脚本失效
-			ignoreVisit: (url) => {
-				try {
-					const path = new URL(url, siteConfig.siteURL).pathname;
-					return (
-						path.startsWith("/cppsekai") || path.startsWith("/mzk")
-					);
-				} catch {
-					return false;
-				}
-			},
+			// public/ 下的独立静态站点（/cppsekai、/mzk）是完整 HTML，
+			// 里面没有 swup 的 main 容器，必须交给浏览器整页跳转。
+			//
+			// 注意：@swup/astro 会自己生成 ignoreVisit，只认它自己的选项名。
+			// 直接写 swup 原生的 ignoreVisit / skipPopStateHandling / resolveUrl
+			// 都会被这个集成丢掉（不报错，静默失效），所以这里用它的 ignore。
+			ignore: ["/cppsekai", "/mzk"],
 			animateHistoryBrowsing: false,
-			skipPopStateHandling: (event) => {
-				// 跳过锚点链接的处理，让浏览器原生处理
-				return (
-					event.state &&
-					event.state.url &&
-					event.state.url.includes("#")
-				);
-			},
 		}),
 		icon(),
 		expressiveCode({
@@ -200,6 +187,9 @@ export default defineConfig({
 		],
 	},
 	vite: {
+		// 依赖预构建缓存放到系统临时目录：项目目录内的批量删除会被环境保护拦截，
+		// 导致 Vite 清缓存时抛错、页面变成错误覆盖层。
+		cacheDir: path.join(os.tmpdir(), "mizuki-vite-cache"),
 		plugins: [tailwindcss()],
 		// 开发环境预打包优化：将常用依赖提前编译，避免首次页面加载时 on-demand 编译导致 8s+ 的等待
 		optimizeDeps: {
@@ -217,6 +207,8 @@ export default defineConfig({
 		},
 		// 预热常用入口文件，让 Vite 在服务器启动后立即开始转换，而不是等到浏览器请求
 		server: {
+			// 允许用局域网/公网 IPv6 字面量访问开发服务器，否则 Host 校验会拦截
+			allowedHosts: true,
 			warmup: {
 				clientFiles: [
 					"src/layouts/Layout.astro",

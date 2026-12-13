@@ -248,22 +248,24 @@ html {
     @apply rounded-(--radius-large) overflow-hidden bg-(--card-bg-transparent) backdrop-blur-sm transition-colors duration-150;
   }
 
-  /* 全屏壁纸模式下的半透明效果 - 使用!important确保优先级 */
-  .wallpaper-transparent .card-base {
+  /* 全屏壁纸模式下的半透明效果 - 使用!important确保优先级
+     注意：sekai 皮肤自带一套玻璃 token，必须让位，否则 @layer 里的 !important
+     会压过皮肤样式（层内 !important 的优先级高于无层 !important） */
+  html:not([data-skin="sekai"]) .wallpaper-transparent .card-base {
     background: var(--card-bg-transparent) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
   }
 
-  body.wallpaper-transparent .card-base {
+  html:not([data-skin="sekai"]) body.wallpaper-transparent .card-base {
     background: var(--card-bg-transparent) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
   }
 
   /* 确保嵌套的卡片元素在全屏壁纸模式下也应用半透明效果 */
-  .wallpaper-transparent .card-base .card-base,
-  body.wallpaper-transparent .card-base .card-base {
+  html:not([data-skin="sekai"]) .wallpaper-transparent .card-base .card-base,
+  html:not([data-skin="sekai"]) body.wallpaper-transparent .card-base .card-base {
     background: var(--card-bg-transparent) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
