@@ -58,9 +58,9 @@ export const siteConfig: SiteConfig = {
 		// 顶栏标题文本
 		text: "Arcwolf",
 		// 顶栏标题图标路径，默认使用 public/assets/home/home.png
-		icon: "assets/home/28.png",
+		icon: "assets/home/avatar.png",
 		// 网站Logo图片路径
-		logo: "assets/home/28.png",
+		logo: "assets/home/avatar.png",
 	},
 
 	// 页面自动缩放配置
@@ -193,7 +193,7 @@ export const siteConfig: SiteConfig = {
 	favicon: [
 		// 留空以使用默认 favicon
 		{
-			src: "/assets/home/28.png", // 图标文件路径
+			src: "/assets/home/avatar.ico", // 图标文件路径
 			theme: "light", // 可选，指定主题 'light' | 'dark'
 			sizes: "32x32", // 可选，图标大小
 		},
@@ -329,9 +329,9 @@ export const navBarConfig: NavBarConfig = {
 };
 
 export const profileConfig: ProfileConfig = {
-	avatar: "/assets/home/28.png", // 相对于 /src 目录。如果以 '/' 开头，则相对于 /public 目录
+	avatar: "/assets/home/avatar.png", // 相对于 /src 目录。如果以 '/' 开头，则相对于 /public 目录
 	name: "Arcwolf",
-	bio: "我不到啊",
+	bio: "那是什么眼神",
 	typewriter: {
 		enable: true, // 启用个人简介打字机效果
 		speed: 80, // 打字速度（毫秒）
