@@ -19,8 +19,10 @@ pnpm-debug.log*
 .env
 .env.production
 
-# content repository (independent mode)
-/content/
+# content
+# content/ 必须进仓库：src/content/posts、src/content/spec 是指向它的符号链接，
+# 云端构建（EdgeOne / Vercel）只 checkout git 内容，缺了 content/ 就是两条断链，
+# Astro 会报 collection "posts" does not exist。
 *.backup
 
 # Large zip files
