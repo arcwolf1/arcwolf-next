@@ -307,6 +307,7 @@ export const ja: Translation = {
 	// 統計情報
 	[Key.siteStats]: "統計情報",
 	[Key.siteStatsPostCount]: "投稿",
+	[Key.siteStatsPageViews]: "ページビュー",
 	[Key.siteStatsCategoryCount]: "カテゴリー",
 	[Key.siteStatsTagCount]: "タグ",
 	[Key.siteStatsTotalWords]: "文字数の合計",

@@ -364,3 +364,10 @@ if (siteConfig.font) {
 <script>
 	import "../scripts/theme-optimizer.js";
 </script>
+
+<!-- Umami 浏览量：填充页面上的浏览量占位符，Swup 换页后重新水合 -->
+<script>
+	import { hydrateUmamiViews } from "../scripts/umami-views";
+
+	hydrateUmamiViews();
+</script>

@@ -73,11 +73,30 @@ const lastPostDate = latestPost
 	? latestPost.data.published.toISOString()
 	: null;
 
-const stats = [
+interface StatItem {
+	icon: string;
+	label: string;
+	value: number;
+	formatted?: boolean;
+	suffix?: string;
+	dynamic?: boolean;
+	id?: string;
+	/** 由 umami 客户端填充，服务端只留占位 */
+	umami?: boolean;
+}
+
+const stats: StatItem[] = [
 	{
 		icon: "material-symbols:article-outline",
 		label: i18n(I18nKey.siteStatsPostCount),
 		value: posts.length,
+	},
+	{
+		icon: "material-symbols:visibility-outline-rounded",
+		label: i18n(I18nKey.siteStatsPageViews),
+		value: 0,
+		id: "page-views",
+		umami: true,
 	},
 	{
 		icon: "material-symbols:folder-outline",
@@ -136,10 +155,13 @@ const stats = [
 						<span
 							class="text-base font-bold text-neutral-900 dark:text-neutral-100"
 							data-stat-id={stat.id}
+							data-umami-site-views={stat.umami ? "1" : undefined}
 						>
-							{stat.formatted
-								? formatNumber(stat.value)
-								: stat.value}
+							{stat.umami
+								? "—"
+								: stat.formatted
+									? formatNumber(stat.value)
+									: stat.value}
 						</span>
 						{stat.suffix && (
 							<span class="text-sm text-neutral-500 dark:text-neutral-400 ml-1">
