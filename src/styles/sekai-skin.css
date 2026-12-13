@@ -1645,6 +1645,50 @@ html[data-skin="sekai"] .mizuki-action:hover {
 	background: #fff;
 }
 
+/* 动作面板：展开在按钮列左边，按钮列表来自 model3.json 的 Motions 分组 */
+html[data-skin="sekai"] .mizuki-motions {
+	position: absolute;
+	z-index: 5;
+	right: 2.35rem;
+	top: 1rem;
+	display: none;
+	flex-direction: column;
+	gap: 0.15rem;
+	max-height: calc(100% - 2rem);
+	padding: 0.35rem;
+	border: 1px solid rgba(255, 255, 255, 0.7);
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.96);
+	box-shadow: 0 16px 34px -20px rgba(8, 16, 48, 0.85);
+	backdrop-filter: blur(8px);
+	overflow-y: auto;
+	pointer-events: auto;
+}
+
+html[data-skin="sekai"] .mizuki-motions.is-open {
+	display: flex;
+}
+
+html[data-skin="sekai"] .mizuki-motion {
+	padding: 0.3rem 0.6rem;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: #3f63b8;
+	font-family: var(--sk-font-ui);
+	font-size: 0.68rem;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 120ms ease;
+}
+
+html[data-skin="sekai"] .mizuki-motion:hover {
+	background: rgba(63, 99, 184, 0.12);
+}
+
 /* 收起之后留一个恢复入口 */
 html[data-skin="sekai"] .mizuki-restore {
 	position: fixed;

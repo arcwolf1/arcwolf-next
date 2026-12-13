@@ -474,11 +474,13 @@ export interface Live2DConfig {
 	position?: "left" | "right"; // 停在哪一侧
 	mode?: "static" | "fixed" | "draggable"; // 展现模式，draggable 可拖动
 	hiddenOnMobile?: boolean; // 移动端隐藏
+	motion?: boolean; // 是否显示"动作"切换按钮（默认显示，没动作的模型自动跳过）
 	dialog?: {
 		welcome?: string | string[]; // 欢迎词，不填按时段问候
 		touch?: string | string[]; // 点击提示
 		home?: string; // 鼠标移到"回首页"
 		skin?: [string, string]; // 换装提示 [切换前, 切换后]
+		motion?: string; // 鼠标移到"动作"
 		close?: string; // 关闭提示
 		link?: string; // "关于"跳转
 	};

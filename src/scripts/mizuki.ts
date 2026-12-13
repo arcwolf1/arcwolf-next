@@ -74,6 +74,10 @@ export function initMizuki(
 	const stage = document.createElement("div");
 	stage.className = "mizuki-stage";
 
+	// 动作面板：点"动作"才展开，里面每个按钮对应 model3.json 里的一条 motion
+	const motionPanel = document.createElement("div");
+	motionPanel.className = "mizuki-motions";
+
 	const restore = document.createElement("button");
 	restore.type = "button";
 	restore.className = "mizuki-restore";
@@ -81,7 +85,7 @@ export function initMizuki(
 	restore.title = "叫回看板娘";
 	restore.hidden = true;
 
-	host.append(stage, dialog, actions, restore);
+	host.append(stage, dialog, actions, motionPanel, restore);
 	host.style.setProperty("--mizuki-w", `${width}px`);
 	host.style.setProperty("--mizuki-h", `${height}px`);
 
@@ -130,11 +134,30 @@ export function initMizuki(
 			label: "换装",
 			title: cfg.dialog?.skin?.[0] ?? "换一套",
 			onClick: async () => {
+				motionPanel.classList.remove("is-open");
 				current = (current + 1) % models.length;
 				await viewer?.loadModelByIndex?.(current);
 				say(cfg.dialog?.skin?.[1] ?? "这套也不错吧。");
 			},
 			onHover: () => say(cfg.dialog?.skin?.[0] ?? "想看看另一套？"),
+		});
+	}
+
+	if (cfg.motion !== false) {
+		buttons.push({
+			key: "motion",
+			label: "动作",
+			title: "换个动作",
+			onClick: async () => {
+				const entries = await loadMotions();
+				if (entries.length === 0) {
+					say("这个模型没带动作。");
+					return;
+				}
+				renderMotionPanel(entries);
+				motionPanel.classList.toggle("is-open");
+			},
+			onHover: () => say(cfg.dialog?.motion ?? "想看哪个表情？"),
 		});
 	}
 
@@ -154,6 +177,129 @@ export function initMizuki(
 		onHover: () => say(cfg.dialog?.close ?? "那我先撤了。"),
 	});
 
+	/* ---------- 动作 ---------- */
+	interface MotionEntry {
+		group: string;
+		index: number;
+		label: string;
+		file: string;
+	}
+
+	const motionCache = new Map<string, MotionEntry[]>();
+
+	// 文件名里的 token 认得出就翻成中文，认不出就直接显示原文
+	const MOTION_WORDS: Record<string, string> = {
+		breath: "呼吸",
+		normal: "平常",
+		idle: "待机",
+		smile: "微笑",
+		happy: "开心",
+		laugh: "大笑",
+		angry: "生气",
+		sad: "难过",
+		cry: "哭",
+		shy: "害羞",
+		wink: "眨眼",
+		blink: "眨眼",
+		surprise: "惊讶",
+		tapbody: "轻触",
+	};
+
+	function motionLabel(file: string): string {
+		const base = (file.split("/").pop() ?? file).replace(
+			/\.motion3\.json$/i,
+			"",
+		);
+		const parts = base
+			.split(/[_\-.]+/)
+			.filter((part) => part && !/^v?\d+$/i.test(part));
+		const key = (parts[parts.length - 1] ?? base).toLowerCase();
+		return MOTION_WORDS[key] ?? key;
+	}
+
+	/** 读当前模型的 model3.json，把 Motions 分组摊平成按钮列表 */
+	async function loadMotions(): Promise<MotionEntry[]> {
+		const path = models[current];
+		if (!path) {
+			return [];
+		}
+
+		const cached = motionCache.get(path);
+		if (cached) {
+			return cached;
+		}
+
+		try {
+			const res = await fetch(path, { cache: "force-cache" });
+			if (!res.ok) {
+				throw new Error(`HTTP ${res.status}`);
+			}
+			const data = await res.json();
+			const groups: Record<string, { File?: string }[]> =
+				data?.FileReferences?.Motions ?? {};
+
+			const entries: MotionEntry[] = [];
+			const nameCount = new Map<string, number>();
+
+			for (const [group, list] of Object.entries(groups)) {
+				if (!Array.isArray(list)) {
+					continue;
+				}
+				list.forEach((item, index) => {
+					const file = String(item?.File ?? "");
+					const label = motionLabel(file);
+					entries.push({ group, index, label, file });
+					nameCount.set(label, (nameCount.get(label) ?? 0) + 1);
+				});
+			}
+
+			// 同名动作（face_smile_01 / 02）补个序号，不然面板里两个"微笑"
+			const used = new Map<string, number>();
+			for (const entry of entries) {
+				if ((nameCount.get(entry.label) ?? 0) < 2) {
+					continue;
+				}
+				const n = (used.get(entry.label) ?? 0) + 1;
+				used.set(entry.label, n);
+				entry.label = `${entry.label} ${n}`;
+			}
+
+			motionCache.set(path, entries);
+			return entries;
+		} catch (error) {
+			console.warn("[mizuki] 动作列表读取失败", path, error);
+			return [];
+		}
+	}
+
+	function renderMotionPanel(entries: MotionEntry[]) {
+		motionPanel.replaceChildren();
+		for (const entry of entries) {
+			const item = document.createElement("button");
+			item.type = "button";
+			item.className = "mizuki-motion";
+			item.textContent = entry.label;
+			item.title = `${entry.group} · ${entry.index + 1}`;
+			item.addEventListener("click", (ev) => {
+				ev.stopPropagation();
+				playMotion(entry);
+			});
+			motionPanel.appendChild(item);
+		}
+	}
+
+	function playMotion(entry: MotionEntry) {
+		// oh-my-live2d 把 Models 实例挂在私有字段上，类型里看不到，运行时能拿到
+		const runtime = (viewer as { models?: { playMotion?: (g: string, i?: number) => void } } | null)?.models;
+		if (typeof runtime?.playMotion !== "function") {
+			say("动作还没准备好，等等再试。");
+			return;
+		}
+		runtime.playMotion(entry.group, entry.index);
+		motionPanel.classList.remove("is-open");
+		say(`「${entry.label}」`, 1600);
+	}
+
 	for (const b of buttons) {
 		const el = document.createElement("button");
 		el.type = "button";
@@ -170,6 +316,7 @@ export function initMizuki(
 
 	/* ---------- 收起 / 恢复 ---------- */
 	function hide() {
+		motionPanel.classList.remove("is-open");
 		host.classList.add("is-hidden");
 		restore.hidden = false;
 		dialog.classList.remove("is-active");
@@ -267,6 +414,7 @@ export function initMizuki(
 		if (Math.abs(ev.clientX - startX) > 6 || Math.abs(ev.clientY - startY) > 6) {
 			return;
 		}
+		motionPanel.classList.remove("is-open");
 		say(
 			cfg.dialog?.touch ?? [
 				"你在干什么？",

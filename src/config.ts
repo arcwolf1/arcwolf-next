@@ -671,6 +671,7 @@ export const live2dConfig: import("./types/config").Live2DConfig = {
 	position: "left", // 停在左下角
 	mode: "draggable", // 可拖动
 	hiddenOnMobile: true, // 手机上隐藏
+	motion: true, // 显示"动作"切换（读 model3.json 里的 Motions 分组）
 	dialog: {
 		// welcome 不填就按时段自动问候（和 Pio 一样）
 		touch: [
@@ -681,6 +682,7 @@ export const live2dConfig: import("./types/config").Live2DConfig = {
 		],
 		home: "回首页看看？",
 		skin: ["想看看另一套？", "这套也不错吧。"],
+		motion: "想看哪个表情？",
 		close: "那我先撤了。",
 		link: "https://github.com/arcwolf1/arcwolf-next",
 	},
