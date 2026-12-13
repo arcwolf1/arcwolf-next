@@ -4,6 +4,7 @@
 	 * 顶栏在首页被藏起来之后，主题和样式的开关就挪到这里。
 	 */
 	import {
+		DEFAULT_SKIN,
 		SKIN_CHANGE_EVENT,
 		SKIN_LABELS,
 		type Skin,
@@ -16,11 +17,11 @@
 	import { onMount } from "svelte";
 
 	let isDark = $state(false);
-	let skin = $state<Skin>("classic");
+	let skin = $state<Skin>(DEFAULT_SKIN);
 
 	onMount(() => {
 		isDark = getStoredTheme() === DARK_MODE;
-		skin = getSkin() ?? "classic";
+		skin = getSkin() ?? DEFAULT_SKIN;
 
 		const onChange = (event: Event) => {
 			const detail = (event as CustomEvent<{ skin: Skin }>).detail;

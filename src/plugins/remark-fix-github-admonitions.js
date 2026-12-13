@@ -68,6 +68,21 @@ export function remarkFixGithubAdmonitions() {
 				...firstChild.children.slice(1),
 			];
 
+			// 声明行后面的硬换行（`> [!NOTE]  ` 结尾两个空格）会留下一个 break 节点，
+			// 渲染出来就是标题下面凭空一条空行。正文开头的空行/空文本一律丢掉。
+			while (paragraphChildren.length > 1) {
+				const child = paragraphChildren[0];
+				if (child.type === "break") {
+					paragraphChildren.shift();
+					continue;
+				}
+				if (child.type === "text" && child.value.trim() === "") {
+					paragraphChildren.shift();
+					continue;
+				}
+				break;
+			}
+
 			const alertParagraphChildren =
 				paragraphChildren.length > 0
 					? [{ type: "paragraph", children: paragraphChildren }]

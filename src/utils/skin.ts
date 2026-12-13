@@ -1,12 +1,13 @@
 /**
  * 界面样式（皮肤）切换的共享逻辑。
  *
- * 三套外观，都通过 <html data-skin="..."> 开关：
- *   classic  —— 站点原本的样子（不加属性）
+ * 两套外观，都通过 <html data-skin="..."> 开关：
  *   endfield —— 终末地风格（src/styles/endfield-skin.css）
  *   sekai    —— SEKAI 风格（src/styles/sekai-skin.css）
  *
- * CSS 只在自己的属性值下生效，所以切走就是原样，不留痕迹。
+ * 原来的「原始样式（classic）」已经下线：它其实就是没被皮肤覆盖的基础 CSS，
+ * 留着会让 data-skin 缺省时的页面既不算这套也不算那套。现在 <html> 上永远带
+ * data-skin，缺省值由 DEFAULT_SKIN 决定；base 层 CSS 继续做皮肤的地基。
  */
 
 export const SKIN_STORAGE_KEY = "skin";
@@ -15,12 +16,14 @@ const LEGACY_STORAGE_KEY = "efSkin";
 export const SKIN_ATTR = "data-skin";
 export const SKIN_CHANGE_EVENT = "skinchange";
 
-export const SKINS = ["classic", "endfield", "sekai"] as const;
+export const SKINS = ["endfield", "sekai"] as const;
 export type Skin = (typeof SKINS)[number];
+
+/** 没选过（或存的是已下线的 classic）时用的样式 */
+export const DEFAULT_SKIN: Skin = "endfield";
 
 /** 每个样式在切换按钮上显示的短标签 */
 export const SKIN_LABELS: Record<Skin, string> = {
-	classic: "原",
 	endfield: "EF",
 	sekai: "SK",
 };
@@ -32,12 +35,6 @@ export const SKIN_OPTIONS: {
 	tag: string;
 	note: string;
 }[] = [
-	{
-		id: "classic",
-		name: "原始样式",
-		tag: "Classic",
-		note: "圆角卡片、壁纸背景，站点本来的样子。",
-	},
 	{
 		id: "endfield",
 		name: "终末地风格",
@@ -53,7 +50,20 @@ export const SKIN_OPTIONS: {
 ];
 
 function isSkin(value: unknown): value is Skin {
-	return typeof value === "string" && (SKINS as readonly string[]).includes(value);
+	return (
+		typeof value === "string" && (SKINS as readonly string[]).includes(value)
+	);
+}
+
+/** 兼容旧值：classic 收敛到默认皮肤 */
+function normalize(raw: string | null): Skin | null {
+	if (isSkin(raw)) {
+		return raw;
+	}
+	if (raw === "classic") {
+		return DEFAULT_SKIN;
+	}
+	return null;
 }
 
 /** 读取用户的选择；没选过返回 null（用来判断要不要弹首次选择框） */
@@ -62,13 +72,13 @@ export function getSkin(): Skin | null {
 		return null;
 	}
 	try {
-		const raw = localStorage.getItem(SKIN_STORAGE_KEY);
-		if (isSkin(raw)) {
-			return raw;
+		const stored = normalize(localStorage.getItem(SKIN_STORAGE_KEY));
+		if (stored) {
+			return stored;
 		}
-		const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
-		if (isSkin(legacy)) {
-			// 迁移旧键：原来只有 classic / endfield 两种取值
+		const legacy = normalize(localStorage.getItem(LEGACY_STORAGE_KEY));
+		if (legacy) {
+			// 迁移旧键，顺手把 classic 归一成默认皮肤
 			localStorage.setItem(SKIN_STORAGE_KEY, legacy);
 			localStorage.removeItem(LEGACY_STORAGE_KEY);
 			return legacy;
@@ -84,13 +94,7 @@ export function applySkin(skin: Skin): void {
 	if (typeof document === "undefined") {
 		return;
 	}
-	const root = document.documentElement;
-	if (skin === "classic") {
-		root.removeAttribute(SKIN_ATTR);
-	} else {
-		root.setAttribute(SKIN_ATTR, skin);
-	}
-	root.setAttribute("data-skin-choice", skin);
+	document.documentElement.setAttribute(SKIN_ATTR, skin);
 	syncToggles(skin);
 	window.dispatchEvent(new CustomEvent(SKIN_CHANGE_EVENT, { detail: { skin } }));
 }
@@ -105,9 +109,9 @@ export function setSkin(skin: Skin): void {
 	applySkin(skin);
 }
 
-/** 按 classic → endfield → sekai → classic 的顺序轮换 */
+/** 按 endfield → sekai → endfield 的顺序轮换 */
 export function nextSkin(current: Skin | null): Skin {
-	const index = current ? SKINS.indexOf(current) : 0;
+	const index = current ? SKINS.indexOf(current) : -1;
 	return SKINS[(index + 1) % SKINS.length];
 }
 
@@ -128,7 +132,7 @@ export function syncToggles(skin: Skin): void {
 
 /** 中文名，给无障碍标签用 */
 export function skinLabel(skin: Skin): string {
-	return SKIN_OPTIONS.find((o) => o.id === skin)?.name ?? "原始样式";
+	return SKIN_OPTIONS.find((o) => o.id === skin)?.name ?? "终末地风格";
 }
 
 /**
@@ -140,7 +144,7 @@ export function initSkin(): void {
 		return;
 	}
 
-	// 允许用 ?skin=endfield / ?skin=sekai / ?skin=classic 直接预览
+	// 允许用 ?skin=endfield / ?skin=sekai 直接预览
 	try {
 		const param = new URL(window.location.href).searchParams.get("skin");
 		if (isSkin(param)) {
@@ -150,14 +154,11 @@ export function initSkin(): void {
 		// 忽略非法 URL
 	}
 
-	const saved = getSkin();
-	if (saved) {
-		applySkin(saved);
-	}
+	applySkin(getSkin() ?? DEFAULT_SKIN);
 
 	// swup 换页后导航栏是新的 DOM，重新同步一次按钮状态
 	// 这个站用的是 swup 3，事件名是 contentReplaced；4 的 page:view 一并听着
-	const resync = () => syncToggles(getSkin() ?? "classic");
+	const resync = () => syncToggles(getSkin() ?? DEFAULT_SKIN);
 	document.addEventListener("swup:contentReplaced", resync);
 	document.addEventListener("swup:page:view", resync);
 }

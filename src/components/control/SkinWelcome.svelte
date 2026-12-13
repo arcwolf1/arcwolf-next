@@ -1,5 +1,6 @@
 <script lang="ts">
 	import {
+		DEFAULT_SKIN,
 		SKIN_OPTIONS,
 		type Skin,
 		getSkin,
@@ -17,7 +18,7 @@
 		// 用 ?skin= 直接预览时，不必再问
 		try {
 			const param = new URL(window.location.href).searchParams.get("skin");
-			if (param === "endfield" || param === "sekai" || param === "classic") {
+			if (param === "endfield" || param === "sekai") {
 				return false;
 			}
 		} catch {
@@ -50,9 +51,9 @@
 	class="skin-welcome"
 	aria-labelledby="skin-welcome-title"
 	oncancel={(event) => {
-		// 按 Esc 等于"先用原样式"，不反复打扰
+		// 按 Esc 等于"就先用默认的"，不反复打扰
 		event.preventDefault();
-		choose("classic");
+		choose(DEFAULT_SKIN);
 	}}
 >
 	<div class="skin-welcome-card">
@@ -62,7 +63,7 @@
 		</div>
 
 		<p class="skin-welcome-desc">
-			三套外观随时可以在顶栏切换，选择只记在这台设备上。
+			两套外观随时可以在顶栏切换，选择只记在这台设备上。
 		</p>
 
 		<div class="skin-welcome-options">
@@ -85,14 +86,7 @@
 		</div>
 
 		<div class="skin-welcome-foot">
-			<span>之后随时可以再切</span>
-			<button
-				type="button"
-				class="skin-welcome-skip"
-				onclick={() => choose("classic")}
-			>
-				先用原样式
-			</button>
+			<span>之后随时可以在顶栏再切</span>
 		</div>
 	</div>
 </dialog>

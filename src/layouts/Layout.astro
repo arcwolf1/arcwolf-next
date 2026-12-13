@@ -11,6 +11,7 @@ const BANNER_HEIGHT_EXTEND = 30;
 const BANNER_HEIGHT_HOME = BANNER_HEIGHT + BANNER_HEIGHT_EXTEND;
 
 import { PAGE_WIDTH } from "../constants/constants";
+import { DEFAULT_SKIN } from "../utils/skin";
 import { pathsEqual, url } from "../utils/url-utils";
 import "../styles/main.css";
 import "../styles/mobile-navbar.css";
@@ -162,6 +163,7 @@ if (siteConfig.font) {
 	lang={siteLang}
 	class="bg-[var(--page-bg)] text-[14px] md:text-[16px]"
 	data-overlayscrollbars-initialize
+	data-skin={DEFAULT_SKIN}
 >
 	<head>
 		<meta charset="UTF-8" />

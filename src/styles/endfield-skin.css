@@ -1,8 +1,9 @@
 /* ==========================================================================
    endfield-skin.css
    --------------------------------------------------------------------------
-   「终末地风格」皮肤层。只在 <html data-skin="endfield"> 时生效，
-   原样式完全不受影响；关掉属性即回到原样。
+   「终末地风格」皮肤层。只在 <html data-skin="endfield"> 时生效。
+   （站点现在只剩终末地 / SEKAI 两套皮肤，缺省就是这一套，
+     基础 CSS 仍然做地基，这里只负责覆盖成终末地。）
 
    做法：先改写站点已有的 CSS 变量（颜色 / 线 / 圆角），
    再按部件补形状（切角、细线、编号）。不重写组件，只覆盖外观。
@@ -22,7 +23,7 @@
 	font-display: swap;
 }
 
-/* 基础 token：首次进入的选择框在原样式下也要能看，所以不挂在皮肤属性上 */
+/* 基础 token：首次进入的选择框（皮肤选择弹窗）也要能看，所以不挂在皮肤属性上 */
 :root {
 	--ef-paper: #f4f4f2;
 	--ef-panel: #ffffff;
@@ -874,19 +875,24 @@ html[data-skin="endfield"] .prose blockquote {
 	color: var(--ef-ink-2);
 }
 
-/* 提示块：不用橙红，改成墨线 + 一块黄 */
+/* 提示块：保留语义色（note 蓝 / caution 红 / warning 橙…），只是换成墨线 + 直角 */
 html[data-skin="endfield"] blockquote.admonition {
-	border-left: 3px solid var(--ef-signal) !important;
+	border-left: 3px solid var(--admonition-accent) !important;
 	background: transparent !important;
 	padding-left: 1rem;
 }
 
+/* 基础层那条彩色药丸和上面的边框会叠成两条竖线，皮肤里只留边框 */
+html[data-skin="endfield"] blockquote.admonition::before {
+	display: none !important;
+}
+
 html[data-skin="endfield"] blockquote.admonition .bdm-title {
-	color: var(--ef-ink) !important;
+	color: var(--admonition-accent) !important;
 }
 
 html[data-skin="endfield"] blockquote.admonition .bdm-title::before {
-	background: var(--ef-ink) !important;
+	background: var(--admonition-accent) !important;
 }
 
 /* 目录里的当前项：只留一条墨线 */
@@ -1164,10 +1170,6 @@ html[data-skin="endfield"] .fixed.bottom-4 button {
 	overflow: hidden;
 }
 
-.skin-welcome-swatch--classic {
-	background: linear-gradient(135deg, #e8f0ff 0%, #f7f7fa 55%, #ffffff 100%);
-}
-
 .skin-welcome-swatch--sekai {
 	background:
 		linear-gradient(180deg, #ffffff 0 62%, transparent 62% 100%),
@@ -1230,19 +1232,6 @@ html[data-skin="endfield"] .fixed.bottom-4 button {
 	font-family: var(--ef-font-text);
 	font-size: 0.75rem;
 	color: var(--ef-ink-2);
-}
-
-.skin-welcome-skip {
-	border: 0;
-	background: none;
-	padding: 0.35rem 0.2rem;
-	color: var(--ef-ink);
-	font-family: var(--ef-font-text);
-	font-size: 0.75rem;
-	font-weight: 600;
-	text-decoration: underline;
-	text-underline-offset: 3px;
-	cursor: pointer;
 }
 
 @keyframes skin-welcome-in {

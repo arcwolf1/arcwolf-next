@@ -1,5 +1,6 @@
 <script lang="ts">
 	import {
+		DEFAULT_SKIN,
 		SKIN_CHANGE_EVENT,
 		SKIN_LABELS,
 		type Skin,
@@ -10,10 +11,10 @@
 	} from "@utils/skin";
 	import { onMount } from "svelte";
 
-	let current = $state<Skin>("classic");
+	let current = $state<Skin>(DEFAULT_SKIN);
 
 	onMount(() => {
-		current = getSkin() ?? "classic";
+		current = getSkin() ?? DEFAULT_SKIN;
 
 		// 别处（首次选择框、其它页面的按钮）切换时，这里跟着变
 		const onChange = (event: Event) => {

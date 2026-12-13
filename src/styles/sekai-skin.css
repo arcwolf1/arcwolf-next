@@ -1217,20 +1217,27 @@ html[data-skin="sekai"] .prose blockquote {
 }
 
 html[data-skin="sekai"] blockquote.admonition {
-	border-left: 4px solid var(--sk-accent) !important;
+	/* 竖线用提示自己的语义色，NOTE 蓝 / CAUTION 红，别全压成一种 */
+	border-left: 4px solid var(--admonition-accent) !important;
 	background: var(--sk-chip) !important;
-	border-radius: 0 12px 12px 0;
+	/* 提醒块是一张完整卡片，四角都收圆；色条跟着圆角走 */
+	border-radius: 12px;
 	padding: 0.9rem 1.1rem;
 	/* 原样式在左边用 inset 阴影又画了一条警示色，去掉 */
 	box-shadow: none !important;
 }
 
+/* 基础层那条彩色药丸和边框会叠成两条，皮肤里只留边框 */
+html[data-skin="sekai"] blockquote.admonition::before {
+	display: none !important;
+}
+
 html[data-skin="sekai"] blockquote.admonition .bdm-title {
-	color: var(--sk-accent-2) !important;
+	color: var(--admonition-accent) !important;
 }
 
 html[data-skin="sekai"] blockquote.admonition .bdm-title::before {
-	background: var(--sk-accent-2) !important;
+	background: var(--admonition-accent) !important;
 }
 
 html[data-skin="sekai"] .prose :not(pre) > code {

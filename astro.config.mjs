@@ -9,7 +9,7 @@ import { defineConfig } from "astro/config";
 import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
 import indexnow from "astro-indexnow";
-import { oddmisc } from "oddmisc";
+import { oddmisc } from "oddmisc/astro";
 import os from "node:os";
 import path from "node:path";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";

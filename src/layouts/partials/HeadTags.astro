@@ -110,10 +110,11 @@ const favicons: Favicon[] =
 		pageScaling: siteConfig.pageScaling,
 	}}
 >
-	// 界面样式（皮肤）也要在首帧之前定好，否则会闪一下原样式
+	// 界面样式（皮肤）也要在首帧之前定好，否则会闪一下别的样式
+	// 现在只有终末地 / SEKAI 两套，data-skin 永远有值，classic 已下线
 	(function () {
 		try {
-			var known = { classic: 1, endfield: 1, sekai: 1 };
+			var known = { endfield: 1, sekai: 1 };
 			var skin = new URLSearchParams(location.search).get("skin");
 			if (!known[skin]) {
 				skin = localStorage.getItem("skin");
@@ -122,14 +123,14 @@ const favicons: Favicon[] =
 			if (!known[skin]) {
 				skin = localStorage.getItem("efSkin");
 			}
-			if (skin === "endfield" || skin === "sekai") {
-				document.documentElement.setAttribute("data-skin", skin);
+			// 没选过、或存的是已下线的 classic，都落到默认皮肤
+			if (!known[skin]) {
+				skin = "endfield";
 			}
-			if (known[skin]) {
-				document.documentElement.setAttribute("data-skin-choice", skin);
-			}
+			document.documentElement.setAttribute("data-skin", skin);
 		} catch (e) {
-			// localStorage 不可用时按未选择处理
+			// localStorage 不可用时按默认皮肤处理
+			document.documentElement.setAttribute("data-skin", "endfield");
 		}
 	})();
 

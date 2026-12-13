@@ -1,6 +1,9 @@
 .custom-md
 
   blockquote.admonition
+    /* 每类提示各自的语义色，皮肤只引用它，不再硬编码 */
+    --admonition-accent: var(--admonitions-color-note)
+
     .bdm-title
       display: flex
       align-items: center
@@ -21,6 +24,7 @@
         mask-repeat: no-repeat
         transform: translateY(-0.0625rem)
     &.bdm-tip
+      --admonition-accent: var(--admonitions-color-tip)
       .bdm-title
         color: var(--admonitions-color-tip)
 
@@ -31,6 +35,7 @@
       &:before
         background: var(--admonitions-color-tip)
     &.bdm-note
+      --admonition-accent: var(--admonitions-color-note)
       .bdm-title
         color: var(--admonitions-color-note)
 
@@ -41,6 +46,7 @@
       &:before
         background: var(--admonitions-color-note)
     &.bdm-important
+      --admonition-accent: var(--admonitions-color-important)
       .bdm-title
         color: var(--admonitions-color-important)
 
@@ -51,6 +57,7 @@
       &:before
         background: var(--admonitions-color-important)
     &.bdm-warning
+      --admonition-accent: var(--admonitions-color-warning)
       .bdm-title
         color: var(--admonitions-color-warning)
 
@@ -61,6 +68,7 @@
       &:before
         background: var(--admonitions-color-warning)
     &.bdm-caution
+      --admonition-accent: var(--admonitions-color-caution)
       .bdm-title
         color: var(--admonitions-color-caution)
 
