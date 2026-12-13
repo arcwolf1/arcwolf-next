@@ -1,223 +1,222 @@
 ---
 import { Icon } from "astro-icon/components";
+
 import { lineDetectorConfig } from "../../config";
+import WidgetLayout from "../widgets/common/WidgetLayout.astro";
+
+// 三个切换按钮共用一套样式，和站内 btn-regular 的观感对齐：
+// 尺寸/圆角/底色都走全局 token，当前线路用主色描边标记，不再用置灰表达「已选中」
+const switchButtonClass =
+	"flex flex-col items-center justify-center gap-0.5 px-2 py-2 rounded-lg " +
+	"bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-regular-bg-hover)] active:bg-[var(--btn-regular-bg-active)] " +
+	"text-[var(--btn-content)] text-sm font-medium transition-colors cursor-pointer " +
+	"ring-1 ring-transparent data-[current=true]:ring-[var(--primary)] data-[current=true]:cursor-default";
+
+const switchDelayClass = "text-xs font-normal leading-none";
 ---
 
-<div class="pb-4">
-	<div class="font-bold transition text-lg text-neutral-900 dark:text-neutral-100 relative ml-8 mt-4 mb-2 flex items-center before:w-1 before:h-4 before:rounded-md before:bg-[var(--primary)] before:absolute before:left-[-16px] before:top-[5.5px]">
-		线路状态
-	</div>
-	<div class="px-4">
-		<div class="flex flex-col gap-2 bg-white dark:bg-neutral-800 rounded-xl p-4 shadow-sm">
-			<div class="flex items-center justify-between">
-				<div class="flex items-center gap-2.5 flex-1 min-w-0">
-					<div class="text-[var(--primary)] text-xl shrink-0">
-						<Icon name="material-symbols:cloud-outline" />
-					</div>
-					<span class="text-neutral-700 dark:text-neutral-300 font-medium text-sm">
-						当前线路
-					</span>
+<WidgetLayout name="线路状态" id="line-detector">
+	<div class="flex flex-col gap-1">
+		<div class="flex items-center justify-between px-2 py-2">
+			<div class="flex items-center gap-2.5 flex-1 min-w-0">
+				<div class="text-[var(--primary)] text-xl shrink-0">
+					<Icon name="material-symbols:cloud-outline" />
 				</div>
-				<div class="flex items-center ml-3 shrink-0">
-					<span
-						id="current-line"
-						class="text-base font-bold text-neutral-900 dark:text-neutral-100"
-					>
-						检测中...
-					</span>
-				</div>
+				<span
+					class="text-neutral-700 dark:text-neutral-300 font-medium text-sm break-words leading-tight"
+				>
+					当前线路
+				</span>
 			</div>
-
-			<div class="flex gap-2 mt-2">
-				<button
-					id="btn-domestic"
-					class="flex-1 flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-lg bg-[var(--card-bg)] border border-[var(--line-divider)] hover:bg-[var(--btn-regular-bg-hover)] transition-colors text-sm font-medium text-neutral-700 dark:text-neutral-300 disabled:opacity-50 disabled:cursor-not-allowed"
-					disabled
+			<div class="flex items-center ml-3 shrink-0">
+				<span
+					id="current-line"
+					class="text-base font-bold text-neutral-900 dark:text-neutral-100"
 				>
-					<Icon name="material-symbols:home-outline" class="text-lg" />
-					<span>国内</span>
-					<span id="delay-domestic" class="text-xs font-normal">检测中...</span>
-				</button>
-				<button
-					id="btn-international"
-					class="flex-1 flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-lg bg-[var(--card-bg)] border border-[var(--line-divider)] hover:bg-[var(--btn-regular-bg-hover)] transition-colors text-sm font-medium text-neutral-700 dark:text-neutral-300 disabled:opacity-50 disabled:cursor-not-allowed"
-					disabled
-				>
-					<Icon name="material-symbols:language" class="text-lg" />
-					<span>国外</span>
-					<span id="delay-international" class="text-xs font-normal">检测中...</span>
-				</button>
-				<button
-					id="btn-local"
-					class="flex-1 flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-lg bg-[var(--card-bg)] border border-[var(--line-divider)] hover:bg-[var(--btn-regular-bg-hover)] transition-colors text-sm font-medium text-neutral-700 dark:text-neutral-300 disabled:opacity-50 disabled:cursor-not-allowed"
-					disabled
-				>
-					<Icon name="material-symbols:computer-outline" class="text-lg" />
-					<span>本地</span>
-					<span id="delay-local" class="text-xs font-normal">检测中...</span>
-				</button>
+					检测中...
+				</span>
 			</div>
 		</div>
+
+		<div class="grid grid-cols-3 gap-2 px-2 pb-2">
+			<button
+				id="btn-domestic"
+				type="button"
+				class={switchButtonClass}
+				aria-label="切换到国内线路"
+			>
+				<Icon name="material-symbols:home-outline" class="text-lg" />
+				<span>国内</span>
+				<span id="delay-domestic" class={switchDelayClass}>检测中...</span>
+			</button>
+			<button
+				id="btn-international"
+				type="button"
+				class={switchButtonClass}
+				aria-label="切换到国外线路"
+			>
+				<Icon name="material-symbols:language" class="text-lg" />
+				<span>国外</span>
+				<span id="delay-international" class={switchDelayClass}
+					>检测中...</span
+				>
+			</button>
+			<button
+				id="btn-local"
+				type="button"
+				class={switchButtonClass}
+				aria-label="切换到本地线路"
+			>
+				<Icon name="material-symbols:computer-outline" class="text-lg" />
+				<span>本地</span>
+				<span id="delay-local" class={switchDelayClass}>检测中...</span>
+			</button>
+		</div>
 	</div>
-</div>
+</WidgetLayout>
 
-<script is:inline define:vars={{ domesticUrl: lineDetectorConfig.domesticUrl, internationalUrl: lineDetectorConfig.internationalUrl }}>
-	(function() {
+<script
+	is:inline
+	define:vars={{
+		domesticUrl: lineDetectorConfig.domesticUrl,
+		internationalUrl: lineDetectorConfig.internationalUrl,
+	}}
+>
+	(function () {
 		const hostname = window.location.hostname;
-		const currentLineEl = document.getElementById('current-line');
-		const btnDomestic = document.getElementById('btn-domestic');
-		const btnInternational = document.getElementById('btn-international');
-		const btnLocal = document.getElementById('btn-local');
-		const delayDomestic = document.getElementById('delay-domestic');
-		const delayInternational = document.getElementById('delay-international');
-		const delayLocal = document.getElementById('delay-local');
+		const currentLineEl = document.getElementById("current-line");
+		const lines = {
+			domestic: {
+				button: document.getElementById("btn-domestic"),
+				delay: document.getElementById("delay-domestic"),
+				label: "国内线路",
+				url: domesticUrl,
+			},
+			international: {
+				button: document.getElementById("btn-international"),
+				delay: document.getElementById("delay-international"),
+				label: "国外线路",
+				url: internationalUrl,
+			},
+			local: {
+				button: document.getElementById("btn-local"),
+				delay: document.getElementById("delay-local"),
+				label: "本地回环",
+				url: "http://localhost:4321",
+			},
+		};
 
-		let currentLine = 'unknown';
+		let currentLine = "unknown";
 
-		if (hostname === 'localhost' || hostname === '127.0.0.1') {
-			currentLine = 'local';
-			if (currentLineEl) currentLineEl.textContent = '本地回环';
-		} else if (hostname === 'arcwolf.top' || hostname.endsWith('.arcwolf.top')) {
-			currentLine = 'domestic';
-			if (currentLineEl) currentLineEl.textContent = '国内线路';
-		} else if (hostname === '719831.xyz' || hostname.endsWith('.719831.xyz')) {
-			currentLine = 'international';
-			if (currentLineEl) currentLineEl.textContent = '国外线路';
-		} else {
-			if (currentLineEl) currentLineEl.textContent = '未知线路';
+		if (hostname === "localhost" || hostname === "127.0.0.1") {
+			currentLine = "local";
+		} else if (
+			hostname === "arcwolf.top" ||
+			hostname.endsWith(".arcwolf.top")
+		) {
+			currentLine = "domestic";
+		} else if (
+			hostname === "719831.xyz" ||
+			hostname.endsWith(".719831.xyz")
+		) {
+			currentLine = "international";
 		}
 
-		if (btnDomestic) {
-			btnDomestic.disabled = currentLine === 'domestic';
-			btnDomestic.addEventListener('click', function() {
-				window.location.href = domesticUrl + window.location.pathname + window.location.search;
-			});
+		if (currentLineEl) {
+			currentLineEl.textContent =
+				currentLine === "unknown"
+					? "未知线路"
+					: lines[currentLine].label;
 		}
 
-		if (btnInternational) {
-			btnInternational.disabled = currentLine === 'international';
-			btnInternational.addEventListener('click', function() {
-				window.location.href = internationalUrl + window.location.pathname + window.location.search;
-			});
-		}
+		// 标记当前线路：主色描边，点自己不重复跳转
+		Object.keys(lines).forEach(function (key) {
+			const line = lines[key];
 
-		if (btnLocal) {
-			btnLocal.disabled = currentLine === 'local';
-			btnLocal.addEventListener('click', function() {
-				window.location.href = 'http://localhost:4321' + window.location.pathname + window.location.search;
-			});
-		}
-
-		// 延迟检测函数（优化版，更准确）
-		async function measureDelay(url) {
-			try {
-				// 提取域名
-				const urlObj = new URL(url);
-				const domain = urlObj.hostname;
-				
-				// 使用性能计时 API 进行更准确的测量
-				const controller = new AbortController();
-				const timeoutId = setTimeout(() => controller.abort(), 3000);
-				
-				const startTime = performance.now();
-				
-				try {
-					// 使用 HEAD 请求获取根路径，减少数据传输
-					await fetch(url, {
-						method: 'HEAD',
-						mode: 'no-cors',
-						cache: 'no-cache',
-						signal: controller.signal,
-						headers: {
-							'Cache-Control': 'no-cache',
-							'Pragma': 'no-cache'
-						}
-					});
-				} finally {
-					clearTimeout(timeoutId);
-				}
-				
-				const endTime = performance.now();
-				const delay = Math.round(endTime - startTime);
-				
-				// 过滤异常值
-				if (delay > 1000) {
-					return Math.min(delay, 999); // 限制最大显示值
-				}
-				
-				return delay;
-			} catch (error) {
-				return -1; // 表示不可达
+			if (!line.button) {
+				return;
 			}
-		}
 
-		// 本地延迟检测（优化版）
-		async function measureLocalDelay() {
+			if (key === currentLine) {
+				line.button.dataset.current = "true";
+				line.button.setAttribute("aria-current", "true");
+			}
+
+			line.button.addEventListener("click", function () {
+				if (key === currentLine) {
+					return;
+				}
+				window.location.href =
+					line.url +
+					window.location.pathname +
+					window.location.search;
+			});
+		});
+
+		// 延迟探测：HEAD 请求量 RTT。no-cors 拿不到响应内容，也不需要
+		async function measureDelay(url, timeout) {
+			const controller = new AbortController();
+			const timeoutId = setTimeout(() => controller.abort(), timeout);
+
 			try {
-				// 本地回环地址
-				const localUrl = window.location.origin;
-				
-				const controller = new AbortController();
-				const timeoutId = setTimeout(() => controller.abort(), 1000);
-				
 				const startTime = performance.now();
-				
 				try {
-					await fetch(localUrl, {
-						method: 'HEAD',
-						mode: 'no-cors',
-						cache: 'no-cache',
-						signal: controller.signal
+					await fetch(url, {
+						method: "HEAD",
+						mode: "no-cors",
+						cache: "no-cache",
+						signal: controller.signal,
 					});
 				} finally {
 					clearTimeout(timeoutId);
 				}
-				
-				const endTime = performance.now();
-				return Math.round(endTime - startTime);
+				const delay = Math.round(performance.now() - startTime);
+
+				// 超过 1s 的读数没有参考价值，截断显示
+				return delay > 1000 ? 999 : delay;
 			} catch (error) {
 				return -1;
 			}
 		}
 
-		// 更新延迟显示
 		function updateDelayDisplay(element, delay) {
-			if (!element) return;
+			if (!element) {
+				return;
+			}
 
 			if (delay === -1) {
-				element.textContent = '不可达';
-				element.style.color = '#ef4444'; // 红色
-			} else if (delay < 100) {
-				element.textContent = `${delay}ms`;
-				element.style.color = '#22c55e'; // 绿色
+				element.textContent = "不可达";
+				element.style.color = "#ef4444";
+				return;
+			}
+
+			element.textContent = delay + "ms";
+
+			if (delay < 100) {
+				element.style.color = "#22c55e";
 			} else if (delay < 300) {
-				element.textContent = `${delay}ms`;
-				element.style.color = '#eab308'; // 黄色
+				element.style.color = "#eab308";
 			} else {
-				element.textContent = `${delay}ms`;
-				element.style.color = '#ef4444'; // 红色
+				element.style.color = "#ef4444";
 			}
 		}
 
-		// 检测所有线路延迟
 		async function checkAllDelays() {
-			// 检测国内线路
-			const domesticDelay = await measureDelay(domesticUrl);
-			updateDelayDisplay(delayDomestic, domesticDelay);
+			const domesticDelay = await measureDelay(domesticUrl, 3000);
+			updateDelayDisplay(lines.domestic.delay, domesticDelay);
 
-			// 检测国外线路
-			const internationalDelay = await measureDelay(internationalUrl);
-			updateDelayDisplay(delayInternational, internationalDelay);
+			const internationalDelay = await measureDelay(
+				internationalUrl,
+				3000,
+			);
+			updateDelayDisplay(lines.international.delay, internationalDelay);
 
-			// 检测本地线路
-			const localDelay = await measureLocalDelay();
-			updateDelayDisplay(delayLocal, localDelay);
+			// 本地线路就是当前页面所在的源，超时给短一点
+			const localDelay = await measureDelay(window.location.origin, 1000);
+			updateDelayDisplay(lines.local.delay, localDelay);
 		}
 
-		// 初始检测
 		checkAllDelays();
-
-		// 每10秒检测一次
 		setInterval(checkAllDelays, 10000);
 	})();
 </script>
