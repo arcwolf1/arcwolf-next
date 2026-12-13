@@ -1649,12 +1649,12 @@ html[data-skin="sekai"] .mizuki-action:hover {
 html[data-skin="sekai"] .mizuki-motions {
 	position: absolute;
 	z-index: 5;
-	right: 2.35rem;
-	top: 1rem;
+	left: 0.3rem;
+	bottom: calc(100% + 0.55rem);
 	display: none;
 	flex-direction: column;
 	gap: 0.15rem;
-	max-height: calc(100% - 2rem);
+	max-height: 9rem;
 	padding: 0.35rem;
 	border: 1px solid rgba(255, 255, 255, 0.7);
 	border-radius: 12px;

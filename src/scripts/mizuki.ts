@@ -154,6 +154,8 @@ export function initMizuki(
 					say("这个模型没带动作。");
 					return;
 				}
+				// 面板和气泡都挂在舞台上方，别叠在一起
+				dialog.classList.remove("is-active");
 				renderMotionPanel(entries);
 				motionPanel.classList.toggle("is-open");
 			},
@@ -361,8 +363,12 @@ export function initMizuki(
 	let originLeft = 0;
 	let originTop = 0;
 
+	// 面板和按钮都不参与拖拽：host 一旦 setPointerCapture，部分浏览器（Firefox）
+	// 会把后续的 click 重定向到 host，面板里的按钮就永远点不到
+	const NO_DRAG_SELECTOR = ".mizuki-actions, .mizuki-motions, .mizuki-restore";
+
 	function onPointerDown(ev: PointerEvent) {
-		if ((ev.target as HTMLElement).closest(".mizuki-actions, .mizuki-restore")) {
+		if ((ev.target as HTMLElement).closest(NO_DRAG_SELECTOR)) {
 			return;
 		}
 		if (cfg.mode !== "draggable") {
@@ -406,8 +412,8 @@ export function initMizuki(
 
 	/* ---------- 触摸提示 ---------- */
 	function onStageClick(ev: MouseEvent) {
-		// 按钮自己的点击不要触发说话
-		if ((ev.target as HTMLElement).closest(".mizuki-actions, .mizuki-restore")) {
+		// 按钮/面板自己的点击不要触发说话，也别顺手把面板收掉
+		if ((ev.target as HTMLElement).closest(NO_DRAG_SELECTOR)) {
 			return;
 		}
 		// 拖拽结束时也会触发 click，用位移判断一下
