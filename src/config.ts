@@ -258,12 +258,12 @@ export const navBarConfig: NavBarConfig = {
 			icon: "material-symbols:music-note",
 		},
 		{
-			name: "Friends",
+			name: "友链",
 			url: "/friends/",
 			icon: "material-symbols:group",
 		},
 		{
-			name: "Timeline",
+			name: "时间线",
 			url: "/timeline/",
 			icon: "material-symbols:timeline",
 		},
