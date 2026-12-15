@@ -1535,7 +1535,7 @@ body::before{
         <div class="r"><span class="k">账号</span><span class="v">3814908 · 已登录云端</span></div>
         <div class="r"><span class="k">用户模型</span><span class="v"><b>0 个</b> .3mf / .stl</span></div>
         <div class="r"><span class="k">建模在哪</span><span class="v"><b>Fusion360</b> · Windows 侧</span></div>
-        <div class="r"><span class="k">建模机</span><span class="v">另一台 i3-8100 / 750Ti</span></div>
+        <div class="r"><span class="k">建模机</span><span class="v">已退役 → <b>SEKAI-Storage</b>（转 NAS）</span></div>
       </div>
       <p style="font-size:.76vw;line-height:1.8;color:rgba(237,237,242,.78);margin-top:.9vw;font-weight:300">
         这台 Linux 只负责<b>切片和发任务</b>：模型在另一台机器的 Fusion360 里建好，导出 STL，再拿到这儿切。<br>
@@ -1555,16 +1555,16 @@ body::before{
   <div class="hd">
     <div class="left">
       <div class="kicker">29 / THE OTHER MACHINE</div>
-      <div class="h1">另一台机器更烂，但更能说明问题</div>
+      <div class="h1">另一台机器，现在是 NAS</div>
     </div>
-    <div class="right">i3-8100 · 4C4T<br>GTX 750Ti · 2GB<br>4 DRIVES · DUAL BOOT</div>
+    <div class="right">i3-8100 · 4C4T<br>fnOS · Debian 12<br>4 DRIVES · ≈ 2.1 TB</div>
   </div>
 
   <div class="two" style="gap:2.2vw">
     <div class="cmp">
       <div class="h">SPEC</div>
       <div class="h"><b>主力机</b>VivoBook X513EA</div>
-      <div class="h old"><b>建模机</b>Win11 + CachyOS</div>
+      <div class="h old"><b>SEKAI-Storage</b>B360MHD PRO2</div>
 
       <div class="k">CPU</div>
       <div class="a">i7-1165G7 · 4C8T · 2020</div>
@@ -1572,38 +1572,43 @@ body::before{
 
       <div class="k">GPU</div>
       <div class="a">Iris Xe 核显</div>
-      <div class="b">GTX 750Ti · <b>2GB</b> · 2014</div>
+      <div class="b">UHD Graphics 630<br><span style="font-size:.62vw;color:var(--dim)">750Ti 已退役</span></div>
 
       <div class="k">RAM</div>
       <div class="a"><b>24 GB</b></div>
-      <div class="b">16 GB</div>
+      <div class="b">16 GB · 在用 <b>3.5 GiB</b></div>
 
       <div class="k">存储</div>
       <div class="a">512G NVMe + 1TB HDD<br><span style="font-size:.62vw;color:var(--dim)">HDD 切 4 个分区</span></div>
-      <div class="b">120G + 120G SSD<br>+ 1TB + 1TB HDD</div>
+      <div class="b">120G SSD + 128G SSD<br>+ 1TB + 1TB HDD</div>
+
+      <div class="k">盘名</div>
+      <div class="a">WD-2 / 3 / 4 / 5<br><span style="font-size:.62vw;color:var(--dim)">纯编号，无名字</span></div>
+      <div class="b"><b>Blue Archive SSD</b> 128G<br><span style="font-size:.62vw;color:var(--dim)">第 25 页那个字符串，又出现一次</span></div>
 
       <div class="k">系统</div>
       <div class="a">CachyOS + <b>Win11 Insider</b><br><span style="font-size:.62vw;color:var(--dim)">Canary · build 28000.3393</span></div>
-      <div class="b">Win11 + CachyOS<br><span style="font-size:.62vw;color:var(--dim)">一个系统一块 120G</span></div>
+      <div class="b"><b>飞牛OS</b> · Debian 12<br><span style="font-size:.62vw;color:var(--dim)">kernel 6.18.18.c1274-trim</span></div>
 
       <div class="k">职责</div>
       <div class="a">剪辑 · 写码 · 听歌 · 桌面</div>
-      <div class="b"><b>Fusion360</b> 建模 · 跑 Windows 专属</div>
+      <div class="b"><b>NAS</b> · 存储池 · 跑服务</div>
     </div>
 
     <div class="pts" style="justify-content:center">
-      <div class="pt"><span class="n">01</span><span class="x"><b>两台机器，同一套采购逻辑。</b>算力凑合，存储和显示拉满——VivoBook 把钱花在 24G 内存和 2K 120Hz 外接屏上，核显凑合；建模机把钱花在 <u>4 块盘</u>上，750Ti 凑合。</span></div>
-      <div class="pt"><span class="n">02</span><span class="x"><b>120G + 120G，一个系统一块。</b>这不算宽裕，Win11 更新一轮就吃掉一大块。<br>但这是刻意的：<b>每个系统一个小房间，互不干扰</b>——和歌单分 Mizuki/Kanade、硬盘分 TETO/WD-2~5，是同一手。</span></div>
-      <div class="pt"><span class="n">03</span><span class="x"><b>4 核 4 线程，2014 年的显卡。</b>跑 Fusion360 转个装配体会顿，切片要等。<br>可你照样给它装了 CachyOS——<u>你从来不是"有新硬件才折腾"，是"有硬件就折腾"</u>。</span></div>
+      <div class="pt"><span class="n">01</span><span class="x"><b>这台机器换了一次活干。</b>它原本是建模机——Fusion360 没有 Linux 版，所以专门留了一整块 120G 给 Windows。现在 Windows 那层撤掉了，<b>Windows 从来不是为了建模而存在，是为了"能跑某个软件"</b>；软件不跑了，系统也就跟着退场。</span></div>
+      <div class="pt"><span class="n">02</span><span class="x"><b>750Ti 退役了。</b>一台 NAS 不需要独显，于是它被拔掉，换回核显——<u>硬件的价值是还能不能跑，不是跑分多少</u>。这和灯塔那台 3.22 GiB 内存的 i5 是同一条线。</span></div>
+      <div class="pt"><span class="n">03</span><span class="x"><b>四块盘，还是四块盘，角色全换了。</b>一块系统盘 + 一块缓存 + 两块 1TB 组存储池 ≈ 2.1 TB 裸容量。<b>不是囤积，是重新分仓</b>——和歌单分 Mizuki/Kanade、硬盘分 TETO/WD-2~5，是同一手，区别只是这次分的是用途不是介质。</span></div>
     </div>
   </div>
 
   <div class="note" style="margin-top:1vw">
     <div class="k">PROOF</div>
-    <div class="t">上一页说"按用途分仓"，这一页是第二次验证：两个 120G 各住一个系统、两块 1T 只做仓储。<br>而那台机器的 Win11，其实只有一个理由——<b style="color:var(--pink)">Fusion360 没有 Linux 版</b>。这不是"留个备胎"，是"留一间只有它进得去的牢房"。你为了一条系统要求，交出了整块硬盘和每次开机的选择权。<br>所以真正的问题从来不是"你手上有什么设备"，而是<b>你拿到任何设备都会先问一遍：它还能被改成什么</b>。</div>
+    <div class="t">上一页说"按用途分仓"，这一页是第三次验证：<b>软件没了，系统跟着退场</b>。Fusion360 曾在 Windows 上占着一整块 120G；现在那台机器不建模了，Windows 也就不必留了——换上一套专为存储而生的系统。<br>所以真正的问题从来不是"你手上有什么设备"，而是<b>你拿到任何设备都会先问一遍：它还能被改成什么</b>。<br><b style="color:var(--pink)">硬件没有报废，只是换了岗位。</b></div>
   </div>
   <span class="slide-num">30 / 33</span>
 </section>
+
 
 <section class="slide" id="slide-31" style="justify-content:space-between">
   <div class="hd" style="margin-bottom:.6vw">
@@ -1629,12 +1634,13 @@ body::before{
     </div>
 
     <div>
-      <div class="kicker" style="color:var(--dim)">网关 · Xiaomi Mi Router 3G</div>
+      <div class="kicker" style="color:var(--dim)">存储 · SEKAI-Storage</div>
       <div class="spec" style="margin-top:.7vw">
-        <div class="r"><span class="k">固件</span><span class="v"><b>OpenWrt 25.12.6</b> · kernel 6.12.112</span></div>
-        <div class="r"><span class="k">平台</span><span class="v">MediaTek MT7621 · ramips/mt7621</span></div>
-        <div class="r"><span class="k">运行</span><span class="v">4 天 10 时 · load 0.50 / 0.15 / 0.04</span></div>
-        <div class="r"><span class="k">上游</span><span class="v">Xiaomi_9714 · 出厂名，未改</span></div>
+        <div class="r"><span class="k">系统</span><span class="v"><b>飞牛OS</b> · Debian 12 · kernel 6.18.18.c1274-trim</span></div>
+        <div class="r"><span class="k">平台</span><span class="v">B360MHD PRO2 · i3-8100 4C4T · 16 GB</span></div>
+        <div class="r"><span class="k">磁盘</span><span class="v">120G SSD + 128G SSD<br>+ 1TB + 1TB HDD</span></div>
+        <div class="r"><span class="k">卷池</span><span class="v">系统安装 · 存储空间 ×2 · 缓存</span></div>
+        <div class="r"><span class="k">网关</span><span class="v">Xiaomi Mi Router 3G · <b>OpenWrt 25.12.6</b></span></div>
         <div class="r"><span class="k">主 SSID</span><span class="v"><b>Kanade_Mafuyu</b> · 走本机 NAT</span></div>
         <div class="r"><span class="k">旁路</span><span class="v"><b>Ena_Printer</b> · 桥接上游，绕开 NAT</span></div>
       </div>
@@ -1642,9 +1648,9 @@ body::before{
   </div>
 
   <div class="grid2x2" style="gap:1.8vw 2.6vw">
-    <div class="pt"><span class="n">01</span><span class="x"><b>3.22G 内存，swap 吃掉一半。</b>它不是"性能不够"，是"还在干活"——和拿 750Ti 建模、拿 i3 当建模机是同一条线：<u>硬件的价值是还能不能跑，不是跑分多少</u>。</span></div>
+    <div class="pt"><span class="n">01</span><span class="x"><b>3.22G 内存，swap 吃掉一半。</b>它不是"性能不够"，是"还在干活"——和拿 i3 当 NAS、拿 i5 当源站是同一条线：<u>硬件的价值是还能不能跑，不是跑分多少</u>。</span></div>
     <div class="pt"><span class="n">02</span><span class="x"><b>小米路由器刷成 OpenWrt。</b>出厂固件 → 自己能 ssh 进去的固件。<b>一台设备的所有权不是"买下它"，是"能改它"</b>。</span></div>
-    <div class="pt"><span class="n">03</span><span class="x"><b>没有一环是"租来就完事"。</b>NS 在 <b style="color:var(--cyan)">Cloudflare</b>，边缘加速走 <b style="color:var(--cyan)">EdgeOne</b>，源站是家里那台，网关是刷过的路由。</span></div>
+    <div class="pt"><span class="n">03</span><span class="x"><b>没有一环是"租来就完事"。</b>NS 在 <b style="color:var(--cyan)">Cloudflare</b>，边缘加速走 <b style="color:var(--cyan)">EdgeOne</b>，源站是家里那台，网关是刷过的路由，存储是自己那台 NAS。</span></div>
     <div class="pt"><span class="n">04</span><span class="x"><b>Ena_Printer 不是隔离，是桥接。</b>躲在 NAT 后面就只有 <b>Kanade_Mafuyu</b> 上的人打得到，连 5G 的家人就找不到它。它必须站在上游：谁连哪个 WiFi 都能打。</span></div>
   </div>
 
@@ -1654,6 +1660,7 @@ body::before{
   </div>
   <span class="slide-num">31 / 33</span>
 </section>
+
 
 <section class="slide" id="slide-32">
   <div class="hd">
