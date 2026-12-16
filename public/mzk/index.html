@@ -1363,7 +1363,7 @@ body::before{
         <div class="r"><span class="k">分区 1</span><span class="v"><b>Shinonome Ena</b> · NTFS · 119.2 GB</span></div>
         <div class="r"><span class="k">分区 2</span><span class="v">VTOYEFI · FAT16 · 32 MB</span></div>
         <div class="r"><span class="k">autorun</span><span class="v"><b>ICON=ena.ico</b> <span style="color:var(--dim)">← 原来写的是 mizuki.ico</span></span></div>
-        <div class="r"><span class="k">盘符模型名</span><span class="v">Blue Archive Shiroko SSD</span></div>
+        <div class="r"><span class="k">磁盘 MODEL</span><span class="v"><b style="color:var(--amber)">Blue Archive Shiroko SSD</b> <span style="color:var(--dim)">← 也是你改的</span></span></div>
         <div class="r"><span class="k">图标</span><span class="v">四成员 · KANADE / Ena / Mizuki / MAFUYU</span></div>
         <div class="r"><span class="k">版权标注</span><span class="v">SEGA / © CP / © AFP</span></div>
       </div>
@@ -1374,7 +1374,7 @@ body::before{
     <div class="pt"><span class="n">01</span><span class="x"><b>你改的不是盘，是盒子。</b>NVMe 盘本身不会说话——对外暴露身份的是桥接芯片（NVMe→USB）里的固件。你把它的 VID、PID、厂商名、产品名、序列号<b>全改成了 25 时的词</b>：<b style="color:var(--pink)">25NightCRD</b>、<b>SuperSpeed SEKAI</b>、<b>NIGHTCORDAT2500</b>。</span></div>
     <div class="pt"><span class="n">02</span><span class="x"><b>一个字符串，四层同时生效。</b>USB 描述符 → SCSI INQUIRY → 分区卷标 → 资源管理器图标，全链路贯通。插上任何一台 Linux，<span style="font-family:var(--f-mono)">lsusb</span> 出来的第一行就是 <b>25NightCRD SuperSpeed SEKAI</b>——<u>这不是伪装成，是替换成</u>。</span></div>
     <div class="pt"><span class="n">03</span><span class="x"><b>序列号藏了彩蛋。</b><b style="color:var(--pink)">NIGHTCORDAT2500</b> = Nightcord（ナイトコード）× AT 2500（25時）。把社团名和时刻拼成一个字符串，而且塞进了"序列号"这个最不显眼、也最没人会看的字段。</span></div>
-    <div class="pt"><span class="n">04</span><span class="x"><b>而 "Blue Archive" 这次不是你的手笔。</b>盘符里的 <b>Blue Archive Shiroko SSD</b> 是厂商原名——跟第 25 页那个被你亲手覆写的固件彩蛋<b>恰好是同一个字符串</b>，来源却完全相反：<span style="color:var(--amber)">一个是华硕出厂烧死等你改，一个是厂商原封不动等你自己发现</span>。</span></div>
+    <div class="pt"><span class="n">04</span><span class="x"><b>而 Blue Archive 那格，是你漏改的一处。</b>量产时你把 VID/PID/厂商/产品/序列号全换成了 25 时的词，<b style="color:var(--pink)">唯独 SCSI MODEL 留成了 Blue Archive Shiroko SSD</b>——也是你手工改的，只是改成了另一个 IP。跟第 25 页那个华硕固件彩蛋<b>恰好是同一个字符串</b>：<span style="color:var(--amber)">那格是别人写好了等你改，这格是你自己写成了别人</span>。</span></div>
   </div>
 
   <div class="note" style="margin-top:0">
